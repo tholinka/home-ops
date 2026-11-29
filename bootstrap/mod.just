@@ -58,7 +58,7 @@ wait-for-nodes:
 crds:
     just log info "Running stage..." "stage" "$(basename $0)"
 
-    if ! helmfile -f "{{ source_directory() }}/helmfile.d/00-crds.yaml" template -q | yq ea -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --force-conflicts -f -; then
+    if ! helmfile -f "{{ source_directory() }}/helmfile.d/crds.yaml" template -q | yq ea -r -e 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --force-conflicts -f -; then
         just log fatal "Failed to apply crds" "stage" "$(basename $0)"
     fi
 
@@ -72,7 +72,7 @@ resources:
 [private]
 apps:
     just log info "Running stage..." "stage" "$(basename $0)"
-    if ! helmfile -f "{{ source_directory() }}/helmfile.d/01-apps.yaml" sync --hide-notes; then
+    if ! helmfile -f "{{ source_directory() }}/helmfile.d/apps.yaml" sync --hide-notes; then
         just log fatal "Failed to sync helmfile" "stage" "$(basename $0)"
     fi
 

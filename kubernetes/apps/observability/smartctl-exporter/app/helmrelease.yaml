@@ -6,9 +6,13 @@ metadata:
   name: &app smartctl-exporter
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: smartctl-exporter
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-smartctl-exporter
+      ref:
+        tag: 0.19.3
+        digest: sha256:90bf0301a6a7b74b28ce0dba3a2f6e08a33f108b06e54c2bb549186cad8391f0
   values:
     fullnameOverride: *app
     serviceMonitor:

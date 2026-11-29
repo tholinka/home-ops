@@ -6,9 +6,13 @@ metadata:
   name: k8tz
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: k8tz
+    spec:
+      url: oci://ghcr.io/k8tz/k8tz/charts/k8tz
+      ref:
+        tag: 0.22.0
+        digest: sha256:00179ecf0da401358fbb7e094ab0f41e67ab1c03a5d0e5e9c67377ea8ef614e3
   values:
     namespace: system-controllers
 

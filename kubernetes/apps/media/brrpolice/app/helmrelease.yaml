@@ -6,9 +6,13 @@ metadata:
   name: &app brrpolice
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/zariel/charts/brrpolice
+      ref:
+        tag: 0.16.5
+        digest: sha256:9b3219db6e3d1b7e92ef5d075a875d16576bd99746f0b5cfaa7e8749d838e7db
   driftDetection:
     ignore:
       - paths: [/spec/replicas]

@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: &app gatus
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/home-operations/charts/gatus-sidecar
+      ref:
+        tag: 0.6.1
+        digest: sha256:4546dff67b99ad3cc5cbe5c142758bf9b8349de088b8f58df5f8d2c21dba40f8
   interval: 1h
   values:
     nameOverride: *app

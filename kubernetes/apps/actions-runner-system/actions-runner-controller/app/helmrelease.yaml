@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: &name actions-runner-controller
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: gha-runner-scale-set-controller
+    spec:
+      url: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+      ref:
+        tag: 0.15.1
+        digest: sha256:c2497a6dedaaa723322abfe9ea2f5a81b9b8fbb90b38e45d7835b6c7629a3aae
   interval: 1h
   values:
     fullnameOverride: *name

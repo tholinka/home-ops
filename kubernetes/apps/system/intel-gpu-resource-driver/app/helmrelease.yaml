@@ -3,11 +3,15 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app intel-gpu-resource-driver
+  name: intel-gpu-resource-driver
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/intel/intel-gpu-resource-driver-chart
+      ref:
+        tag: 0.12.1
+        digest: sha256:1901047392b64f7c7913f6be61ce06a3428395e3c855476b32be02d3f89e01de
   interval: 1h
   values:
     cdi:

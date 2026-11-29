@@ -3,12 +3,16 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app authentik
+  name: authentik
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/goauthentik/helm-charts/authentik
+      ref:
+        tag: 2026.8.7
+        digest: sha256:03711d23188e580d0a740500e683239db854ca3ed0cb5086abda8a5ea93be0c2
   driftDetection:
     ignore:
       - paths: [/spec/replicas]

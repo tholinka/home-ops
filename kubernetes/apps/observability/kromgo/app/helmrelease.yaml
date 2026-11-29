@@ -3,12 +3,16 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app kromgo
+  name: kromgo
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/home-operations/charts/kromgo
+      ref:
+        tag: 0.16.4
+        digest: sha256:a5f5ba4f4ad48832fd0a3165354c0ee39cb9842d4298d82f55c903e01a06085a
   values:
     replicaCount: 2
     httpRoute:

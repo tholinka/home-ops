@@ -6,9 +6,13 @@ metadata:
   name: flux-instance
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: flux-instance
+    spec:
+      url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-instance
+      ref:
+        tag: 0.64.0
+        digest: sha256:28b92bc5df9d58000965e7a5fdbdec2e4ae9b8d8ffac165248eefa0a2cef82a1
   values:
     commonAnnotations:
       fluxcd.controlplane.io/reconcileArtifactEvery: 24h

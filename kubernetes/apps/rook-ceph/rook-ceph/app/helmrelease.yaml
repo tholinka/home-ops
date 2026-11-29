@@ -7,9 +7,13 @@ metadata:
 spec:
   interval: 1h
   timeout: 15m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: rook-ceph
+    spec:
+      url: oci://ghcr.io/rook/rook-ceph
+      ref:
+        tag: 1.21.3
+        digest: sha256:ffc5eb1170123bcf9deea103b183cc1de49e0f11516e6e5aebfb356ee600b014
   values:
     image:
       repository: ghcr.io/rook/ceph

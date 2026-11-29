@@ -3,15 +3,13 @@
 
 helmDefaults:
   cleanupOnFail: true
+  forceConflicts: true
   wait: true
   waitForJobs: true
 
 releases:
   - name: cilium
     namespace: kube-system
-    chart: oci://quay.io/cilium/charts/cilium
-    version: 1.20.5
-    values: &template [./templates/values.yaml.gotmpl]
     hooks:
       - # Wait for Cilium CRDs to be available
         command: kubectl
@@ -39,9 +37,6 @@ releases:
 
   - name: coredns
     namespace: kube-system
-    chart: oci://ghcr.io/coredns/charts/coredns
-    version: 1.50.8
-    values: *template
     needs: [kube-system/cilium]
 
   - name: spegel
@@ -53,24 +48,15 @@ releases:
 
   - name: cert-manager
     namespace: security
-    chart: oci://quay.io/jetstack/charts/cert-manager
-    version: v1.21.3
-    values: *template
     needs: [system/spegel]
 
   - name: flux-operator
     namespace: flux-system
-    chart: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator
-    version: 0.64.0
-    values: *template
     needs: [security/cert-manager]
 
   - name: flux-instance
     namespace: flux-system
     labels:
       path: flux-operator/instance
-    chart: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-instance
-    version: 0.64.0
-    values: *template
     needs: [flux-system/flux-operator]
     wait: false

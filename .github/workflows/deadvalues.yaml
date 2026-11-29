@@ -5,7 +5,6 @@ on:
   pull_request:
     paths:
       - '**/helmrelease.yaml'
-      - '**/ocirepository.yaml'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +38,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Run Dead Values
-        uses: guarnz/deadvalues@6ed0a88f1513ea7c3c93b3bb9a4b4fc71b951b25 # v0.1.9
+        uses: guarnz/deadvalues@feac43f3d0c03046cc84c26cbac79c697ce841bf # v0.2.0-rc.1
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
           path: kubernetes

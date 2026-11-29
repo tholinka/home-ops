@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: &app kguardian
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/kguardian-dev/charts/kguardian
+      ref:
+        tag: 1.29.2
+        digest: sha256:3ef0cc312d4dc809d343e05156ec15ffad66e70d769bba2d9f59beb1d6c6e97e
   interval: 1h
   values:
     controller:

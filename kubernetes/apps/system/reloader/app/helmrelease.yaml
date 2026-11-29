@@ -6,9 +6,13 @@ metadata:
   name: reloader
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: reloader
+    spec:
+      url: oci://ghcr.io/stakater/charts/reloader
+      ref:
+        tag: 2.2.21
+        digest: sha256:d8daf25bbedcc180fa4bb35297709f9539c0e231f1d7815080541810deadaa98
   values:
     fullnameOverride: reloader
     reloader:

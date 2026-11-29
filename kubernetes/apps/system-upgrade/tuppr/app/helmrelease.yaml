@@ -3,12 +3,16 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app tuppr
+  name: tuppr
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/home-operations/charts/tuppr
+      ref:
+        tag: 0.5.15
+        digest: sha256:b249e0780b0c75a83bce38e353dfa6c60775db58e5eadfee179beeabbb748007
   values:
     replicaCount: 2
     silences:

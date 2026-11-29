@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: &app chaski
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/home-operations/charts/chaski
+      ref:
+        tag: 0.5.5
+        digest: sha256:158a2c84e57c2640d554037bb03c75e6fd107d6749c38781da39a8a0efae6610
   interval: 1h
   values:
     replicaCount: 2

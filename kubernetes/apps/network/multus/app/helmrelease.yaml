@@ -3,12 +3,16 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app multus
+  name: multus
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/multus
+      ref:
+        tag: 1.3.6
+        digest: sha256:50645510475a4aaf0690202aff7088bc9f483481e5eb110d45d24c87323b1100
   values:
     multus:
       resources:

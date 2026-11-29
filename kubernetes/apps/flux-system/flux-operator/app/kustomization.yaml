@@ -6,4 +6,3 @@ resources:
   - ./clusterrole.yaml
   - ./externalsecret.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml

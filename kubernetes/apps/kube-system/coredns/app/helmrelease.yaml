@@ -6,9 +6,13 @@ metadata:
   name: coredns
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: coredns
+    spec:
+      url: oci://ghcr.io/coredns/charts/coredns
+      ref:
+        tag: 1.50.8
+        digest: sha256:0e61458f6ee07675e90a98604e7a4936e0d2a8195244351b8379de3367da8c7d
   values:
     image:
       repository: mirror.gcr.io/coredns/coredns

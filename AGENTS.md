@@ -19,8 +19,7 @@ kubernetes/
 │       ├── ks.yaml                  # Flux Kustomization CRD(s) — entry point for this app
 │       └── app/
 │           ├── kustomization.yaml   # K8s Kustomization: lists the actual resources
-│           ├── helmrelease.yaml     # Flux HelmRelease CRD
-│           ├── ocirepository.yaml   # Flux OCIRepository CRD
+│           ├── helmrelease.yaml     # Flux HelmRelease CRD (with inline OCIRepository chart)
 │           └── ...                  # PVCs, ExternalSecrets, ConfigMaps, etc.
 ├── components/                      # Reusable Kustomize Components (kind: Component)
 │   ├── common/                      # Namespace creation, alerts, ExternalSecret for substitutions
@@ -53,7 +52,7 @@ The reconciliation chain works as follows:
    - Lists each app's `ks.yaml` as a resource
    - Includes shared components (typically `../../components/common`)
 3. **`kubernetes/apps/{category}/{app}/ks.yaml`** — One or more Flux Kustomization CRDs (`kustomize.toolkit.fluxcd.io/v1`). Simple apps have one document; complex apps (e.g., cnpg, envoy-gateway) use multiple `---`-separated documents for CRDs, operator, config, etc.
-4. **`kubernetes/apps/{category}/{app}/app/kustomization.yaml`** — Standard Kubernetes Kustomization listing the actual resources (HelmRelease, OCIRepository, PVCs, ExternalSecrets, etc.)
+4. **`kubernetes/apps/{category}/{app}/app/kustomization.yaml`** — Standard Kubernetes Kustomization listing the actual resources (HelmRelease, PVCs, ExternalSecrets, etc.)
 
 ---
 
@@ -70,8 +69,7 @@ kubernetes/apps/{category}/{app-name}/
 ├── ks.yaml
 └── app/
     ├── kustomization.yaml
-    ├── helmrelease.yaml
-    └── ocirepository.yaml
+    └── helmrelease.yaml
 ```
 
 ### 3. Write the Flux Kustomization (`ks.yaml`)
@@ -119,7 +117,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
 ```
 
 ### 5. Register the app in the category kustomization

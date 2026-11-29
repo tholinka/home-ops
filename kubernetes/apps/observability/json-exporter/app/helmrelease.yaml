@@ -3,11 +3,15 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app json-exporter
+  name: json-exporter
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-json-exporter
+      ref:
+        tag: 0.20.2
+        digest: sha256:997e198bb8b4ce24c7e55b684fdd1b6973a736613fd2b7db9f36c5a33a1a2564
   interval: 1h
   values:
     fullnameOverride: json-exporter
