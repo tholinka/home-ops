@@ -26,5 +26,8 @@ spec:
   silences:
     - matchers:
         - name: alertname
-          value: ^(CephDaemonSlowOps|CephHealthWarning|CephMonDown|CephMonDownQuorumAtRisk|CephOSDDown|CephOSDDownHigh|CephOSDHostDown|CephSlowOps|KubeNodeEviction|KubeNodeNotReady|KubeNodeReadinessFlapping|KubeNodeUnreachable|TargetDown)$
-          matchType: '=~'
+          value: Watchdog
+          matchType: '!='
+        - name: alertgroup
+          value: tuppr.*
+          matchType: '!~'
