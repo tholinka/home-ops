@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 0.1.2
-    digest: sha256:392cd2f3e093bc87e4b2ec29c31f444f860a5a222a94cba035b3ab0069877f01
+    tag: 0.1.3
+    digest: sha256:69685c1fda033e621aa5c14add534dfc95a054394b59e07e3208b015d3591190
   url: oci://ghcr.io/home-operations/charts/snapshot-controller
