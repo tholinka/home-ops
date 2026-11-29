@@ -123,6 +123,11 @@ spec:
         spec:
           allowCrossNamespaceImport: true
     defaultRules:
+      rules:
+        RecordingRulesNoData:
+          spec:
+            # The kube-scheduler quantile rules often have no samples
+            expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules"}) without(id) < 1
       sources:
         # these are deployed as a separate HR, so we need to enable the rules that VM doesn't know about
         kube-state-metrics:
@@ -184,6 +189,16 @@ spec:
           memory: 1Gi
     vmagent:
       spec:
+        # On another node, vmagent keeps scraping into its queue while the vmsingle node restarts
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: vmsingle
+                  topologyKey: kubernetes.io/hostname
         extraArgs:
           promscrape.dropOriginalLabels: 'true'
           promscrape.maxScrapeSize: 50MiB
@@ -192,6 +207,7 @@ spec:
             cpu: 200m
           limits:
             cpu: 500m
+        useStrictSecurity: true
     vmalert:
       spec:
         extraArgs:
@@ -259,6 +275,7 @@ spec:
             requests:
               storage: 200Gi
           storageClassName: ceph-block
+        useStrictSecurity: true
     additionalVictoriaMetricsMap:
       dockerhub-rules:
         groups:
