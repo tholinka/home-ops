@@ -27,5 +27,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: paperless
-    namespace: flux-system
   targetNamespace: self-hosted

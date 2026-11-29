@@ -22,5 +22,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: lidarr
-    namespace: flux-system
   targetNamespace: media

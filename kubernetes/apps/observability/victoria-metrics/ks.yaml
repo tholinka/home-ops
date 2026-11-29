@@ -25,5 +25,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: victoria-metrics
-    namespace: flux-system
   targetNamespace: observability

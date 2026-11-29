@@ -16,7 +16,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: vernemq
-    namespace: flux-system
   targetNamespace: database
   postBuild:
     substitute:

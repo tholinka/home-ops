@@ -16,5 +16,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: upload-assistant
-    namespace: flux-system
   targetNamespace: media

@@ -20,5 +20,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: maintainerr
-    namespace: flux-system
   targetNamespace: media

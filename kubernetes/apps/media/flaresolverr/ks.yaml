@@ -14,5 +14,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: flaresolverr
-    namespace: flux-system
   targetNamespace: media

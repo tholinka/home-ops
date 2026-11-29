@@ -14,4 +14,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: pihole-nebula-sync
-    namespace: flux-system

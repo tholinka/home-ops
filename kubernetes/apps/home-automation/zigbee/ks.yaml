@@ -22,5 +22,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: zigbee
-    namespace: flux-system
   targetNamespace: home-automation

@@ -16,6 +16,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kguardian
-    namespace: flux-system
   targetNamespace: kguardian
   wait: true

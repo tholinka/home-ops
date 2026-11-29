@@ -22,7 +22,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: searxng
-    namespace: flux-system
   targetNamespace: self-hosted
   dependsOn:
     - name: dragonfly-cluster

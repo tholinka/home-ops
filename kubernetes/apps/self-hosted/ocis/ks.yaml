@@ -20,5 +20,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: ocis
-    namespace: flux-system
   targetNamespace: self-hosted

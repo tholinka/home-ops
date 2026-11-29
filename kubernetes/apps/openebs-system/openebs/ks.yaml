@@ -12,5 +12,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: openebs
-    namespace: flux-system
   wait: true

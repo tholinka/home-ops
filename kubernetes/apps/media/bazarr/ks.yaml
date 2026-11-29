@@ -21,5 +21,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: bazarr
-    namespace: flux-system
   targetNamespace: media

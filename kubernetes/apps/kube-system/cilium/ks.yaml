@@ -12,7 +12,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: cilium
-    namespace: flux-system
   postBuild:
     substitute:
       APP: *app

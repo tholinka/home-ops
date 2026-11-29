@@ -36,5 +36,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: immich
-    namespace: flux-system
   targetNamespace: self-hosted

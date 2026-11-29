@@ -16,7 +16,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: victoria-logs
-    namespace: flux-system
   targetNamespace: observability
   dependsOn:
     - name: crds-ready
@@ -34,7 +33,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: victoria-logs
-    namespace: flux-system
   targetNamespace: observability
   dependsOn:
     - name: victoria-logs

@@ -11,5 +11,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: publish-k8s-schemas
-    namespace: flux-system
   targetNamespace: self-hosted

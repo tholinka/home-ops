@@ -19,5 +19,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: octoeverywhere-connect
-    namespace: flux-system
   targetNamespace: self-hosted

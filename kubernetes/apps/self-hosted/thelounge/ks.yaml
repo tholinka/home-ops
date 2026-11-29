@@ -19,5 +19,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: thelounge
-    namespace: flux-system
   targetNamespace: self-hosted

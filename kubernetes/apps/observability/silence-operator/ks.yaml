@@ -11,7 +11,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: silence-operator
-    namespace: flux-system
   targetNamespace: observability
   wait: true
 ---
@@ -27,7 +26,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: silence-operator
-    namespace: flux-system
   targetNamespace: observability
   dependsOn:
     - name: silence-operator

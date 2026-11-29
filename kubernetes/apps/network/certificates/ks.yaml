@@ -11,7 +11,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: certificates
-    namespace: flux-system
   targetNamespace: &namespace network
   healthChecks:
     - apiVersion: v1
@@ -33,7 +32,6 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: certificates
-    namespace: flux-system
   targetNamespace: &namespace network
   healthChecks:
     - apiVersion: &certApi cert-manager.io/v1

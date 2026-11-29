@@ -17,4 +17,3 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: dnscrypt-proxy
-    namespace: flux-system

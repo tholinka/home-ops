@@ -16,5 +16,4 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: json-exporter
-    namespace: flux-system
   targetNamespace: observability
