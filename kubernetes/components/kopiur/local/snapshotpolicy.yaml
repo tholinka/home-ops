@@ -29,6 +29,9 @@ spec:
   sources:
     - pvc:
         name: ${APP}
+  staging:
+    # set to ReadOnlyMany for CephFS, so the csi directly mounts the snapshot with no clone
+    accessModes: ['${KOPIUR_STAGING_ACCESSMODES:=ReadWriteOnce}']
   verification:
     quick:
       schedule:
