@@ -14,5 +14,6 @@ spec:
     reloader:
       enableHA: true
       readOnlyRootFileSystem: true
+      reloadStrategy: annotations
       podMonitor:
         enabled: true
