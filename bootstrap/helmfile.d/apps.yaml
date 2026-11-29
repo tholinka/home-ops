@@ -7,6 +7,11 @@ helmDefaults:
   wait: true
   waitForJobs: true
 
+bases:
+  - default.yaml
+
+defaultInherit: default
+
 releases:
   - name: cilium
     namespace: kube-system
@@ -41,9 +46,6 @@ releases:
 
   - name: spegel
     namespace: system
-    chart: oci://ghcr.io/spegel-org/helm-charts/spegel
-    version: 0.8.2
-    values: *template
     needs: [kube-system/coredns]
 
   - name: cert-manager

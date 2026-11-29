@@ -9,15 +9,22 @@ helmDefaults:
     - --include-crds
     - --no-hooks
 
+bases:
+  - default.yaml
+
+defaultInherit: default
+
 releases:
   - name: external-secrets
-    namespace: external-secrets
+    namespace: security
 
   - name: envoy-gateway
     namespace: network
 
   - name: grafana-operator
     namespace: observability
+    labels:
+      path: grafana/app
 
   - name: prometheus-operator-crds
     namespace: observability
