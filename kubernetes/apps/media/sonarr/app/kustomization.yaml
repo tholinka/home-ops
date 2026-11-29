@@ -5,11 +5,12 @@ kind: Kustomization
 resources:
   - ./pvc.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
+  - ./ocirepository.yaml  
 configMapGenerator:
   - name: sonarr-configmap
     files:
       - refresh-series.sh=./resources/refresh-series.sh
+      - tag-codec.sh=./resources/tag-codec.sh
       - tag-resolution.sh=./resources/tag-resolution.sh
 generatorOptions:
   disableNameSuffixHash: true
