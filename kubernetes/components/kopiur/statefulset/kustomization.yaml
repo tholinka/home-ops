@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - ../local
+  - ../remote
+patches:
+  - target:
+      group: kopiur.home-operations.com
+      version: v1alpha1
+      kind: SnapshotPolicy
+    patch: |-
+      - op: replace
+        path: /spec/sources/0/pvc/name
+        value: ${KOPIUR_CLAIM:=config}-${APP}-0
+      - op: add
+        path: /spec/sources/0/sourcePathOverride
+        value: /pvc/${APP}

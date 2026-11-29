@@ -5,16 +5,17 @@ kind: Kustomization
 metadata:
   name: &app recyclarr
 spec:
-  interval: 1h
   components:
-    - ../../../../components/kopiur
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: crds-ready
       namespace: flux-system
+  interval: 1h
   path: ./kubernetes/apps/media/recyclarr/app
   postBuild:
     substitute:
       APP: *app
+      KOPIUR_CLAIM: state
   prune: true
   sourceRef:
     kind: ExternalArtifact
