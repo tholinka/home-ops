@@ -23,8 +23,6 @@ releases:
 
   - name: grafana-operator
     namespace: observability
-    labels:
-      path: grafana/app
 
   - name: prometheus-operator-crds
     namespace: observability

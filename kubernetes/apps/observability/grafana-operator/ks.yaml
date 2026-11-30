@@ -3,14 +3,14 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: grafana
+  name: &app grafana-operator
 spec:
   interval: 1h
-  path: ./kubernetes/apps/observability/grafana/app
+  path: ./kubernetes/apps/observability/grafana-operator/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: grafana
+    name: *app
   targetNamespace: observability
   wait: true
 ---
@@ -22,12 +22,12 @@ metadata:
 spec:
   interval: 1h
   dependsOn:
-    - name: grafana
+    - name: &op grafana-operator
     - name: crds-ready
       namespace: flux-system
-  path: ./kubernetes/apps/observability/grafana/instance
+  path: ./kubernetes/apps/observability/grafana-operator/instance
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: grafana
+    name: *op
   targetNamespace: observability
