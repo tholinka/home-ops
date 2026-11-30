@@ -13,6 +13,10 @@ spec:
         tag: 0.99.1
         digest: sha256:19c2c484b6fdec6301a5cbad6e937d7bb5f4970005725d3748f9fde444a36b5b
   interval: 1h
+  valuesFrom:
+    - kind: ConfigMap
+      name: flux-metrics-configmap
+      valuesKey: flux-metrics.yaml
   values:
     fullnameOverride: *app
     global:
@@ -102,7 +106,8 @@ spec:
       spec:
         externalURL: https://alertmanager.tholinka.dev
         image:
-          repository: quay.io/prometheus/alertmanager
+          # registry set on chart default level
+          repository: prometheus/alertmanager
         securityContext:
           runAsGroup: 2000
           runAsNonRoot: true
@@ -117,34 +122,79 @@ spec:
                   storage: 1Gi
       useManagedConfig: true
     defaultDashboards:
+      dashboards:
+        k8s-resources-multicluster:
+          enabled: false
+        k8s-resources-windows-cluster:
+          enabled: false
+        k8s-resources-windows-namespace:
+          enabled: false
+        k8s-resources-windows-pod:
+          enabled: false
+        k8s-windows-cluster-rsrc-use:
+          enabled: false
+        k8s-windows-node-rsrc-use:
+          enabled: false
+        nodes-aix:
+          enabled: false
+        nodes-darwin:
+          enabled: false
+        prometheus:
+          enabled: false
+        prometheus-remote-write:
+          enabled: false
       grafanaOperator:
         enabled: true
-        spec:
-          allowCrossNamespaceImport: true
     defaultDatasources:
       grafanaOperator:
         enabled: true
         spec:
           allowCrossNamespaceImport: true
+      victorialogs:
+        datasources:
+          - name: VictoriaLogs
+            access: proxy
+            uid: VictoriaLogs
+            type: victoriametrics-logs-datasource
     defaultRules:
       rules:
         RecordingRulesNoData:
           spec:
             # The kube-scheduler quantile rules often have no samples
             expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules"}) without(id) < 1
-      sources:
-        # these are deployed as a separate HR, so we need to enable the rules that VM doesn't know about
-        kube-state-metrics:
-          enabled: true
-        node-exporter:
-          enabled: true
-        victorialogs:
-          enabled: true
+    external:
+      grafana:
+        host: https://grafana.tholinka.dev
+        datasource: prometheus
     grafana:
       enabled: false
       forceDeployDatasource: true
-    kube-state-metrics:
-      enabled: false
+    kubelet:
+      vmScrape:
+        spec:
+          # This list replaces the chart's rules, which also copy every node label onto each series
+          relabelConfigs:
+            - sourceLabels: [__metrics_path__]
+              targetLabel: metrics_path
+            - targetLabel: job
+              replacement: kubelet
+    kubeApiServer:
+      vmScrape:
+        spec:
+          endpoints:
+            - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+              metricRelabelConfigs:
+                - action: drop
+                  regex: (etcd_request|apiserver_request_slo|apiserver_request_sli|apiserver_request)_duration_seconds_bucket;(0\.15|0\.2|0\.3|0\.35|0\.4|0\.45|0\.6|0\.7|0\.8|0\.9|1\.25|1\.5|1\.75|2|3|3\.5|4|4\.5|6|7|8|9|15|20|40|45|50)(\.0)?
+                  sourceLabels: [__name__, le]
+                - action: drop
+                  regex: (apiserver_request_body_size_bytes|apiserver_response_sizes|apiserver_storage_list_duration_seconds|apiserver_watch_cache_initialization_duration_seconds|apiserver_watch_cache_read_wait_seconds|apiserver_watch_events_dispatch_duration_seconds|apiserver_watch_events_sizes|apiserver_watch_list_duration_seconds|etcd_request_duration_seconds)_(bucket|count|sum)
+                  sourceLabels: [__name__]
+              port: https
+              scheme: https
+              tlsConfig:
+                caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+                serverName: kubernetes
     kubeControllerManager:
       vmScrape:
         spec:
@@ -157,13 +207,14 @@ spec:
     kubeEtcd:
       service:
         selector:
-          component: kube-apiserver
+          component: kube-apiserver # etcd runs on control plane nodes
         port: 2381
         targetPort: 2381
       vmScrape:
         spec:
           endpoints:
-            - scheme: http
+            - port: http-metrics
+              scheme: http
     kubeScheduler:
       vmScrape:
         spec:
@@ -174,7 +225,13 @@ spec:
               tlsConfig:
                 insecureSkipVerify: true
     prometheus-node-exporter:
-      enabled: false
+      hostNetwork: false
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64M
+        limits:
+          memory: 64M
     victoria-metrics-operator:
       crds:
         cleanup:
@@ -191,6 +248,61 @@ spec:
         limits:
           cpu: 120m
           memory: 1Gi
+    vlagent:
+      enabled: true
+      spec:
+        k8sCollector:
+          decolorizeFields:
+            - _msg
+          streamFields:
+            - kubernetes.pod_name
+            - kubernetes.pod_namespace
+            - kubernetes.container_name
+            - kubernetes.pod_labels.app.kubernetes.io/name
+        remoteWriteSettings:
+          maxDiskUsagePerURL: 10GB
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi
+    vlsingle:
+      enabled: true
+      route:
+        enabled: true
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Observability
+          gethomepage.dev/name: Victoria Logs
+          gethomepage.dev/icon: victorialogs.svg
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=vlsingle
+        hostnames:
+          - logs.tholinka.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        extraRules:
+          - filters:
+              - type: RequestRedirect
+                requestRedirect:
+                  path:
+                    type: ReplaceFullPath
+                    replaceFullPath: /select/vmui/
+                  statusCode: 302
+            matches:
+              - path:
+                  type: Exact
+                  value: /
+      spec:
+        retentionMaxDiskSpaceUsageBytes: 90GiB
+        retentionPeriod: 90d
+        storage:
+          resources:
+            requests:
+              storage: 100Gi
+          storageClassName: ceph-block
     vmagent:
       spec:
         # On another node, vmagent keeps scraping into its queue while the vmsingle node restarts
@@ -204,20 +316,25 @@ spec:
                       app.kubernetes.io/name: vmsingle
                   topologyKey: kubernetes.io/hostname
         extraArgs:
+          # Hides dropped targets and pre-relabel labels on the targets page
           promscrape.dropOriginalLabels: 'true'
-          promscrape.maxScrapeSize: 50MiB
+          # kube-apiserver serves about 13 MB of metrics, close to the 16 MiB default
+          promscrape.maxScrapeSize: 32MiB
+        # Clamp the intervals that other charts set on their monitors to the 20s default
+        maxScrapeInterval: 20s
+        minScrapeInterval: 20s
+        # A CPU request stops the operator from adding its default CPU limit
         resources:
           requests:
-            cpu: 200m
+            cpu: 50m
           limits:
             cpu: 500m
+            memory: 1Gi
         useStrictSecurity: true
     vmalert:
       spec:
         extraArgs:
           external.url: https://alerts.tholinka.dev
-        datasource:
-          url: http://vmauth-victoria-metrics.observability.svc.cluster.local:8427
       route:
         enabled: true
         annotations:
@@ -231,20 +348,6 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: network
-    vmauth:
-      enabled: true
-      spec:
-        extraArgs:
-          requestBufferSize: '65536'
-        unauthorizedUserAccessSpec:
-          url_map:
-            - src_paths:
-                - /api/v1/query.*
-                - /api/v1/label/.*
-              url_prefix: http://vmsingle-victoria-metrics.observability.svc.cluster.local:8428
-            - src_paths:
-                - /select/logsql/.*
-              url_prefix: http://victoria-logs.observability.svc.cluster.local:9428
     vmsingle:
       route:
         annotations:
@@ -272,7 +375,7 @@ spec:
             memory: 1Gi
           limits:
             cpu: 2
-            memory: 2Gi
+            memory: 4Gi
         retentionPeriod: 400d
         storage:
           resources:
@@ -280,7 +383,7 @@ spec:
               storage: 200Gi
           storageClassName: ceph-block
         useStrictSecurity: true
-    additionalVictoriaMetricsMap:
+    extraRules:
       dockerhub-rules:
         groups:
           - name: dockerhub
@@ -307,7 +410,7 @@ spec:
             rules:
               - alert: BtrfsDeviceErrorsDetected
                 annotations:
-                  sumamry: BTRFS device {{$labels.device}} on {{$labels.kubernetes_node}}@{{$labels.instance}} detected an error of type {{$labels.type}}
+                  summary: BTRFS device {{$labels.device}} on {{$labels.instance}} detected an error of type {{$labels.type}}
                 expr: node_btrfs_device_errors_total > 0
                 labels:
                   severity: critical
