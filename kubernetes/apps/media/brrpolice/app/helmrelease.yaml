@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/zariel/charts/brrpolice
       ref:
-        tag: 0.16.5
-        digest: sha256:9b3219db6e3d1b7e92ef5d075a875d16576bd99746f0b5cfaa7e8749d838e7db
+        tag: 0.16.6
+        digest: sha256:71f63e03420c3ec1f21ca277d60eaf5a3c1bf4d26bdf44da60cb4e4448120033
   driftDetection:
     ignore:
       - paths: [/spec/replicas]
