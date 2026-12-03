@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/gatus-sidecar
       ref:
-        tag: 0.6.1
-        digest: sha256:4546dff67b99ad3cc5cbe5c142758bf9b8349de088b8f58df5f8d2c21dba40f8
+        tag: 0.6.2
+        digest: sha256:b68b049eb8eb4e75de41d363d9d313092efaf0266a0a71c4f3e9682ba1aac120
   interval: 1h
   values:
     nameOverride: *app
