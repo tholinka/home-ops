@@ -24,8 +24,8 @@ spec:
             args:
               - --stt-library=qwen3-asr
               - --vad-clip=qwen3-asr
-              # - --qwen3-asr-streaming # TODO enable when 3.10.0 is out
-              # - --model craigandrews/qwen3-asr-1.7b-onnx-int4-merged
+              - --qwen3-asr-streaming
+              - --model craigandrews/qwen3-asr-1.7b-onnx-int4-merged
               - --language=en
               - --hass-token=$(HASS_LONG_LIVED_TOKEN)
               - --hass-api=http://home-assistant.home-automation.svc.cluster.local/api
