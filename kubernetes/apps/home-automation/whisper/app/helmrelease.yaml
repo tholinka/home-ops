@@ -29,6 +29,7 @@ spec:
               # - --model=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 # v2 is better for english
               - --stt-library=qwen3-asr
               - --vad-clip=qwen3-asr
+              - --qwen3-asr-streaming
               - --language=en
               - --hass-token=$(HASS_LONG_LIVED_TOKEN)
               - --hass-api=http://home-assistant.home-automation.svc.cluster.local/api
