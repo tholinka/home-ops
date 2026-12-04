@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/goauthentik/helm-charts/authentik
       ref:
-        tag: 2026.8.7
-        digest: sha256:03711d23188e580d0a740500e683239db854ca3ed0cb5086abda8a5ea93be0c2
+        tag: 2026.11.0
+        digest: sha256:fa303d033d4e32b27f291f222cdca76082126edcb4e7fbafa7d0f394a70881e5
   driftDetection:
     ignore:
       - paths: [/spec/replicas]
