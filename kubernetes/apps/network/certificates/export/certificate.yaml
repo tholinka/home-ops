@@ -14,3 +14,7 @@ spec:
     - '*.tholinka.dev'
   usages:
     - 'digital signature'
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+    rotationPolicy: Always
