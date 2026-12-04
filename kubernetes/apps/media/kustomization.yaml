@@ -9,6 +9,7 @@ resources:
   - ./bookboss/ks.yaml
   - ./brrpolice/ks.yaml
   - ./chaski/ks.yaml
+  - ./cleanrr/ks.yaml
   - ./flaresolverr/ks.yaml
   - ./lidarr/ks.yaml
   - ./maintainerr/ks.yaml
