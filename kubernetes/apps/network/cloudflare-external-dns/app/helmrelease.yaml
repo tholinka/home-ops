@@ -9,10 +9,10 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://ghcr.io/home-operations/charts-mirror/external-dns
+      url: oci://registry.k8s.io/external-dns/charts/external-dns
       ref:
         tag: 1.24.0
-        digest: sha256:5485987599c2f007d914dab0ecc638cf8615ce68833c377fffdf068ddfbf13b6
+        digest: sha256:1273036048cd516dfd077a27b653c15c28aba69b676ec3b081e00be90abec8a5
   values:
     provider:
       name: cloudflare
