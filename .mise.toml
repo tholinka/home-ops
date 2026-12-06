@@ -10,7 +10,7 @@ JUST_UNSTABLE = "1"
 
 "aqua:evilmartians/lefthook" = "2.3.1"
 "aqua:postfinance/topf" = "0.6.2"
-"aqua:helmfile/vals" = "0.52.0"
+"aqua:helmfile/vals" = "0.53.0"
 "aqua:koalaman/shellcheck" = "0.12.0"
 "aqua:zizmorcore/zizmor" = "1.33.1"
 "github:guarnz/deadvalues" = "v0.2.0-rc.1"
