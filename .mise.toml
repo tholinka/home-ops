@@ -8,7 +8,7 @@ JUST_UNSTABLE = "1"
 [tools]
 "packslip:github.com/helmfile/helmfile" = "1.8.2"
 
-"aqua:evilmartians/lefthook" = "2.3.1"
+"aqua:evilmartians/lefthook" = "2.3.2"
 "aqua:postfinance/topf" = "0.6.2"
 "aqua:helmfile/vals" = "0.53.0"
 "aqua:koalaman/shellcheck" = "0.12.0"
