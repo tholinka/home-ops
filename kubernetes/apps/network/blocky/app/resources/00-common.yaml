@@ -6,7 +6,6 @@
 #   quad9-doh-ip6-port443-nofilter-ecs-pri   -> https://dns12.quad9.net/dns-query (IPv6)
 #   nextdns-ipv6                             -> https://dns.nextdns.io/dns-query
 upstreams:
-  strategy: parallel_best
   groups:
     default:
       - https://dns10.quad9.net/dns-query
@@ -30,20 +29,16 @@ bootstrapDns:
 dnssec:
   validate: true
 
-fqdnOnly:
-  enable: true
-
 conditional:
   fallbackUpstream: true
   mapping:
     tholinka.dev: tcp+udp:192.168.21.7
     168.192.in-addr.arpa: 192.168.20.1
-    # fd83:43a4:6dab::/48 - unifi never sets PTRs for IPv6 addresses anyway
-    # if they ever start to, we should add the ::/56 here as well
+    # fd83:43a4:6dab::/48 - IPv6 SLAAC never has PTRs for anyway
+    # if we ever switch to DHCPv6, we should add the ::/56 here as well
     b.a.d.6.4.a.3.4.3.8.d.f.ip6.arpa: 192.168.20.1
 
 customDNS:
-  customTTL: 1h
   mapping:
     localhost: 192.168.1.1,::1
 
@@ -131,7 +126,6 @@ blocking:
     # UniFi router other VLAN interfaces (unblocked)
     192.168.5.1: [unblocked]
     192.168.30.1: [unblocked]
-  blockType: zeroIp
   loading:
     refreshPeriod: 24h
     strategy: fast
@@ -140,7 +134,6 @@ blocking:
 
 caching:
   minTime: 1m
-  maxTime: 24h
   prefetching: true
 
 clientLookup:
@@ -148,14 +141,6 @@ clientLookup:
 
 prometheus:
   enable: true
-  path: /metrics
-
-log:
-  level: info
-  format: json
-
-queryLog:
-  type: console
 
 ports:
   dns: 53
