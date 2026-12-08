@@ -169,7 +169,7 @@ spec:
     external:
       grafana:
         host: https://grafana.tholinka.dev
-        datasource: prometheus
+        datasource: VictoriaMetrics
     grafana:
       enabled: false
       forceDeployDatasource: true
