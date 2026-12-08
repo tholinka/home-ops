@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-k8s-stack
       ref:
-        tag: 0.100.0
-        digest: sha256:b705b420320fc17d4c0b666596dfe927a1f4f0e78e9de5b8b308a1e37f89e40d
+        tag: 0.100.1
+        digest: sha256:671e8ae709184d2046bb261de9d0c5ed458062b826c044f4771cfd5a3661179c
   interval: 1h
   valuesFrom:
     - kind: ConfigMap
@@ -22,6 +22,8 @@ spec:
     global:
       image:
         registry: quay.io
+      license:
+        acceptEULA: true
     alertmanager:
       config:
         route:
@@ -388,7 +390,6 @@ spec:
       spec:
         extraArgs:
           downsampling.period: 30d:5m,180d:1h
-          eula: 'true'
         resources:
           requests:
             cpu: 250m
