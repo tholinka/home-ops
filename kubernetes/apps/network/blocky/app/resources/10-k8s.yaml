@@ -1,0 +1,18 @@
+---
+redis:
+  address: localhost:6379
+  required: false
+  connectionAttempts: 10
+  connectionCooldown: 3s
+
+queryLog:
+  # TODO: migrate to timescale & up retention once it supports postgres 19?
+  type: postgresql
+  target: postgresql://blocky@postgres-cluster-rw.database.svc.cluster.local:5432/blocky?sslmode=verify-full&sslcert=/var/run/secrets/postgresql/tls.crt&sslkey=/var/run/secrets/postgresql/tls.key&sslrootcert=/var/run/secrets/postgresql/ca.crt
+  logRetentionDays: 7
+  flushInterval: 5m # reduce WALs
+  creationAttempts: 5
+  creationCooldown: 2s
+
+clientLookup:
+  upstream: 10.96.0.10

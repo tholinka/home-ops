@@ -1,0 +1,101 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app k8s-gateway
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://codeberg.org/k8s-gateway/charts/k8s-gateway
+      ref:
+        tag: 4.0.1
+        digest: sha256:98df27ca64a00845e8ea05b3b8d36cae6533a4cd7d13b18c871be2b33e7810fd
+  values:
+    replicaCount: 3
+    priorityClassName: system-cluster-critical
+    serviceType: LoadBalancer
+    service:
+      externalTrafficPolicy: Local
+      ipFamilyPolicy: PreferDualStack
+      annotations:
+        lbipam.cilium.io/ips: 192.168.21.7, fd83:43a4:6dab:21::7
+    prometheus:
+      service:
+        enabled: true
+      monitor:
+        enabled: true
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      seccompProfile:
+        type: RuntimeDefault
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+          - ALL
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+    affinity:
+      podAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                  - key: app.kubernetes.io/name
+                    operator: In
+                    values:
+                      - blocky
+              topologyKey: kubernetes.io/hostname
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                  - key: app.kubernetes.io/name
+                    operator: In
+                    values:
+                      - *app
+              topologyKey: kubernetes.io/hostname
+    servers:
+      - zones:
+          - zone: .
+            use_tcp: true
+        port: 53
+        plugins:
+          - name: log
+          - name: errors
+          # Serves a /health endpoint on :8080, required for livenessProbe
+          - name: health
+            configBlock: |-
+              lameduck 10s
+          # Serves a /ready endpoint on :8181, required for readinessProbe
+          - name: ready
+          # Serves a /metrics endpoint on :9153, required for serviceMonitor
+          - name: prometheus
+            parameters: 0.0.0.0:9153
+          - name: k8s_gateway
+            parameters: tholinka.dev
+            configBlock: |-
+              resources HTTPRoute TLSRoute GRPCRoute Service
+              loadBalancerAddressPreference ip
+              ttl 1
+              fallthrough
+          - name: forward # need to forward for schemas, etc domains
+            parameters: . tls://9.9.9.10 tls://2620:fe::10
+            configBlock: |-
+              tls_servername dns10.quad9.net
+          - name: loop
+          - name: reload
+          - name: loadbalance

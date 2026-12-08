@@ -107,7 +107,7 @@ metadata:
     external-dns.kubernetes.io/target: &hostname external.tholinka.dev
     gatus.home-operations.com/endpoint: |-
       client:
-        dns-resolver: tcp://192.168.21.7:53
+        dns-resolver: tcp://192.168.20.1:53
       group: external
 spec:
   gatewayClassName: envoy

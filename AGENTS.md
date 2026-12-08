@@ -264,26 +264,26 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 
 Run `just --list {bootstrap,kube,talos}` to see all available recipes. The justfile is organized into modular files under `bootstrap/`, `kubernetes/`, and `talos/` directories.
 
-| Command                               | Description                                                        |
-| ------------------------------------- | ------------------------------------------------------------------ |
-| `just bootstrap cluster`              | Bootstrap Talos, Kubernetes, and Flux - **⚠️ Only when requested** |
-| `just talos generate-config`          | Generate Talos configs from talconfig.yaml                         |
-| `just talos apply-node <ip>`          | Apply Talos config to a single node                                |
-| `just talos apply-cluster`            | Apply Talos config to all nodes                                    |
-| `just talos upgrade-node <ip>`        | Upgrade Talos on a single node                                     |
-| `just talos upgrade-cluster`          | Upgrade Talos on all nodes                                         |
-| `just talos reboot-node <ip>`         | Reboot a single node                                               |
-| `just talos reboot-cluster`           | Reboot entire cluster                                              |
-| `just talos shutdown-node <ip>`       | Shutdown a single node                                             |
-| `just talos shutdown-cluster`         | Shutdown entire cluster                                            |
-| `just talos reset-node <ip>`          | Reset a node to factory state                                      |
-| `just talos reset-cluster`            | Reset entire cluster                                               |
-| `just talos healthy-nodes`            | Wait for all nodes to be healthy                                   |
-| `just kube browse-pvc <ns> <name>`    | Mount a PVC to a temporary container                               |
-| `just kube node-shell <node>`         | Open a shell on a cluster node                                     |
-| `just kube prune-pods`                | Delete Failed/Pending/Succeeded pods                               |
-| `just kube sync <resource>`           | Force sync a Flux or ExternalSecrets resource (hr/ks/es/etc)       |
-| `just kube view-secret <ns> <secret>` | View a Kubernetes secret value                                     |
+| Command                               | Description                                                                                                             |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `just bootstrap cluster`              | Bootstrap Talos, Kubernetes, and Flux - **⚠️ Only when requested**                                                      |
+| `just talos generate-config`          | Generate Talos configs from talconfig.yaml (only required for manual verification - apply-node/cluster does not use it) |
+| `just talos apply-node <ip>`          | Apply Talos config to a single node (uses in-memory generate-config)                                                    |
+| `just talos apply-cluster`            | Apply Talos config to all nodes (uses in-memory generate-config)                                                        |
+| `just talos upgrade-node <ip>`        | Upgrade Talos on a single node                                                                                          |
+| `just talos upgrade-cluster`          | Upgrade Talos on all nodes                                                                                              |
+| `just talos reboot-node <ip>`         | Reboot a single node                                                                                                    |
+| `just talos reboot-cluster`           | Reboot entire cluster                                                                                                   |
+| `just talos shutdown-node <ip>`       | Shutdown a single node                                                                                                  |
+| `just talos shutdown-cluster`         | Shutdown entire cluster                                                                                                 |
+| `just talos reset-node <ip>`          | Reset a node to factory state                                                                                           |
+| `just talos reset-cluster`            | Reset entire cluster                                                                                                    |
+| `just talos healthy-nodes`            | Wait for all nodes to be healthy                                                                                        |
+| `just kube browse-pvc <ns> <name>`    | Mount a PVC to a temporary container                                                                                    |
+| `just kube node-shell <node>`         | Open a shell on a cluster node                                                                                          |
+| `just kube prune-pods`                | Delete Failed/Pending/Succeeded pods                                                                                    |
+| `just kube sync <resource>`           | Force sync a Flux or ExternalSecrets resource (hr/ks/es/etc)                                                            |
+| `just kube view-secret <ns> <secret>` | View a Kubernetes secret value                                                                                          |
 
 ---
 

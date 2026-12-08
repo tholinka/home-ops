@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: postgres-grafana-read
+spec:
+  cluster:
+    name: postgres-cluster
+  name: grafana-read
+  comment: 'Grafana read-only user'
+  login: true
+  superuser: false
+  databaseRoleReclaimPolicy: delete
+  disablePassword: true
+  inRoles:
+    - pg_read_all_data

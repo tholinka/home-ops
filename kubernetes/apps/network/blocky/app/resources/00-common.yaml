@@ -1,0 +1,162 @@
+---
+# Fastest anycast servers benchmarked from dnscrypt-proxy:
+#   quad9-doh-ip6-port443-nofilter-pri       -> https://dns10.quad9.net/dns-query (IPv6)
+#   quad9-doh-ip4-port443-nofilter-pri       -> https://dns10.quad9.net/dns-query (IPv4)
+#   quad9-doh-ip4-port443-nofilter-ecs-pri   -> https://dns12.quad9.net/dns-query (IPv4)
+#   quad9-doh-ip6-port443-nofilter-ecs-pri   -> https://dns12.quad9.net/dns-query (IPv6)
+#   nextdns-ipv6                             -> https://dns.nextdns.io/dns-query
+upstreams:
+  strategy: parallel_best
+  groups:
+    default:
+      - https://dns10.quad9.net/dns-query
+      - https://dns12.quad9.net/dns-query
+      - https://dns.nextdns.io/dns-query
+
+bootstrapDns:
+  - upstream: https://dns10.quad9.net/dns-query
+    ips:
+      - 9.9.9.10
+      - '2620:fe::10'
+  - upstream: https://dns12.quad9.net/dns-query
+    ips:
+      - 9.9.9.12
+      - '2620:fe::12'
+  - upstream: https://dns.nextdns.io/dns-query
+    ips:
+      - 45.90.28.0
+      - '2a07:a8c0::'
+
+dnssec:
+  validate: true
+
+fqdnOnly:
+  enable: true
+
+conditional:
+  fallbackUpstream: true
+  mapping:
+    tholinka.dev: tcp+udp:192.168.21.7
+    168.192.in-addr.arpa: 192.168.20.1
+    # fd83:43a4:6dab::/48 - unifi never sets PTRs for IPv6 addresses anyway
+    # if they ever start to, we should add the ::/56 here as well
+    b.a.d.6.4.a.3.4.3.8.d.f.ip6.arpa: 192.168.20.1
+
+customDNS:
+  customTTL: 1h
+  mapping:
+    localhost: 192.168.1.1,::1
+
+    pon.internal: 192.168.11.1
+
+    cluster.servers.internal: 192.168.21.2,fd83:43a4:6dab:21::2
+    router.tholinka.dev: 192.168.20.1,192.168.5.1,192.168.30.1
+
+    pikvm.internal: 192.168.5.15 # wifi
+    pikvm.servers.internal: 192.168.20.110
+    switch.kvm.iot.internal: 192.168.30.70
+
+    doorbell.iot.internal: 192.168.30.21
+    nvr.iot.internal: 192.168.30.22
+
+    zwave.iot.internal: 192.168.30.28
+    zigbee.iot.internal: 192.168.30.29
+
+    garage.iot.internal: 192.168.30.30
+    charger.iot.internal: 192.168.30.32
+    thermostat.iot.internal: 192.168.30.36
+
+    bedroom.air.iot.internal: 192.168.30.71
+    outdoor.air.iot.internal: 192.168.30.72
+    living.air.iot.internal: 192.168.30.73
+
+    cc.3dprinter.iot.internal: 192.168.30.110
+
+    ha-voice.iot.internal: 192.168.30.151
+
+    comma.iot.internal: 192.168.30.20
+
+    t1.computers.internal: 192.168.5.10
+    t2.computers.internal: 192.168.5.12
+
+    nas.servers.internal: 192.168.20.100
+
+    l1.servers.internal: 192.168.20.61
+    l2.servers.internal: 192.168.20.62
+    l3.servers.internal: 192.168.20.63
+
+    h1.servers.internal: 192.168.20.71
+    h2.servers.internal: 192.168.20.72
+    h3.servers.internal: 192.168.20.73
+    h4.servers.internal: 192.168.20.74
+
+    plex.servers.internal: 192.168.21.30,fd83:43a4:6dab:21::30
+
+blocking:
+  denylists:
+    unblocked: []
+    default:
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh.txt
+      # I don't even use most of these lol
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.amazon.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.apple.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.huawei.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.samsung.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.tiktok.extended.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.lgwebos.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.roku.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.vivo.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.oppo-realme.txt
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.xiaomi.txt
+  allowlists:
+    default:
+      - |-
+        # manual allow entries
+  clientGroupsBlock:
+    default: [default]
+    # Cluster pod and service subnets (unblocked)
+    10.69.0.0/16: [unblocked]
+    fc69::/108: [unblocked]
+    10.96.0.0/16: [unblocked]
+    fc96::/108: [unblocked]
+    # Entire server VLAN and Cilium LB pool (unblocked for nodes, CoreDNS fallback to NAS, and router .20.1)
+    192.168.20.0/24: [unblocked]
+    192.168.21.0/24: [unblocked]
+    fd83:43a4:6dab:20::/64: [unblocked]
+    fd83:43a4:6dab:21::/64: [unblocked]
+    '${IPV6_PREFIX}::/64': [unblocked]
+    # UniFi router other VLAN interfaces (unblocked)
+    192.168.5.1: [unblocked]
+    192.168.30.1: [unblocked]
+  blockType: zeroIp
+  loading:
+    refreshPeriod: 24h
+    strategy: fast
+    downloads:
+      timeout: 5m
+
+caching:
+  minTime: 1m
+  maxTime: 24h
+  prefetching: true
+
+clientLookup:
+  upstream: 192.168.20.1
+
+prometheus:
+  enable: true
+  path: /metrics
+
+log:
+  level: info
+  format: json
+
+queryLog:
+  type: console
+
+ports:
+  dns: 53
+  http: 4000

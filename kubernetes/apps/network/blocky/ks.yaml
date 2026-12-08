@@ -1,0 +1,25 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app blocky
+spec:
+  interval: 1h
+  targetNamespace: network
+  components:
+    - ../../../../components/cnpg/app-template
+    - ../../../../components/dragonfly/app-template-tunnel
+  path: ./kubernetes/apps/network/blocky/app
+  postBuild:
+    substitute:
+      APP: *app
+    substituteFrom:
+      - kind: Secret
+        name: ipv6
+        optional: false
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: *app
+  wait: true

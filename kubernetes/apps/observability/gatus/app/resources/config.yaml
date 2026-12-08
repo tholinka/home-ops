@@ -25,8 +25,8 @@ ui:
 
 connectivity:
   checker:
-    # dnscrypt-proxy
-    target: 192.168.21.7:53
+    # blocky
+    target: 192.168.21.6:53
     interval: 1m
 
 endpoints:

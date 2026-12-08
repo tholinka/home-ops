@@ -36,7 +36,7 @@ kind: ResolverConfig
 #   - address: fd83:43a4:6dab:21::6
 #   - address: 1.1.1.1
 searchDomains:
-  disableDefault: true
+  domains: []
 hostDNS:
   enabled: true
   forwardKubeDNSToHost: true # Requires Cilium socketLB features

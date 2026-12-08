@@ -102,8 +102,8 @@ spec:
       #   parentRefs:
       #     - name: envoy-external
       #       namespace: network
-      #   annotations:
-      #     externaldns.enable.custom/internal: 'false'
+      #   labels:
+      #     k8s-gateway.dns/ignore: 'true'
     persistence:
       config:
         type: configMap

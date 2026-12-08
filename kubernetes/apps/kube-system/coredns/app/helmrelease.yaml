@@ -35,8 +35,13 @@ spec:
               lameduck 10s
           - name: ready
           - name: rewrite
-            # don't spam pihole with envoy-gateway requests
-            parameters: name exact envoy-gateway envoy-gateway.cluster.local
+            # strip dashed pod IP prefixes and .svc.cluster.local from PTR responses for blocky clientLookup
+            # (CoreDNS evaluates multiple answer rules in reverse order)
+            parameters: stop
+            configBlock: |-
+              name suffix .arpa .arpa
+              answer value ^victoria-metrics-core-dns\.kube-system\.$ kube-dns.kube-system.
+              answer value ^(?:(?:\d+-\d+-\d+-\d+|fc69-[0-9a-f-]+)\.)?(.+)\.svc\.cluster\.local\.$ {1}.
           - name: kubernetes
             parameters: cluster.local in-addr.arpa ip6.arpa
             configBlock: |-
@@ -46,19 +51,21 @@ spec:
           - name: autopath
             parameters: '@kubernetes'
           - name: forward
-            parameters: internal. dns://192.168.21.6 dns://192.168.20.100
+            # blocky forwards arpa to coredns (to pick up pod names), coredns forwards arpa to router to pick up reverse DNS for local network devices
+            parameters: 168.192.in-addr.arpa. dns://192.168.20.1
             configBlock: |-
-              policy sequential
               health_check 5s
           - name: forward
-            parameters: tholinka.dev. dns://192.168.21.6 dns://192.168.20.100
+            # same as ipv4 arpa - Routers never set PTRs for SLAAC IPv6 addresses anyway, but it would for DHCPv6 if we used it
+            parameters: ip6.arpa. dns://192.168.20.1
             configBlock: |-
-              policy sequential
+              except 9.6.c.f.ip6.arpa 6.9.c.f.ip6.arpa
               health_check 5s
           - name: forward
-            parameters: . dns://192.168.21.6 dns://192.168.20.100 #dns://192.168.21.7 tls://1.1.1.1 tls://1.0.0.1
+            # forward all other requests to blocky
+            parameters: . dns://192.168.21.6 dns://192.168.20.100
             configBlock: |-
-              tls_servername cloudflare-dns.com
+              except 69.10.in-addr.arpa 96.10.in-addr.arpa 9.6.c.f.ip6.arpa 6.9.c.f.ip6.arpa
               policy sequential
               health_check 5s
           - name: cache
@@ -89,8 +96,7 @@ spec:
                   - key: app.kubernetes.io/name
                     operator: In
                     values:
-                      - pihole
-                      - dnscrypt-proxy
+                      - blocky
               topologyKey: kubernetes.io/hostname
       podAntiAffinity:
         preferredDuringSchedulingIgnoredDuringExecution:

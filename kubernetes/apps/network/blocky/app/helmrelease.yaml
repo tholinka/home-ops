@@ -3,7 +3,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app dnscrypt-proxy
+  name: &app blocky
 spec:
   interval: 1h
   chart:
@@ -21,30 +21,41 @@ spec:
         replicas: 3
         strategy: RollingUpdate
         rollingUpdate:
-          maxUnavailable: 1
-          maxSurge: 1
+          unavailable: 1
+          surge: 1
         containers:
           app:
             image:
-              repository: ghcr.io/klutchell/dnscrypt-proxy
-              tag: 2.1.21@sha256:058435a8cb813840954b21417dfe26eb707d01f455fd599ef1e24d67a217b3ed
+              repository: ghcr.io/0xerr0r/blocky
+              tag: v0.38.0@sha256:04a5467be7b950b04e0070a50bf6d5e8b701f60ca58dc5753f514390dc884092
+            env:
+              BLOCKY_CONFIG_FILE: /config
+              GOMEMLIMIT: 1536MiB
             probes:
-              liveness: &dnscrypt-probes
+              liveness: &probe
                 enabled: true
                 custom: true
-                spec:
+                spec: &probeSpec
                   exec:
                     command:
-                      - /usr/local/bin/dnsprobe
-                      - localhost
-                      - '127.0.0.1'
-              readiness: *dnscrypt-probes
+                      - /app/blocky
+                      - healthcheck
+                  failureThreshold: 3
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+              readiness: *probe
+              startup:
+                <<: *probe
+                spec:
+                  <<: *probeSpec
+                  failureThreshold: 30
+                  periodSeconds: 5
             resources:
               requests:
-                cpu: 20m
-                memory: 32Mi
+                cpu: 50m
+                memory: 768Mi
               limits:
-                memory: 64Mi
+                memory: 2Gi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -61,7 +72,7 @@ spec:
                     - key: app.kubernetes.io/name
                       operator: In
                       values:
-                        - pihole
+                        - k8s-gateway
                 topologyKey: kubernetes.io/hostname
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -72,82 +83,62 @@ spec:
                     - key: app.kubernetes.io/name
                       operator: In
                       values:
-                        - dnscrypt-proxy
+                        - *app
                 topologyKey: kubernetes.io/hostname
       hostUsers: false
+      priorityClassName: system-cluster-critical
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
-      priorityClassName: system-cluster-critical
-      dnsPolicy: None
-      dnsConfig:
-        nameservers:
-          - 1.1.1.1
-        options:
-          - name: ndots
-            value: '1'
+        seccompProfile:
+          type: RuntimeDefault
 
     service:
-      *app :
+      app:
+        forceRename: *app
+        controller: *app
         type: LoadBalancer
         ipFamilies: [IPv4, IPv6]
         ipFamilyPolicy: PreferDualStack
         externalTrafficPolicy: Local
         annotations:
-          lbipam.cilium.io/ips: 192.168.21.7, fd83:43a4:6dab:21::7
+          lbipam.cilium.io/ips: 192.168.21.6, fd83:43a4:6dab:21::6
         ports:
-          http:
-            primary: true
-            port: 80
           dns-udp:
             port: 53
             protocol: UDP
           dns-tcp:
             port: 53
+            protocol: TCP
 
-    route:
+      metrics:
+        controller: *app
+        ports:
+          http:
+            port: 4000
+
+    serviceMonitor:
       app:
-        hostnames: ['{{ .Release.Name }}.tholinka.dev']
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
-        rules:
-          - backendRefs: [{}]
-            sessionPersistence:
-              sessionName: *app
-              type: Cookie
-              absoluteTimeout: 35m
-        annotations:
-          gethomepage.dev/enabled: 'true'
-          gethomepage.dev/group: Infrastructure
-          gethomepage.dev/name: Dnscrypt Proxy
-          gethomepage.dev/icon: azure-dns.svg
-
-    # victoria can't consume: cannot unmarshal tags: missing comma after tag
-    # serviceMonitor:
-    #   app:
-    #     endpoints:
-    #       - port: http
-    #         scheme: http
-    #         path: /metrics
-    #         interval: 1m
-    #         scrapeTimeout: 10s
+        service:
+          identifier: metrics
+        endpoints:
+          - port: http
+            scheme: http
+            path: /metrics
+            interval: 1m
+            scrapeTimeout: 10s
 
     persistence:
-      tmpfs:
-        type: emptyDir
-        globalMounts:
-          - path: /config
-            subPath: config
-      config-map:
+      config:
         type: configMap
-        name: dnscrypt-proxy-configmap
-        advancedMounts:
-          *app :
-            app:
-              - path: /config/dnscrypt-proxy.toml
-                subPath: dnscrypt-proxy.toml
-                readOnly: true
+        name: blocky-configmap
+        globalMounts:
+          - path: /config/00-common.yaml
+            subPath: 00-common.yaml
+            readOnly: true
+          - path: /config/10-k8s.yaml
+            subPath: 10-k8s.yaml
+            readOnly: true

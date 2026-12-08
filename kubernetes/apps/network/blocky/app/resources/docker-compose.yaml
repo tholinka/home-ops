@@ -1,0 +1,50 @@
+---
+# docker-compose for the fallback Blocky instance running on the NAS
+services:
+  blocky-init:
+    image: alpine:latest
+    pull_policy: always
+    restart: 'no'
+    environment:
+      # Set to the servers VLAN IPv6 /64 prefix (e.g. from `ip -6 a`), without trailing ::/64
+      IPV6_PREFIX: CHANGE_ME
+    command:
+      - sh
+      - -eu
+      - -c
+      - |
+        url="https://raw.githubusercontent.com/tholinka/home-ops/refs/heads/main/kubernetes/apps/network/blocky/app/resources/00-common.yaml"
+        if wget -qO /config/00-common.yaml.tmp "$$url"; then
+          sed 's|$${IPV6_PREFIX}|'"$${IPV6_PREFIX}"'|g' /config/00-common.yaml.tmp > /config/00-common.yaml
+          rm -f /config/00-common.yaml.tmp
+        elif [ ! -f /config/00-common.yaml ]; then
+          echo "Failed to download 00-common.yaml and no cached copy exists" >&2
+          exit 1
+        fi
+    volumes:
+      - ./config:/config
+
+  blocky:
+    image: ghcr.io/0xerr0r/blocky:latest
+    restart: always
+    pull_policy: always
+    depends_on:
+      blocky-init:
+        condition: service_completed_successfully
+    network_mode: host # don't ever rewrite incoming IP
+    # ports:
+    #   - 53:53/tcp
+    #   - 53:53/udp
+    #   - 4000:4000/tcp
+    environment:
+      TZ: America/Chicago
+      BLOCKY_CONFIG_FILE: /config
+      GOMEMLIMIT: 1536MiB
+    healthcheck:
+      test:
+        - CMD
+        - /app/blocky
+        - healthcheck
+      start_period: 1m
+    volumes:
+      - ./config:/config:ro
