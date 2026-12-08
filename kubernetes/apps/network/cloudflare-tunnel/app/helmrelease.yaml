@@ -39,18 +39,25 @@ spec:
               - auto
               - run
             probes:
-              liveness: &probes
+              liveness:
                 enabled: true
                 custom: true
-                spec:
+                spec: &probeSpec
                   httpGet:
-                    path: /ready
+                    path: /healthcheck
                     port: &port 8080
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
                   failureThreshold: 3
-              readiness: *probes
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  <<: *probeSpec
+                  httpGet:
+                    path: /ready
+                    port: *port
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
