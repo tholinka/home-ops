@@ -8,16 +8,6 @@ spec:
   groups:
     - name: smartctl-exporter.rules
       rules:
-        - alert: SmartDeviceHighTemperature
-          expr: |
-            smartctl_device_temperature{temperature_type="current"} > 70
-          for: 5m
-          annotations:
-            summary: >
-              Mounted drive {{ $labels.device }} on device {{ $labels.instance }} has a temperature higher than 70°C
-          labels:
-            severity: critical
-
         - alert: SmartDeviceTestFailed
           # skip all QEMU drives, they don't support SMART
           expr: |

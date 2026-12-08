@@ -161,11 +161,47 @@ spec:
             uid: VictoriaLogs
             type: victoriametrics-logs-datasource
     defaultRules:
+      groups:
+        vm-health:
+          rules:
+            TooManyLogs:
+              spec:
+                # vmagent logs warnings on scrape failures (already covered by TargetDown)
+                expr: sum(increase(vm_log_messages_total{job!="vmagent-victoria-metrics",level="warn"}[5m])) without (app_version, location, is_printed) > 0
       rules:
+        KubeHpaMaxedOut:
+          spec:
+            # Ignore scale-to-zero HPAs (named silent-*)
+            expr: |
+              (
+                kube_horizontalpodautoscaler_status_current_replicas{job="kube-state-metrics",horizontalpodautoscaler!~"silent-.*"}
+                  ==
+                kube_horizontalpodautoscaler_spec_max_replicas{job="kube-state-metrics"}
+              )
+              and on(namespace, horizontalpodautoscaler, cluster) (
+                kube_horizontalpodautoscaler_spec_max_replicas{job="kube-state-metrics"}
+                  !=
+                kube_horizontalpodautoscaler_spec_min_replicas{job="kube-state-metrics"}
+              )
+        NodeSystemSaturation:
+          # Load-per-core alert fires frequently even when CPU is healthy
+          enabled: false
         RecordingRulesNoData:
           spec:
-            # The kube-scheduler quantile rules often have no samples
-            expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules"}) without(id) < 1
+            # The kube-scheduler quantile and authentik recording rules often have no samples
+            expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules",group!~"authentik.*"}) without(id) < 1
+        TooManyScrapeErrors:
+          # TargetDown already alerts on actual scrape failures
+          enabled: false
+        UncleanShutdown:
+          # Avoid noisy alerts after node restarts
+          enabled: false
+        etcdDatabaseHighFragmentationRatio:
+          enabled: false
+        etcdHighCommitDurations:
+          enabled: false
+        etcdMemberCommunicationSlow:
+          enabled: false
     external:
       grafana:
         host: https://grafana.tholinka.dev
