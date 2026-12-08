@@ -81,7 +81,7 @@ spec:
 
         - id: internet_power_usage
           title: Internet Power
-          query: round(ha_sensor_power_w{entity="sensor.internet_outlet_current_consumption"}, 0.1)
+          query: round(ha_sensor_power_w{entity="sensor.internet_plug_power"}, 0.1)
           valueExpr: humanizeCommas(math.round(result)) + "w"
           colorExpr: 'colorScale(result, [70.0, 100.0], ["green", "orange", "red"])'
 
