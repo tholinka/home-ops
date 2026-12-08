@@ -41,9 +41,6 @@ jobs:
         uses: guarnz/deadvalues@bf976a16c96760c62ac6339a8a985231006777d9 # v0.2.0-rc.2
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
-          # can drop version after v0.2.0 is released
-          # renovate: datasource=github-releases depName=guarnz/deadvalues
-          version: v0.2.0-rc.1
           path: kubernetes
           mode: all
           fail-on-scan: dead
