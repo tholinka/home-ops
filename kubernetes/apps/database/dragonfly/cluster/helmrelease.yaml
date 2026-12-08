@@ -18,7 +18,6 @@ spec:
       *app :
         annotations:
           reloader.stakater.com/auto: 'true'
-
         containers:
           app:
             image:
@@ -61,6 +60,14 @@ spec:
 
     defaultPodOptions:
       hostUsers: false
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: dragonfly
+                  role: master
+              topologyKey: kubernetes.io/hostname
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
