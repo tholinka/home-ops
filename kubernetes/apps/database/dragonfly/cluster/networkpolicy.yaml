@@ -25,7 +25,7 @@ spec:
               control-plane: controller-manager
         - namespaceSelector: *dbNamespace
           podSelector:
-            matchLabels:
+            matchLabels: &labels
               app: dragonfly-cluster
               app.kubernetes.io/name: dragonfly
               app.kubernetes.io/part-of: dragonfly
@@ -38,9 +38,6 @@ spec:
             matchLabels:
               app.kubernetes.io/name: dfguard
   podSelector:
-    matchLabels:
-      app: dragonfly-cluster
-      app.kubernetes.io/name: dragonfly
-      app.kubernetes.io/part-of: dragonfly
+    matchLabels: *labels
   policyTypes:
     - Ingress

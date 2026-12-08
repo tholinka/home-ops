@@ -65,7 +65,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchLabels:
-                  app: dragonfly
+                  app: &cluster dragonfly-cluster
                   role: master
               topologyKey: kubernetes.io/hostname
       securityContext:
@@ -133,7 +133,7 @@ spec:
           - toEndpoints:
               - matchLabels:
                   k8s:io.kubernetes.pod.namespace: database
-                  app: dragonfly-cluster
+                  app: *cluster
                   app.kubernetes.io/name: dragonfly
                   app.kubernetes.io/part-of: dragonfly
             toPorts:
