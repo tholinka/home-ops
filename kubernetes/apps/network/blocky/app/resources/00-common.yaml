@@ -96,6 +96,7 @@ blocking:
   denylists:
     unblocked: []
     default:
+      - https://tholinka.github.io/projects/hosts/hosts
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.txt
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh.txt
@@ -113,8 +114,7 @@ blocking:
       - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.xiaomi.txt
   allowlists:
     default:
-      - |-
-        # manual allow entries
+      - https://tholinka.github.io/projects/hosts/allowlist
   clientGroupsBlock:
     default: [default]
     # Cluster pod and service subnets (unblocked)
