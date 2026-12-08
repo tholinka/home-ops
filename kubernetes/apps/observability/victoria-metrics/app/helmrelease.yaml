@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-k8s-stack
       ref:
-        tag: 0.99.1
-        digest: sha256:19c2c484b6fdec6301a5cbad6e937d7bb5f4970005725d3748f9fde444a36b5b
+        tag: 0.100.0
+        digest: sha256:b705b420320fc17d4c0b666596dfe927a1f4f0e78e9de5b8b308a1e37f89e40d
   interval: 1h
   valuesFrom:
     - kind: ConfigMap
@@ -123,26 +123,30 @@ spec:
       useManagedConfig: true
     defaultDashboards:
       dashboards:
-        k8s-resources-multicluster:
-          enabled: false
-        k8s-resources-windows-cluster:
-          enabled: false
-        k8s-resources-windows-namespace:
-          enabled: false
-        k8s-resources-windows-pod:
-          enabled: false
-        k8s-windows-cluster-rsrc-use:
-          enabled: false
-        k8s-windows-node-rsrc-use:
-          enabled: false
-        nodes-aix:
-          enabled: false
-        nodes-darwin:
-          enabled: false
-        prometheus:
-          enabled: false
-        prometheus-remote-write:
-          enabled: false
+        apiserver:
+          enabled: true
+        k8s-resources-cluster:
+          enabled: true
+        k8s-resources-namespace:
+          enabled: true
+        k8s-resources-node:
+          enabled: true
+        k8s-resources-nodes-overview:
+          enabled: true
+        k8s-resources-pod:
+          enabled: true
+        k8s-resources-workload:
+          enabled: true
+        k8s-resources-workloads-namespace:
+          enabled: true
+        node-cluster-rsrc-use:
+          enabled: true
+        node-rsrc-use:
+          enabled: true
+        nodes:
+          enabled: true
+        persistentvolumesusage:
+          enabled: true
       grafanaOperator:
         enabled: true
     defaultDatasources:
