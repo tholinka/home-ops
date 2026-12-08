@@ -12,7 +12,6 @@ spec:
     - ../../../../components/ext-auth
     - ../../../../components/ext-auth/two
     - ../../../../components/ext-auth/three
-    - ../../../../components/ext-auth/four
   interval: 1h
   path: ./kubernetes/apps/observability/victoria-metrics/app
   prune: true
@@ -20,9 +19,8 @@ spec:
     substitute:
       APP: *app
       EXT_AUTH_TARGET: vmsingle-victoria-metrics
-      EXT_AUTH_TARGET_2: vmalert-victoria-metrics
-      EXT_AUTH_TARGET_3: vmalertmanager-victoria-metrics
-      EXT_AUTH_TARGET_4: vlsingle-victoria-metrics
+      EXT_AUTH_TARGET_2: vmalertmanager-victoria-metrics
+      EXT_AUTH_TARGET_3: vlsingle-victoria-metrics
 
   sourceRef:
     kind: ExternalArtifact

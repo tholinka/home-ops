@@ -335,23 +335,6 @@ spec:
             cpu: 500m
             memory: 1Gi
         useStrictSecurity: true
-    vmalert:
-      spec:
-        extraArgs:
-          external.url: https://alerts.tholinka.dev
-      route:
-        enabled: true
-        annotations:
-          gethomepage.dev/enabled: 'true'
-          gethomepage.dev/group: Observability
-          gethomepage.dev/name: Victoria Metrics Alerts
-          gethomepage.dev/icon: victoriametrics.svg
-          gethomepage.dev/pod-selector: app.kubernetes.io/name=vmalert
-        hostnames:
-          - alerts.tholinka.dev
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
     vmsingle:
       route:
         annotations:
