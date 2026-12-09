@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/bjw-s-labs/helm/multus
       ref:
-        tag: 1.3.6
-        digest: sha256:50645510475a4aaf0690202aff7088bc9f483481e5eb110d45d24c87323b1100
+        tag: 1.3.7
+        digest: sha256:1bf73c4deac0ee7c0801f73727d69d3f5afd5a1f99423efeda97b2b503b188d1
   values:
     multus:
       resources:
