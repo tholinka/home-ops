@@ -90,9 +90,9 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 768Mi
+                memory: 1Gi
               limits:
-                memory: 2Gi
+                memory: 4Gi
           gotenberg:
             image:
               repository: mirror.gcr.io/gotenberg/gotenberg
