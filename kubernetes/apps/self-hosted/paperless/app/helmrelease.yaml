@@ -74,6 +74,15 @@ spec:
               PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: 'true'
               PAPERLESS_DISABLE_REGULAR_LOGIN: 'true'
               PAPERLESS_OCR_USER_ARGS: '{"invalidate_digital_signatures": true}'
+
+              # Configure AI
+              PAPERLESS_AI_ENABLED: 'true'
+              PAPERLESS_AI_LLM_BACKEND: openai-like
+              PAPERLESS_AI_LLM_ENDPOINT: https://openrouter.ai/api/v1
+              PAPERLESS_AI_LLM_MODEL: '~deepseek/deepseek-flash-latest'
+              PAPERLESS_AI_LLM_EXTRA_PARAMS: '{"extra_body": {"reasoning": {"enabled": false}}}'
+              PAPERLESS_AI_LLM_EMBEDDING_BACKEND: openai-like
+              PAPERLESS_AI_LLM_EMBEDDING_MODEL: qwen/qwen3-embedding-8b
             envFrom:
               - externalSecretRef:
                   identifier: env
@@ -216,6 +225,7 @@ spec:
               PAPERLESS_ADMIN_USER: '{{ .PAPERLESS_ADMIN_USER }}'
               PAPERLESS_ADMIN_PASSWORD: '{{ .PAPERLESS_ADMIN_PASSWORD }}'
               PAPERLESS_SECRET_KEY: '{{ .PAPERLESS_SECRET_KEY }}'
+              PAPERLESS_AI_LLM_API_KEY: '{{ .PAPERLESS_OPENROUTER_API_KEY }}'
               PAPERLESS_SOCIALACCOUNT_PROVIDERS: >
                 {
                   "openid_connect": {
