@@ -6,7 +6,7 @@ redis:
 queryLog:
   # TODO: migrate to timescale & up retention once it supports postgres 19?
   type: postgresql
-  target: postgresql://blocky@postgres-cluster-rw.database.svc.cluster.local:5432/blocky?sslmode=verify-full&sslcert=/var/run/secrets/postgresql/tls.crt&sslkey=/var/run/secrets/postgresql/tls.key&sslrootcert=/var/run/secrets/postgresql/ca.crt
+  target: postgresql://blocky@${DATABASE_CLUSTER}-rw.database.svc.cluster.local:5432/blocky?sslmode=verify-full&sslcert=/var/run/secrets/postgresql/tls.crt&sslkey=/var/run/secrets/postgresql/tls.key&sslrootcert=/var/run/secrets/postgresql/ca.crt
   logRetentionDays: 7
   flushInterval: 5m # reduce WALs
 

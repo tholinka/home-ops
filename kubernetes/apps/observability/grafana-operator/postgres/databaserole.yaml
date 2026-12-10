@@ -3,10 +3,10 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: DatabaseRole
 metadata:
-  name: postgres-${APP}-grafana-read
+  name: postgres-nobackup-grafana-read
 spec:
   cluster:
-    name: postgres-${APP}
+    name: postgres-nobackup
   name: grafana-read
   comment: 'Grafana read-only user'
   login: true
