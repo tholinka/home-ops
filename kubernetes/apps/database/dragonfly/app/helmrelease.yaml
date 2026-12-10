@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/dragonflydb/dragonfly-operator/helm/dragonfly-operator
       ref:
-        tag: v1.8.0
-        digest: sha256:c52cf016eafb100f2b4f8d7f4f1469b743aac0787a992dbda88cac4544a2eb14
+        tag: v1.9.0
+        digest: sha256:c1a84b25795fe9254358cf9dd6c216658c89422d1c1e85df86f1d23628116db9
   values:
     replicaCount: 2
     rbacProxy:
