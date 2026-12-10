@@ -10,7 +10,7 @@ spec:
       app.kubernetes.io/name: &app ${APP}
       dragonflydb.io/acl: 'true' # seems to be dropped when directly on the resourcesetinputprovider? weird
   interval: 1h
-  path: ./kubernetes/components/dragonfly/manual/database
+  path: ./kubernetes/apps/database/dragonfly-component
   postBuild:
     substitute:
       APP: *app
@@ -19,8 +19,8 @@ spec:
   retryInterval: 2m
   sourceRef:
     kind: ExternalArtifact
-    name: components-dragonfly
-    namespace: flux-system
-  targetNamespace: database
+    name: dragonfly-component
+    namespace: &namespace database
+  targetNamespace: *namespace
   timeout: 5m
   wait: false

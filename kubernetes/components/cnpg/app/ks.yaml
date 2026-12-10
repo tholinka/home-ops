@@ -9,7 +9,7 @@ spec:
     - name: cnpg
       namespace: &namespace database
   interval: 1h
-  path: ./kubernetes/components/cnpg/app/database
+  path: ./kubernetes/apps/database/cnpg-component
   postBuild:
     substitute:
       APP: ${APP}
@@ -25,8 +25,8 @@ spec:
   retryInterval: 2m
   sourceRef:
     kind: ExternalArtifact
-    name: components-cnpg
-    namespace: flux-system
+    name: cnpg-component
+    namespace: *namespace
   targetNamespace: *namespace
   timeout: 5m
   wait: false
