@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
       ref:
-        tag: 7.1.0
-        digest: sha256:051d24eb21b58d0fd791269ecd5fdf2555bb783b9d5ba07bcf43134fa6c57091
+        tag: 7.2.0
+        digest: sha256:9c770365da978a1b2efe532421aa8039f95191ef9f80dc1886bfcdbdfa574fe6
   interval: 1h
   valuesFrom:
     - targetPath: auth.oidc.clientId
