@@ -8,5 +8,5 @@ spec:
   name: ${APP}
   owner: ${OWNER}
   cluster:
-    name: postgres-cluster
+    name: ${CLUSTER:=postgres-cluster}
   extensions: ${EXTENSIONS:=${emptyArray}}

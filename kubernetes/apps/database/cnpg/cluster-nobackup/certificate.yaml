@@ -3,19 +3,16 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: &name postgres-cluster-server-cert
+  name: &name postgres-${APP}-server-cert
 spec:
   secretName: *name
   dnsNames:
-    - postgres-cluster-rw
-    - postgres-cluster-rw.database.svc
-    - postgres-cluster-rw.database.svc.cluster.local
-    - postgres-cluster-r
-    - postgres-cluster-r.database.svc
-    - postgres-cluster-r.database.svc.cluster.local
-    - postgres-cluster-ro
-    - postgres-cluster-ro.database.svc
-    - postgres-cluster-ro.database.svc.cluster.local
+    - postgres-${APP}-rw.database.svc
+    - postgres-${APP}-rw.database.svc.cluster.local
+    - postgres-${APP}-r.database.svc
+    - postgres-${APP}-r.database.svc.cluster.local
+    - postgres-${APP}-ro.database.svc
+    - postgres-${APP}-ro.database.svc.cluster.local
   subject:
     countries:
       - US
@@ -33,7 +30,7 @@ spec:
     labels:
       cnpg.io/reload: ''
   issuerRef:
-    name: postgres-cluster-server-ca
+    name: postgres-${APP}-server-ca
     kind: Issuer
     group: cert-manager.io
 ---
@@ -41,7 +38,7 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: &name postgres-cluster-client-cert
+  name: &name postgres-${APP}-client-cert
 spec:
   secretName: *name
   secretTemplate:

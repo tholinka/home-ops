@@ -3,9 +3,8 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: &name postgres-${APP}
+  name: postgres-${APP}
   annotations:
-    cnpg.io/skipEmptyWalArchiveCheck: 'enabled'
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   instances: 2
@@ -15,10 +14,10 @@ spec:
   primaryUpdateStrategy: unsupervised
 
   certificates:
-    serverTLSSecret: postgres-cluster-server-cert
-    serverCASecret: postgres-cluster-server-ca
+    serverTLSSecret: postgres-${APP}-server-cert
+    serverCASecret: postgres-${APP}-server-ca
     clientCASecret: postgres-cluster-client-ca
-    replicationTLSSecret: postgres-cluster-client-cert
+    replicationTLSSecret: postgres-${APP}-client-cert
 
   storage:
     size: 5Gi
@@ -41,9 +40,9 @@ spec:
     parameters:
       max_connections: '600'
       shared_buffers: 512MB
-      wal_compression: "zstd"
+      wal_compression: zstd
       # Hybrid post-quantum key exchange first, classical groups as fallback.
-      ssl_groups: "X25519MLKEM768:X25519"
+      ssl_groups: X25519MLKEM768:X25519
 
     pg_hba:
       - hostnossl all all 10.69.0.0/16      scram-sha-256
@@ -63,27 +62,6 @@ spec:
 
   monitoring:
     enablePodMonitor: false # deprecated - https://github.com/cloudnative-pg/cloudnative-pg/pull/8753
-
-  plugins: # comment when doing for a temporary cluster for a single db restore
-    - name: barman-cloud.cloudnative-pg.io
-      isWALArchiver: true
-      parameters:
-        barmanObjectName: *name
-        serverName: *name
-
-  bootstrap:
-    recovery:
-      source: source
-      # recoveryTarget:
-      #   targetTime: '2026-05-22T10:00:00.000000-05:00'
-
-  externalClusters:
-    - name: source
-      plugin:
-        name: barman-cloud.cloudnative-pg.io
-        parameters:
-          barmanObjectName: *name
-          serverName: *name
 
   managed:
     services:

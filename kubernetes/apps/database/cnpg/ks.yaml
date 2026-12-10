@@ -82,3 +82,32 @@ spec:
     - apiVersion: *postgresVersion
       kind: *postgresKind
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app postgres-nobackup
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/database/cnpg/cluster-nobackup
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: cnpg
+  targetNamespace: &namespace database
+  dependsOn:
+    - name: cnpg-crds
+      namespace: database
+  postBuild:
+    substitute:
+      APP: nobackup
+  healthChecks:
+    - apiVersion: &postgresVersion postgresql.cnpg.io/v1
+      kind: &postgresKind Cluster
+      namespace: *namespace
+      name: *app
+  healthCheckExprs:
+    - apiVersion: *postgresVersion
+      kind: *postgresKind
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')

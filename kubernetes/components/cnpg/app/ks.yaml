@@ -13,9 +13,12 @@ spec:
   postBuild:
     substitute:
       APP: ${APP}
+      CLUSTER: ${DATABASE_CLUSTER:=postgres-cluster}
       OWNER: ${DATABASE_OWNER:=${APP}}
       EXTENSIONS: ${q:='}${DATABASE_EXTENSIONS:=}${q:='}
+      PERMISSIONS: ${q:='}${DATABASE_PERMISSIONS:=}${q:='}
       emptyArray: '[]'
+      emptyObject: '{}'
   healthChecks:
     - kind: Database
       namespace: *namespace

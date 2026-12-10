@@ -3,10 +3,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: &name postgres-cluster-server-ca
+  name: &name postgres-${APP}-server-ca
 spec:
   isCA: true
-  commonName: postgres-cluster-ca
+  commonName: postgres-${APP}-ca
   secretName: *name
   subject:
     countries:
@@ -22,18 +22,12 @@ spec:
     critical: true
     permitted:
       dnsDomains:
-        - postgres-cluster-rw
-        - postgres-cluster-rw.database
-        - postgres-cluster-rw.database.svc
-        - postgres-cluster-rw.database.svc.cluster.local
-        - postgres-cluster-r
-        - postgres-cluster-r.database
-        - postgres-cluster-r.database.svc
-        - postgres-cluster-r.database.svc.cluster.local
-        - postgres-cluster-ro
-        - postgres-cluster-ro.database
-        - postgres-cluster-ro.database.svc
-        - postgres-cluster-ro.database.svc.cluster.local
+        - postgres-${APP}-rw.database.svc
+        - postgres-${APP}-rw.database.svc.cluster.local
+        - postgres-${APP}-r.database.svc
+        - postgres-${APP}-r.database.svc.cluster.local
+        - postgres-${APP}-ro.database.svc
+        - postgres-${APP}-ro.database.svc.cluster.local
   duration: 8766h # 1 year
   privateKey:
     algorithm: ECDSA
@@ -49,7 +43,7 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Issuer
 metadata:
-  name: &name postgres-cluster-server-ca
+  name: &name postgres-${APP}-server-ca
 spec:
   ca:
     secretName: *name

@@ -3,11 +3,39 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ca.yaml
-  - certificate.yaml
-  - cluster.yaml
+  - ../cluster-nobackup
   - databaserole.yaml
   - externalsecret.yaml
   - objectstore.yaml
-  - podmonitor.yaml
   - scheduledbackup.yaml
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      version: v1
+      kind: Cluster
+    patch: |-
+      apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      metadata:
+        name: unused
+        annotations:
+          cnpg.io/skipEmptyWalArchiveCheck: 'enabled'
+      spec:
+        plugins: # comment when doing a temporary cluster for a single db restore
+          - name: barman-cloud.cloudnative-pg.io
+            isWALArchiver: true
+            parameters:
+              barmanObjectName: &name postgres-${APP}
+              serverName: *name
+        bootstrap:
+          recovery:
+            source: source
+            # recoveryTarget:
+            #   targetTime: '2026-05-22T10:00:00.000000-05:00'
+        externalClusters:
+          - name: source
+            plugin:
+              name: barman-cloud.cloudnative-pg.io
+              parameters:
+                barmanObjectName: *name
+                serverName: *name

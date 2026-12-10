@@ -1,27 +1,26 @@
 # cloudnative-pg cluster
 
+Kustomize overlay for a CloudNativePG cluster (`postgres-${APP}`) with S3 backups/recovery (`ObjectStore`, `ScheduledBackup`, S3 credentials, `barman-cloud` WAL archiving, and `bootstrap.recovery`).
+
+It builds on the `../cluster-nobackup` base, which can also be used directly for a local-only cluster without backups/recovery (bootstraps via `initdb`).
+
 ## Variables to set
 
 ```yaml
-  dependsOn:
-    - name: cnpg-crds
-  postBuild:
-    substitute:
-      APP: *app # required
-      CNPG_REPLICAS: '1 '# default
-      CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:17.6-standard-trixie@sha256:e185037ad4c926fece1d3cfd1ec99680a862d7d02b160354e263a04a2d46b5f5 # required
-      CNPG_SIZE: 2Gi # default
-      CNPG_STORAGECLASS: openebs-hostpath # default
-      CNPG_REQUESTS_CPU: 500m # default
-      CNPG_LIMITS_MEMORY: 2Gi # default
-    subsituteFrom:
-      # backup/restore requires:
-      #S3_POSTGRES_STORAGE: https://s3.url
-      #S3_POSTGRES_BUCKET: postgres
-      # which is provided by a secret in cnpg-crds
-      - kind: Secret
-        name: cnpg-objectstore-substitute
-        optional: false
+dependsOn:
+  - name: cnpg-crds
+    namespace: database
+postBuild:
+  substitute:
+    APP: cluster # required — cluster is named postgres-${APP}
+  substituteFrom:
+    # Required for backup/restore (not needed for cluster-nobackup):
+    #   S3_POSTGRES_STORAGE: https://s3.url
+    #   S3_POSTGRES_BUCKET: postgres
+    # Provided by cnpg-crds (along with the shared postgres-cluster-client-ca secret).
+    - kind: Secret
+      name: cnpg-objectstore-substitute
+      optional: false
 ```
 
 ## HealthChecks
@@ -36,4 +35,15 @@ healthCheckExprs:
   - apiVersion: *postgresVersion
     kind: *postgresKind
     current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
+```
+
+## Targeting a cluster from an app
+
+Apps using `components/cnpg/app` or `components/cnpg/app-template` default to `postgres-cluster`. Set `DATABASE_CLUSTER` in `postBuild.substitute` to target another cluster:
+
+```yaml
+postBuild:
+  substitute:
+    APP: *app
+    DATABASE_CLUSTER: postgres-nobackup # default: postgres-cluster
 ```

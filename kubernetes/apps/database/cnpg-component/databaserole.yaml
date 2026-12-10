@@ -6,7 +6,7 @@ metadata:
   name: postgres-${OWNER}
 spec:
   cluster:
-    name: postgres-cluster
+    name: ${CLUSTER:=postgres-cluster}
   name: ${OWNER}
   comment: '${APP} user'
   login: true
