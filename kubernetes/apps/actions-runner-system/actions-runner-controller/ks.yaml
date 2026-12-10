@@ -24,6 +24,10 @@ spec:
     - name: actions-runner-controller
   interval: 1h
   path: ./kubernetes/apps/actions-runner-system/actions-runner-controller/runners
+  postBuild:
+    substitute:
+      # renovate: datasource=custom.talos-factory depName=siderolabs/talos
+      TALOSCTL_VERSION: v1.14.8
   prune: true
   sourceRef:
     kind: ExternalArtifact

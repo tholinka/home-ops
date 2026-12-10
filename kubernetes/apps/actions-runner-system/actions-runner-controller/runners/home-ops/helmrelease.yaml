@@ -46,6 +46,9 @@ spec:
               - mountPath: /var/run/secrets/talos.dev
                 name: talos
                 readOnly: true
+              - mountPath: /opt/talosctl
+                name: talosctl
+                readOnly: true
         securityContext:
           fsGroup: 1001
           fsGroupChangePolicy: OnRootMismatch
@@ -54,3 +57,7 @@ spec:
           - name: talos
             secret:
               secretName: *name
+          - name: talosctl
+            image:
+              reference: ghcr.io/siderolabs/talosctl:${TALOSCTL_VERSION}
+              pullPolicy: IfNotPresent
