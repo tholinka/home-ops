@@ -16,6 +16,18 @@ spec:
 apiVersion: observability.giantswarm.io/v1alpha2
 kind: Silence
 metadata:
+  name: ceph-node-diskspace-annoyance # if I temp mount something on the nas, I don't need ceph alerts amount it
+spec:
+  matchers:
+    - name: alertname
+      value: CephNodeDiskspaceWarning
+    - name: mountpoint
+      value: /mnt
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/observability.giantswarm.io/silence_v1alpha2.json
+apiVersion: observability.giantswarm.io/v1alpha2
+kind: Silence
+metadata:
   # there are separate btrfs warnings setup, since the defaults aren't accurate for btrfs
   name: no-regular-filesystem-out-of-space-warning-on-btrfs
 spec:
