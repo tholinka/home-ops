@@ -85,5 +85,5 @@ spec:
                   k8s:io.kubernetes.pod.namespace: *gatewayns
             toPorts:
               - ports:
-                  - port: '9000'
+                  - port: '80'
                     protocol: TCP
