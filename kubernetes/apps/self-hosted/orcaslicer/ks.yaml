@@ -7,7 +7,7 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
     - ../../../../components/kopiur
   dependsOn:
     - name: crds-ready
@@ -16,6 +16,9 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: OrcaSlicer
+      OIDC_LOGO_NAME: orca-slicer
+      OIDC_HOSTNAME: orca
       KOPIUR_PUID: '911'
       KOPIUR_PGID: '911'
   prune: true

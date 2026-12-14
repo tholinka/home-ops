@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/gateway.envoyproxy.io/securitypolicy_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: ${APP}
+spec:
+  oidc:
+    provider:
+      issuer: https://auth.tholinka.dev
+    clientIDRef:
+      name: ${OIDC_SECRET_NAME:-${APP}-oidc-credentials}
+    clientSecret:
+      name: ${OIDC_SECRET_NAME:-${APP}-oidc-credentials}
+    refreshToken: true
+    scopes:
+      - openid
+      - profile
+      - email
+  targetRefs:
+    - group: ${EXT_AUTH_GROUP:-gateway.networking.k8s.io}
+      kind: ${EXT_AUTH_KIND:-HTTPRoute}
+      name: ${EXT_AUTH_TARGET:-${APP}}

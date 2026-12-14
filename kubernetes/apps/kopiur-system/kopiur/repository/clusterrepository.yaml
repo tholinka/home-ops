@@ -49,7 +49,7 @@ spec:
     timezone: America/Chicago
   # server:
   #   auth:
-  #     # we netpol the service so only the gateway can reach it, and put it behind authentik
+  #     # we netpol the service so only the gateway can reach it, and put it behind pocket-id
   #     insecure:
   #       acknowledgeInsecure: true
   #   namespace: *namespace
@@ -105,7 +105,7 @@ spec:
     timezone: America/Chicago
   # server:
   #   auth:
-  #     # we netpol the service so only the gateway can reach it, and put it behind authentik
+  #     # we netpol the service so only the gateway can reach it, and put it behind pocket-id
   #     insecure:
   #       acknowledgeInsecure: true
   #   namespace: *namespace

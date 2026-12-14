@@ -12,6 +12,8 @@ spec:
     - ../../../../components/scaler/instance
     - ../../../../components/cnpg/app-template
     - ../../../../components/dragonfly/app-template-tunnel
+    - ../../../../components/auth
+    - ../../../../components/auth/backchannel
   dependsOn:
     - name: dragonfly-cluster
       namespace: database
@@ -23,6 +25,10 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Immich
+      OIDC_HOSTNAME: photos
+      OIDC_CALLBACK_PATH: /auth/login
+      OIDC_BACKCHANNEL_LOGOUT_PATH: /api/oauth/backchannel-logout
       SCALER_NAME: immich-server
 
       DATABASE_EXTENSIONS: |

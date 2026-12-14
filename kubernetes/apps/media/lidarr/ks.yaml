@@ -9,7 +9,7 @@ spec:
   components:
     - ../../../../components/kopiur
     - ../../../../components/scaler/instance
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -18,6 +18,9 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 10Gi
+      OIDC_NAME: Lidarr
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media
   prune: true
   sourceRef:
     kind: ExternalArtifact

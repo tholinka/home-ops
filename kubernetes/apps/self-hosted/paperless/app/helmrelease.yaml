@@ -190,8 +190,8 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
-          gethomepage.dev/name: Paperless
-          gethomepage.dev/icon: sh-paperless-ngx.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
           gethomepage.dev/widget.type: paperlessngx
           gethomepage.dev/widget.url: http://{{ .Release.Name }}.self-hosted.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_PAPERLESS_TOKEN}}`}}'
@@ -230,19 +230,30 @@ spec:
               PAPERLESS_SOCIALACCOUNT_PROVIDERS: >
                 {
                   "openid_connect": {
+                    "SCOPE": ["openid", "profile", "email"],
+                    "OAUTH_PKCE_ENABLED": true,
                     "APPS": [
                       {
-                        "provider_id": "authentik",
-                        "name": "Authentik",
-                        "client_id": "{{ .PAPERLESS_OAUTH_CLIENT_ID }}",
+                        "provider_id": "pocket-id",
+                        "name": "Pocket ID",
+                        "client_id": "paperless",
                         "secret": "{{ .PAPERLESS_OAUTH_CLIENT_SECRET }}",
                         "settings": {
-                          "server_url": "https://auth.tholinka.dev/application/o/paperless/.well-known/openid-configuration"
+                          "server_url": "https://auth.tholinka.dev"
                         }
                       }
                     ]
                   }
                 }
+        dataFrom:
+          - extract:
+              key: *app
+      oidc:
+        target:
+          name: paperless-oidc-secret
+          template:
+            data:
+              client-secret: '{{ .PAPERLESS_OAUTH_CLIENT_SECRET }}'
         dataFrom:
           - extract:
               key: *app

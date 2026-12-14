@@ -67,15 +67,15 @@ spec:
     route:
       *app :
         hostnames:
-          - orca.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: Orcaslicer
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Home
-          gethomepage.dev/icon: sh-orca-slicer.svg
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
 
     persistence:
       config:

@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/pocketid.internal/pocketidusergroup_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: grafana-admins
+spec:
+  name: Grafana Admins
+  friendlyName: Grafana Admins
+  users:
+    userRefs:
+      - name: admin
+        namespace: security
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/pocketid.internal/pocketidusergroup_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: grafana-editors
+spec:
+  name: Grafana Editors
+  friendlyName: Grafana Editors
+  users: {}

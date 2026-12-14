@@ -37,3 +37,7 @@ spec:
       name: httproutes.gateway.networking.k8s.io
     - <<: *crds
       name: securitypolicies.gateway.envoyproxy.io
+    - <<: *crds
+      name: pocketidoidcclients.pocketid.internal
+    - <<: *crds
+      name: pocketidusergroups.pocketid.internal

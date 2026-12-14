@@ -36,12 +36,13 @@ spec:
 
               # oidc
               QUI__OIDC_ENABLED: true
-              QUI__OIDC_ISSUER: https://auth.tholinka.dev/application/o/qui/
               QUI__OIDC_REDIRECT_URL: https://qui.tholinka.dev/api/auth/oidc/callback
               QUI__OIDC_DISABLE_BUILT_IN_LOGIN: true
             envFrom:
               - externalSecretRef:
                   identifier: env
+              - secretRef:
+                  name: qui-oidc-credentials
             probes:
               liveness: &probes
                 enabled: true
@@ -110,8 +111,6 @@ spec:
           template:
             data:
               QUI__SESSION_SECRET: '{{ .QUI_SESSION_SECRET }}'
-              QUI__OIDC_CLIENT_ID: '{{ .QUI_OIDC_CLIENT_ID }}'
-              QUI__OIDC_CLIENT_SECRET: '{{ .QUI_OIDC_CLIENT_SECRET }}'
 
         dataFrom:
           - extract:

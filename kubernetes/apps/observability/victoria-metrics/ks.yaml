@@ -9,18 +9,23 @@ spec:
     - name: crds-ready
       namespace: flux-system
   components:
-    - ../../../../components/ext-auth
-    - ../../../../components/ext-auth/two
-    - ../../../../components/ext-auth/three
+    - ../../../../components/auth/ext
+    - ../../../../components/auth/ext/two
+    - ../../../../components/auth/ext/three
   interval: 1h
   path: ./kubernetes/apps/observability/victoria-metrics/app
   prune: true
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: VictoriaMetrics
+      OIDC_LOGO_NAME: victorialogs
       EXT_AUTH_TARGET: vmsingle-victoria-metrics
       EXT_AUTH_TARGET_2: vmalertmanager-victoria-metrics
       EXT_AUTH_TARGET_3: vlsingle-victoria-metrics
+      OIDC_HOSTNAME: metrics
+      OIDC_HOSTNAME_2: alertmanager
+      OIDC_HOSTNAME_3: logs
 
   sourceRef:
     kind: ExternalArtifact

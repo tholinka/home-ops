@@ -9,6 +9,7 @@ spec:
   components:
     - ../../../../components/kopiur
     - ../../../../components/scaler/instance
+    - ../../../../components/auth
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -17,6 +18,12 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 2Gi
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media
+      OIDC_CALLBACK_PATH: /api/auth/oidc/callback
+      OIDC_KEY_CLIENT_ID: QUI__OIDC_CLIENT_ID
+      OIDC_KEY_CLIENT_SECRET: QUI__OIDC_CLIENT_SECRET
+      OIDC_KEY_ISSUER_URL: QUI__OIDC_ISSUER
   prune: true
   sourceRef:
     kind: ExternalArtifact

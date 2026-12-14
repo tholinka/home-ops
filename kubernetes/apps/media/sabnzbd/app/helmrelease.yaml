@@ -81,7 +81,7 @@ spec:
     route:
       app:
         hostnames:
-          - sab.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

@@ -13,3 +13,13 @@ patches:
     target:
       group: gateway.envoyproxy.io
       kind: SecurityPolicy
+  - patch: |-
+      - op: add
+        path: /spec/callbackUrls/-
+        value: https://${OIDC_HOSTNAME_3}.tholinka.dev${OIDC_CALLBACK_PATH:-/oauth2/callback}
+      - op: add
+        path: /spec/logoutCallbackUrls/-
+        value: https://${OIDC_HOSTNAME_3}.tholinka.dev${OIDC_LOGOUT_CALLBACK_PATH:-/}
+    target:
+      group: pocketid.internal
+      kind: PocketIDOIDCClient

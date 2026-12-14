@@ -24,7 +24,7 @@ kubernetes/
 ├── components/                      # Reusable Kustomize Components (kind: Component)
 │   ├── common/                      # Namespace creation, alerts, ExternalSecret for substitutions
 │   ├── kopiur/                     # Kopiur backup/restore (PVC + ReplicationSource/Destination)
-│   ├── ext-auth/                    # Authentik external auth SecurityPolicy
+│   ├── auth/                        # Pocket ID OIDC client (`auth`) & Envoy Gateway OIDC SecurityPolicy (`auth/ext`)
 │   ├── cnpg/{app,app-template}      # CloudNativePG database provisioning
 │   ├── dragonfly/                   # Dragonfly (Redis alternative) — see its README for type selection
 │   └── scaler/                      # HPA scale to zero variants (scales to zero if required service is missing) (instance, metrics, statefulset)
@@ -85,7 +85,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur # if app needs backup
-    - ../../../../components/ext-auth # if app needs authentication
+    - ../../../../components/auth/ext # if app needs external authentication (or ../../../../components/auth for native OIDC)
     - ../../../../components/cnpg/app # if app needs PostgreSQL
   dependsOn:
     - name: postgres-cluster # if using cnpg
@@ -161,7 +161,7 @@ Each category directory maps to a namespace. The `common` component auto-creates
 | `openebs-system`        | OpenEBS storage                                                  |
 | `renovate`              | Dependency update automation                                     |
 | `rook-ceph`             | Rook/Ceph distributed storage                                    |
-| `security`              | Authentik, cert-manager, External Secrets                        |
+| `security`              | Pocket ID, cert-manager, External Secrets                        |
 | `self-hosted`           | Homepage, Immich, Paperless, ownCloud, Atuin, etc.               |
 | `system`                | Reloader, Spegel, Descheduler, Kopiur, Intel GPU driver          |
 | `system-controllers`    | k8tz, snapshot-controller                                        |
@@ -175,14 +175,14 @@ When adding a new app, choose the namespace that best matches its purpose. Revie
 
 All components are Kustomize Components (`kind: Component`). They are referenced either from category-level `kustomization.yaml` or from app-level `ks.yaml` depending on scope.
 
-| Component                         | Referenced from               | Purpose                                                                      |
-| --------------------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
-| `common`                          | Category `kustomization.yaml` | Creates namespace, common alerts, substitution ExternalSecret                |
-| `kopiur`                          | App `ks.yaml`                 | PVC backup/restore via Kopiur                                                |
-| `ext-auth`                        | App `ks.yaml`                 | Authentik proxy auth SecurityPolicy                                          |
-| `cnpg/app` or `cnpg/app-template` | App `ks.yaml`                 | PostgreSQL database provisioning                                             |
-| `dragonfly/*`                     | App `ks.yaml`                 | Dragonfly instance (see `components/dragonfly/readme.md` for type selection) |
-| `scaler/*`                        | App `ks.yaml`                 | HPA Scale to zero variants (`instance`, `metrics`, `statefulset`)            |
+| Component                         | Referenced from               | Purpose                                                                         |
+| --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------- |
+| `common`                          | Category `kustomization.yaml` | Creates namespace, common alerts, substitution ExternalSecret                   |
+| `kopiur`                          | App `ks.yaml`                 | PVC backup/restore via Kopiur                                                   |
+| `auth` / `auth/ext`               | App `ks.yaml`                 | Pocket ID OIDC client (`auth`) & Envoy Gateway OIDC SecurityPolicy (`auth/ext`) |
+| `cnpg/app` or `cnpg/app-template` | App `ks.yaml`                 | PostgreSQL database provisioning                                                |
+| `dragonfly/*`                     | App `ks.yaml`                 | Dragonfly instance (see `components/dragonfly/readme.md` for type selection)    |
+| `scaler/*`                        | App `ks.yaml`                 | HPA Scale to zero variants (`instance`, `metrics`, `statefulset`)               |
 
 ---
 
@@ -192,7 +192,7 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 
 - **Always use HTTPRoutes**, never Ingress
 - Available Gateways: `internal` (default), `external` (only for publicly accessible apps where security is not a concern)
-- Apps with HTTPRoutes that lack native auth → add `../../../../components/ext-auth` in `ks.yaml`
+- Apps with HTTPRoutes that lack native auth → add `../../../../components/auth/ext` in `ks.yaml` (apps with native OIDC → add `../../../../components/auth`)
 
 ### Storage
 
@@ -336,4 +336,4 @@ Verify schema URLs resolve before using them.
 - `kubernetes/apps/self-hosted/homepage/` is a good simple reference
 - `kubernetes/apps/self-hosted/paperless/` shows a complex app (kopiur + cnpg + dragonfly + HPA scale to zero)
 - `kubernetes/apps/database/cnpg/ks.yaml` shows multi-document ks.yaml pattern
-- Check component READMEs (`components/dragonfly/readme.md`, `components/ext-auth/readme.md`)
+- Check component READMEs (`components/dragonfly/readme.md`, `components/auth/readme.md`)

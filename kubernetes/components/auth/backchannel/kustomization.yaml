@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/backchannelLogoutUrl
+        value: https://${OIDC_BASE_URL:-${OIDC_HOSTNAME:-${APP}}.tholinka.dev}${OIDC_BACKCHANNEL_LOGOUT_PATH}
+    target:
+      group: pocketid.internal
+      kind: PocketIDOIDCClient

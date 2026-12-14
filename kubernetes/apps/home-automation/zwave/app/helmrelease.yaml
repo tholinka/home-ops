@@ -74,9 +74,9 @@ spec:
             namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: Z-Wave
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Infrastructure
-          gethomepage.dev/icon: sh-z-wave-js-ui.svg
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
 
     persistence:
       config:

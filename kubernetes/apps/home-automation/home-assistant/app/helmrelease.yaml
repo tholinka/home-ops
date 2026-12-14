@@ -91,9 +91,9 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: network
-      code: # split so it's not external, and we can ext-auth it as well
+      code: # split so it's not external, and we can protect it with auth/ext as well
         hostnames:
-          - ha-code.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -103,9 +103,9 @@ spec:
                 port: *code
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: Home Assistant Code Server
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Dev Tools
-          gethomepage.dev/icon: sh-visual-studio-code.svg
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=home-assistant
     serviceMonitor:
       app:

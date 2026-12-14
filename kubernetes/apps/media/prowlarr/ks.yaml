@@ -17,7 +17,10 @@ spec:
       namespace: flux-system
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Prowlarr
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media

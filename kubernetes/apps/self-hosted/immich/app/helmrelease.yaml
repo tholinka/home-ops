@@ -16,15 +16,19 @@ spec:
   driftDetection:
     ignore:
       - paths: [/spec/replicas]
+  install: # as of helm-controller v1.7.3, remote $ref resolution in values.schema.json are no longer allowed - TODO remove on immich version upgrade
+    disableSchemaValidation: true
+  upgrade:
+    disableSchemaValidation: true
   valuesFrom:
     - &valuesFrom
       targetPath: immich.configuration.oauth.clientId
       kind: Secret
       name: *app
-      valuesKey: IMMICH_OAUTH_CLIENT_ID
+      valuesKey: client_id
     - <<: *valuesFrom
       targetPath: immich.configuration.oauth.clientSecret
-      valuesKey: IMMICH_OAUTH_CLIENT_SECRET
+      valuesKey: client_secret
     - <<: *valuesFrom
       targetPath: immich.configuration.notifications.smtp.transport.host
       valuesKey: EMAIL_SERVER
@@ -101,10 +105,10 @@ spec:
         oauth:
           autoLaunch: true
           autoRegister: true
-          buttonText: Login with Authentik
+          buttonText: Login with Pocket ID
           defaultStorageQuota: 0 # Unlimited
           enabled: true
-          issuerUrl: https://auth.tholinka.dev/application/o/immich/.well-known/openid-configuration
+          issuerUrl: https://auth.tholinka.dev/.well-known/openid-configuration
         passwordLogin:
           enabled: false
         server:

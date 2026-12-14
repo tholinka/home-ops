@@ -9,7 +9,7 @@ spec:
   targetNamespace: home-automation
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
   path: ./kubernetes/apps/home-automation/esphome/app
   prune: true
   sourceRef:
@@ -23,6 +23,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: ESPHome
     substituteFrom:
       - kind: Secret
         name: ipv6

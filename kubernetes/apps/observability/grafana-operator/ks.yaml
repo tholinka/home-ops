@@ -21,11 +21,27 @@ metadata:
   name: grafana-instance
 spec:
   interval: 1h
+  components:
+    - ../../../../components/auth/groups
   dependsOn:
     - name: &op grafana-operator
     - name: crds-ready
       namespace: flux-system
   path: ./kubernetes/apps/observability/grafana-operator/instance
+  postBuild:
+    substitute:
+      APP: grafana
+      OIDC_NAME: Grafana
+      OIDC_CALLBACK_PATH: /login/generic_oauth
+      OIDC_LOGOUT_CALLBACK_PATH: /login
+      OIDC_KEY_CLIENT_ID: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
+      OIDC_KEY_CLIENT_SECRET: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+      OIDC_ALLOWED_GROUPS: |
+        [
+          { name: admin, namespace: security },
+          { name: grafana-admins },
+          { name: grafana-editors }
+        ]
   prune: true
   sourceRef:
     kind: ExternalArtifact

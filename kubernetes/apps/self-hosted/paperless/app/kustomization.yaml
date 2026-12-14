@@ -4,3 +4,16 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./helmrelease.yaml
+patches:
+  - patch: |-
+      apiVersion: pocketid.internal/v1alpha1
+      kind: PocketIDOIDCClient
+      metadata:
+        name: ${APP}
+      spec:
+        clientID: paperless
+        clientSecretRef:
+          name: paperless-oidc-secret
+          key: client-secret
+        secret:
+          enabled: false

@@ -165,7 +165,7 @@ spec:
                     replacePrefixMatch: /status
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: VerneMQ
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Infrastructure
           gethomepage.dev/icon: sh-vernemq.svg
 

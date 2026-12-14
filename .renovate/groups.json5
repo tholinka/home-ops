@@ -93,11 +93,7 @@
 		},
 		{
 			// block apps with bad digest updates
-			matchPackageNames: [
-				"/ocis/",
-				"/octoeverywhere/",
-				"ghcr.io/goauthentik/helm-charts/authentik",
-			],
+			matchPackageNames: ["/ocis/", "/octoeverywhere/"],
 			matchUpdateTypes: ["digest"],
 			enabled: false,
 		},

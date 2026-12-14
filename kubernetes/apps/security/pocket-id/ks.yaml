@@ -1,0 +1,42 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: pocket-id-substitute
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/security/pocket-id/substitute
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: pocket-id
+  targetNamespace: security
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app pocket-id
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/cnpg/app
+  dependsOn:
+    - name: postgres-cluster
+      namespace: database
+    - name: &substitute pocket-id-substitute
+  path: ./kubernetes/apps/security/pocket-id/app
+  postBuild:
+    substitute:
+      APP: *app
+    substituteFrom:
+      - kind: Secret
+        name: *substitute
+        optional: false
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: *app
+  targetNamespace: security
+  wait: true

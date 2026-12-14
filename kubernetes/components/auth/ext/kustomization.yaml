@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+components:
+  - ../base
+resources:
+  - ./securitypolicy.yaml
+patches:
+  - patch: |-
+      - op: replace
+        path: /spec/secret/keys/clientID
+        value: client-id
+      - op: replace
+        path: /spec/secret/keys/clientSecret
+        value: client-secret
+    target:
+      group: pocketid.internal
+      kind: PocketIDOIDCClient

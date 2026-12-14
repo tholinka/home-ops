@@ -113,7 +113,7 @@ spec:
                     replacePrefixMatch: /
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: ESPHome
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Dev Tools
           gethomepage.dev/icon: sh-esphome.svg
           gethomepage.dev/widget.type: esphome

@@ -5,4 +5,5 @@ kind: Kustomization
 resources:
   - ./grafana.yaml
   - ./mutatingadmissionpolicy.yaml
+  - ./oidc-groups.yaml
   - ./servicemonitor.yaml

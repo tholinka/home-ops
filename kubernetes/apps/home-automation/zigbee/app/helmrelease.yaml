@@ -91,7 +91,7 @@ spec:
             namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: Zigbee
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Infrastructure
           gethomepage.dev/icon: sh-zigbee2mqtt.svg
     persistence:

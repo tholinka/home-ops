@@ -6,3 +6,16 @@ resources:
   - ./clusterrole.yaml
   - ./externalsecret.yaml
   - ./helmrelease.yaml
+patches:
+  - patch: |-
+      apiVersion: pocketid.internal/v1alpha1
+      kind: PocketIDOIDCClient
+      metadata:
+        name: ${APP}
+      spec:
+        clientID: flux-operator
+        clientSecretRef:
+          name: flux-operator-web-config-secret
+          key: client-secret
+        secret:
+          enabled: false

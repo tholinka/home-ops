@@ -8,10 +8,16 @@ spec:
   interval: 1h
   path: ./kubernetes/apps/observability/json-exporter/app
   components:
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
+  dependsOn:
+    - name: crds-ready
+      namespace: flux-system
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: JSON Exporter
+      OIDC_LOGO_URL: https://api.iconify.design/mdi/export-variant.svg
+      OIDC_DARK_LOGO_URL: https://api.iconify.design/mdi/export-variant.svg?color=%23ffffff
   prune: true
   sourceRef:
     kind: ExternalArtifact

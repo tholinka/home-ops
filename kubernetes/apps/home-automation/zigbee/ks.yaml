@@ -8,7 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
     - ../../../../components/scaler/instance
   dependsOn:
     - name: crds-ready
@@ -17,6 +17,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Zigbee2MQTT
       SCALER_INSTANCE: zigbee.iot.internal
   prune: true
   sourceRef:

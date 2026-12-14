@@ -6,14 +6,15 @@ metadata:
   name: kopia-nas
   annotations:
     gethomepage.dev/enabled: 'true'
-    gethomepage.dev/name: Kopia NAS
+    gethomepage.dev/name: ${OIDC_NAME} NAS
     gethomepage.dev/group: Infrastructure
-    gethomepage.dev/icon: sh-kopia.svg
+    gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
 spec:
   parentRefs:
     - name: envoy-internal
       namespace: network
-  hostnames: [kopia.tholinka.dev]
+  hostnames:
+    - ${OIDC_HOSTNAME}.tholinka.dev
   rules:
     - backendRefs:
         - name: nas-kopia-ui
@@ -26,14 +27,15 @@ metadata:
   name: kopia-s3
   annotations:
     gethomepage.dev/enabled: 'true'
-    gethomepage.dev/name: Kopia S3
+    gethomepage.dev/name: ${OIDC_NAME} S3
     gethomepage.dev/group: Infrastructure
-    gethomepage.dev/icon: sh-kopia.svg
+    gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
 spec:
   parentRefs:
     - name: envoy-internal
       namespace: network
-  hostnames: [kopia-s3.tholinka.dev]
+  hostnames:
+    - ${OIDC_HOSTNAME_2}.tholinka.dev
   rules:
     - backendRefs:
         - name: s3-kopia-ui

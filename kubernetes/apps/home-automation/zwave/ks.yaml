@@ -8,7 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
     - ../../../../components/scaler/instance
   dependsOn:
     - name: crds-ready
@@ -17,6 +17,8 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Z-Wave JS UI
+      OIDC_LOGO_NAME: z-wave-js-ui
       SCALER_INSTANCE: zwave.iot.internal
   prune: true
   sourceRef:

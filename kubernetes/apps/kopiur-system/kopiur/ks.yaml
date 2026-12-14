@@ -22,16 +22,22 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/ext-auth
-    - ../../../../components/ext-auth/two
+    - ../../../../components/auth/ext
+    - ../../../../components/auth/ext/two
   dependsOn:
     - name: &app kopiur
+    - name: crds-ready
+      namespace: flux-system
   path: ./kubernetes/apps/kopiur-system/kopiur/repository
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Kopia
+      OIDC_LOGO_NAME: kopia
       EXT_AUTH_TARGET: kopia-nas
       EXT_AUTH_TARGET_2: kopia-s3
+      OIDC_HOSTNAME: kopia
+      OIDC_HOSTNAME_2: kopia-s3
     substituteFrom:
       - kind: Secret
         name: kopiur-s3-substitute

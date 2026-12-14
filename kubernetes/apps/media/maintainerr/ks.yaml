@@ -8,7 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -16,6 +16,9 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Maintainerr
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media
   prune: true
   sourceRef:
     kind: ExternalArtifact

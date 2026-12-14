@@ -8,7 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth
     - ../../../../components/scaler/instance
   dependsOn:
     - name: crds-ready
@@ -17,6 +17,14 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Sonarr
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media
+      OIDC_CALLBACK_PATH: /signin-oidc
+      OIDC_LOGOUT_CALLBACK_PATH: /signout-callback-oidc
+      OIDC_KEY_CLIENT_ID: SONARR__AUTH__OIDCCLIENTID
+      OIDC_KEY_CLIENT_SECRET: SONARR__AUTH__OIDCCLIENTSECRET
+      OIDC_KEY_ISSUER_URL: SONARR__AUTH__OIDCAUTHORITY
   prune: true
   sourceRef:
     kind: ExternalArtifact

@@ -6,7 +6,7 @@ metadata:
   name: kguardian
   annotations:
     gethomepage.dev/enabled: 'true'
-    gethomepage.dev/name: kguardian
+    gethomepage.dev/name: ${OIDC_NAME}
     gethomepage.dev/group: Observability
     gethomepage.dev/icon: mdi-lock
 spec:

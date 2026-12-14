@@ -8,7 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
     - ../../../../components/scaler/instance
   dependsOn:
     - name: crds-ready
@@ -17,6 +17,10 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: SABnzbd
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media
+      OIDC_HOSTNAME: sab
   prune: true
   sourceRef:
     kind: ExternalArtifact

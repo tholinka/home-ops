@@ -17,7 +17,7 @@ spec:
     - targetPath: auth.oidc.clientId
       kind: Secret
       name: *name
-      valuesKey: RENOVATE_OPERATOR_CLIENT_ID
+      valuesKey: client_id
   values:
     fullnameOverride: *name
     webhook:
@@ -39,10 +39,11 @@ spec:
       annotations:
         gethomepage.dev/enabled: 'true'
         gethomepage.dev/group: Infrastructure
-        gethomepage.dev/name: Renovate Operator
-        gethomepage.dev/icon: sh-mend-renovate.svg
+        gethomepage.dev/name: ${OIDC_NAME}
+        gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
         gethomepage.dev/pod-selector: app=renovate-operator
-      hostnames: [renovate.tholinka.dev]
+      hostnames:
+        - ${OIDC_HOSTNAME}.tholinka.dev
       parentRefs:
         - name: envoy-internal
           namespace: network
@@ -51,17 +52,22 @@ spec:
         enabled: true
       dashboard:
         enabled: true
+    deployment:
+      annotations:
+        reloader.stakater.com/auto: 'true'
     auth:
       oidc:
         enabled: true
-        issuerUrl: https://auth.tholinka.dev/application/o/renovate-operator/
-        #clientId: 'your-client-id'
+        issuerUrl: https://auth.tholinka.dev
         existingSecret: *name
-        secretKey: RENOVATE_OPERATOR_CLIENT_SECRET
+        secretKey: client_secret
         sessionSecretKey: RENOVATE_OPERATOR_SESSION_SECRET
+        redirectScheme: https
+        additionalScopes:
+          - groups
     authorization:
       defaults:
         adminGroups:
-          - infrastructure
+          - admin
     policy:
       enabled: true

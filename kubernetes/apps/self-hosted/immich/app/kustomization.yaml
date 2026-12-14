@@ -8,3 +8,14 @@ resources:
   - ./httproute.yaml
   - ./pvc.yaml
   - ./kopiur.yaml
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/callbackUrls/-
+        value: https://photos.tholinka.dev/user-settings
+      - op: add
+        path: /spec/callbackUrls/-
+        value: app.immich:///oauth-callback
+    target:
+      group: pocketid.internal
+      kind: PocketIDOIDCClient

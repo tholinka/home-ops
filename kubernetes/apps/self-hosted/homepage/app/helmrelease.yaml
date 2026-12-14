@@ -30,11 +30,12 @@ spec:
               # Auth
               HOMEPAGE_AUTH_ENABLED: true
               HOMEPAGE_EXTERNAL_URL: https://tholinka.dev/
-              HOMEPAGE_OIDC_ISSUER: https://auth.tholinka.dev/application/o/homepage/
-              HOMEPAGE_OIDC_NAME: Authentik
+              HOMEPAGE_OIDC_NAME: Pocket ID
             envFrom:
               - externalSecretRef:
                   identifier: env
+              - secretRef:
+                  name: homepage-oidc-credentials
             probes:
               liveness:
                 enabled: true
@@ -166,8 +167,6 @@ spec:
             data:
               ## Auth
               HOMEPAGE_AUTH_SECRET: '{{ .HOMEPAGE_AUTH_SECRET }}'
-              HOMEPAGE_OIDC_CLIENT_ID: '{{ .HOMEPAGE_CLIENT_ID }}'
-              HOMEPAGE_OIDC_CLIENT_SECRET: '{{ .HOMEPAGE_CLIENT_SECRET }}'
 
               ## Generic
               HOMEPAGE_VAR_LATITUDE: '{{ .HASS_LATITUDE }}'
@@ -189,9 +188,6 @@ spec:
               HOMEPAGE_VAR_SLSKD_TOKEN: '{{ .SLSKD_API_KEY }}'
               HOMEPAGE_VAR_SONARR_TOKEN: '{{ .SONARR_API_KEY }}'
               HOMEPAGE_VAR_TAUTULLI_TOKEN: '{{ .TAUTULLI_API_KEY }}'
-
-              ## Security
-              HOMEPAGE_VAR_AUTHENTIK_TOKEN: '{{ .AUTHENTIK_TOKEN }}'
 
               ## Self Hosted
               HOMEPAGE_VAR_IMMICH_TOKEN: '{{ .IMMICH_API_KEY }}'
@@ -224,9 +220,6 @@ spec:
               key: slskd
           - extract:
               key: sonarr
-          ## Security
-          - extract:
-              key: authentik
           ## Self Hosted
           - extract:
               key: immich

@@ -17,7 +17,7 @@ spec:
       reporting_enabled: 'false'
     auth:
       disable_login_form: 'false'
-      signout_redirect_url: https://auth.tholinka.dev/application/o/grafana/end-session/
+      signout_redirect_url: https://auth.tholinka.dev/api/oidc/end-session
       oauth_auto_login: 'true'
       oauth_allow_insecure_email_lookup: 'true'
     auth.anonymous:
@@ -27,12 +27,13 @@ spec:
       org_role: Viewer
       hide_version: 'true'
     auth.generic_oauth:
-      name: authentik
+      name: Pocket ID
       enabled: 'true'
-      scopes: openid email profile
-      auth_url: https://auth.tholinka.dev/application/o/authorize/
-      token_url: https://auth.tholinka.dev/application/o/token/
-      api_url: https://auth.tholinka.dev/application/o/userinfo/
+      use_pkce: 'true'
+      scopes: openid email profile groups
+      auth_url: https://auth.tholinka.dev/authorize
+      token_url: https://auth.tholinka.dev/api/oidc/token
+      api_url: https://auth.tholinka.dev/api/oidc/userinfo
       # Optionally map user groups to Grafana roles
       role_attribute_path: contains(groups[*], 'Grafana Admins') && 'Admin' || contains(groups[*], 'Grafana Editors') && 'Editor' || 'Viewer'
     log:
@@ -64,17 +65,17 @@ spec:
                 - name: &clientId GF_AUTH_GENERIC_OAUTH_CLIENT_ID
                   valueFrom:
                     secretKeyRef:
-                      name: &secret grafana-secret
+                      name: &oidcSecret grafana-oidc-credentials
                       key: *clientId
                 - name: &clientSecret GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
                   valueFrom:
                     secretKeyRef:
-                      name: *secret
+                      name: *oidcSecret
                       key: *clientSecret
                 - name: &adminPass GF_SECURITY_ADMIN_PASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: *secret
+                      name: grafana-secret
                       key: *adminPass
                 - name: GF_DATE_FORMATS_USE_BROWSER_LOCALE
                   value: 'true'
@@ -110,13 +111,13 @@ spec:
                   csi.cert-manager.io/key-encoding: PKCS8
                   csi.cert-manager.io/key-usages: client auth
                   csi.cert-manager.io/common-name: grafana-read
-                  csi.cert-manager.io/dns-names: ${POD_NAME}.${POD_NAMESPACE}.svc.cluster.local
+                  csi.cert-manager.io/dns-names: $${POD_NAME}.$${POD_NAMESPACE}.svc.cluster.local
   httpRoute:
     metadata:
       annotations:
         gethomepage.dev/enabled: 'true'
         gethomepage.dev/group: Observability
-        gethomepage.dev/name: Grafana
+        gethomepage.dev/name: ${OIDC_NAME}
         gethomepage.dev/icon: sh-grafana.svg
         gethomepage.dev/pod-selector: app=grafana
     spec:

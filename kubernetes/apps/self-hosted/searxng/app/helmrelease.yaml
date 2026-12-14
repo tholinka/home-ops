@@ -85,7 +85,7 @@ spec:
     route:
       internal:
         hostnames:
-          - search.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -93,7 +93,7 @@ spec:
           gatus.home-operations.com/enabled: 'false'
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
-          gethomepage.dev/name: SearXNG Search
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/icon: sh-searxng.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name={{ .Release.Name }}
       # external:

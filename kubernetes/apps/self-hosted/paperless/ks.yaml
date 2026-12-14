@@ -11,6 +11,8 @@ spec:
     - ../../../../components/scaler/instance
     - ../../../../components/cnpg/app
     - ../../../../components/dragonfly/app-template
+    - ../../../../components/auth
+    # - ../../../../components/auth/backchannel
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -23,6 +25,11 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 50Gi
+      OIDC_NAME: Paperless-ngx
+      OIDC_LOGO_NAME: paperless-ngx
+      OIDC_CALLBACK_PATH: /accounts/oidc/pocket-id/login/callback/
+      # Can enable back-channel logout once Paperless upgrades django-allauth >= 65.23 and wires up allauth.usersessions:
+      # OIDC_BACKCHANNEL_LOGOUT_PATH: /accounts/oidc/pocket-id/logout/backchannel/
   prune: true
   sourceRef:
     kind: ExternalArtifact

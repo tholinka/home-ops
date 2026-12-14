@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/pocketid.internal/pocketidoidcclient_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: ${APP}
+spec:
+  name: ${OIDC_NAME:-${APP}}
+  launchUrl: https://${OIDC_BASE_URL:-${OIDC_HOSTNAME:-${APP}}.tholinka.dev}
+  callbackUrls:
+    - https://${OIDC_BASE_URL:-${OIDC_HOSTNAME:-${APP}}.tholinka.dev}${OIDC_CALLBACK_PATH:-/oauth2/callback}
+  logoutCallbackUrls:
+    - https://${OIDC_BASE_URL:-${OIDC_HOSTNAME:-${APP}}.tholinka.dev}${OIDC_LOGOUT_CALLBACK_PATH:-/}
+  skipConsent: true
+  pkceEnabled: true
+  logo:
+    nameOverride: ${OIDC_LOGO_NAME:-${APP}}
+    logoUrl: ${q:="}${OIDC_LOGO_URL:=}${q:="}
+    darkLogoUrl: ${q:="}${OIDC_DARK_LOGO_URL:=}${q:="}
+  allowedUserGroups:
+    - name: ${OIDC_ALLOWED_GROUP:-admin}
+      namespace: ${OIDC_ALLOWED_GROUP_NAMESPACE:-security}
+  secret:
+    name: ${OIDC_SECRET_NAME:-${APP}-oidc-credentials}
+    keys:
+      clientID: ${OIDC_KEY_CLIENT_ID:-client_id}
+      clientSecret: ${OIDC_KEY_CLIENT_SECRET:-client_secret}
+      issuerUrl: ${OIDC_KEY_ISSUER_URL:-issuer_url}
+      discoveryUrl: ${OIDC_KEY_DISCOVERY_URL:-discovery_url}

@@ -50,17 +50,10 @@ spec:
               OCIS_ENABLE_OCM: false
 
               PROXY_AUTOPROVISION_ACCOUNTS: true
-              PROXY_OIDC_ACCESS_TOKEN_VERIFY_METHOD: none # https://github.com/owncloud/ocis/issues/6479
-              PROXY_OIDC_SKIP_USER_INFO: false # do NOT set this to true when having TOKEN_VERIFY_METHOD as none, or we have no security
               PROXY_OIDC_REWRITE_WELLKNOWN: true
               PROXY_ROLE_ASSIGNMENT_DRIVER: oidc
-              PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM: groups
               PROXY_USER_CS3_CLAIM: username
               PROXY_USER_OIDC_CLAIM: preferred_username
-              OCIS_OIDC_ISSUER: https://auth.tholinka.dev/application/o/ocis-web-client/
-              WEB_OIDC_METADATA_URL: https://auth.tholinka.dev/application/o/ocis-web-client/.well-known/openid-configuration
-              # see https://doc.owncloud.com/ocis/next/deployment/services/s-list/proxy.html#automatic-role-assignments for group name info
-              WEB_OIDC_SCOPE: openid profile email groups
 
               SETTINGS_SETUP_DEFAULT_ASSIGNMENTS: false
               GRAPH_ASSIGN_DEFAULT_USER_ROLE: false
@@ -74,6 +67,8 @@ spec:
             envFrom:
               - externalSecretRef:
                   identifier: env
+              - secretRef:
+                  name: ocis-oidc-credentials
             probes:
               liveness:
                 enabled: true
@@ -130,15 +125,15 @@ spec:
     route:
       app:
         hostnames:
-          - files.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
-          gethomepage.dev/name: ownCloud Infinite Scale
-          gethomepage.dev/icon: sh-owncloud.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore
@@ -153,7 +148,6 @@ spec:
               OCIS_JWT_SECRET: '{{ .OCIS_JWT_SECRET }}'
               OCIS_SERVICE_ACCOUNT_ID: '{{ .OCIS_SERVICE_ACCOUNT_ID }}'
               OCIS_SERVICE_ACCOUNT_SECRET: '{{ .OCIS_SERVICE_ACCOUNT_SECRET }}'
-              WEB_OIDC_CLIENT_ID: '{{ .WEB_OIDC_CLIENT_ID }}'
 
               # email
               NOTIFICATIONS_SMTP_HOST: '{{ .EMAIL_SERVER }}'

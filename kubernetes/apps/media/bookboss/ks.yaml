@@ -9,6 +9,7 @@ spec:
   components:
     - ../../../../components/kopiur
     - ../../../../components/scaler/instance
+    - ../../../../components/auth/groups
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -16,6 +17,18 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: BookBoss
+      OIDC_LOGO_NAME: booklogr
+      OIDC_HOSTNAME: books
+      OIDC_CALLBACK_PATH: /auth/oidc/callback
+      OIDC_KEY_CLIENT_ID: BOOKBOSS__OIDC__CLIENT_ID
+      OIDC_KEY_CLIENT_SECRET: BOOKBOSS__OIDC__CLIENT_SECRET
+      OIDC_KEY_DISCOVERY_URL: BOOKBOSS__OIDC__DISCOVERY_URL
+      OIDC_ALLOWED_GROUPS: |
+        [
+          { name: media-admin },
+          { name: media }
+        ]
   prune: true
   sourceRef:
     kind: ExternalArtifact

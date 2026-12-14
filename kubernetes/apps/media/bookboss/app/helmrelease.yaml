@@ -17,7 +17,7 @@ spec:
     controllers:
       *app :
         annotations:
-          secret.reloader.stakater.com/reload: *app
+          reloader.stakater.com/auto: 'true'
         containers:
           app:
             image:
@@ -32,11 +32,12 @@ spec:
               BOOKBOSS__IMPORT__POLL_INTERVAL_SECS: 60
               BOOKBOSS__IMPORT__WORKER_POLL_INTERVAL_SECS: 5
 
-              BOOKBOSS__OIDC__DISCOVERY_URL: https://auth.tholinka.dev/application/o/bookboss/
-              BOOKBOSS__OIDC__BUTTON_LABEL: Sign in with Authentik
+              BOOKBOSS__OIDC__BUTTON_LABEL: Sign in with Pocket ID
             envFrom:
               - externalSecretRef:
                   identifier: env
+              - secretRef:
+                  name: bookboss-oidc-credentials
             probes:
               liveness:
                 enabled: true
@@ -83,7 +84,7 @@ spec:
     route:
       app:
         hostnames:
-          - books.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -119,8 +120,6 @@ spec:
             data:
               BOOKBOSS__ENCRYPTION_SECRET: '{{ .BOOKBOSS_ENCRYPTION_SECRET }}'
               BOOKBOSS__METADATA__HARDCOVER_API_TOKEN: '{{ .HARDCOVER_API_TOKEN }}'
-              BOOKBOSS__OIDC__CLIENT_ID: '{{ .BOOKBOSS_OIDC_CLIENT_ID }}'
-              BOOKBOSS__OIDC__CLIENT_SECRET: '{{ .BOOKBOSS_OIDC_CLIENT_SECRET }}'
         dataFrom:
           - extract:
               key: *app

@@ -8,7 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
   dependsOn:
     - name: multus-networks
       namespace: network
@@ -20,6 +20,9 @@ spec:
       APP: *app
       KOPIUR_CAPACITY: 50Gi
       EXT_AUTH_TARGET: home-assistant-code
+      OIDC_NAME: Home Assistant Code Server
+      OIDC_LOGO_NAME: visual-studio-code
+      OIDC_HOSTNAME: ha-code
     substituteFrom:
       - kind: Secret
         name: ipv6

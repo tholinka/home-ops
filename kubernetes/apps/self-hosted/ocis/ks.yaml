@@ -8,6 +8,8 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
+    - ../../../../components/auth/groups
+    - ../../../../components/auth/backchannel
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -16,6 +18,22 @@ spec:
     substitute:
       APP: *app
       KOPIUR_CAPACITY: 150Gi
+      OIDC_NAME: oCIS
+      OIDC_LOGO_NAME: owncloud
+      OIDC_DARK_LOGO_URL: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/owncloud-light.webp
+      OIDC_HOSTNAME: files
+      OIDC_CALLBACK_PATH: /oidc-callback.html
+      OIDC_BACKCHANNEL_LOGOUT_PATH: /backchannel_logout
+      OIDC_KEY_CLIENT_ID: WEB_OIDC_CLIENT_ID
+      OIDC_KEY_ISSUER_URL: OCIS_OIDC_ISSUER
+      OIDC_KEY_DISCOVERY_URL: WEB_OIDC_METADATA_URL
+      OIDC_ALLOWED_GROUPS: |
+        [
+          { name: ocis-admin },
+          { name: ocis-space-admin },
+          { name: ocis-user },
+          { name: ocis-guest }
+        ]
   prune: true
   sourceRef:
     kind: ExternalArtifact

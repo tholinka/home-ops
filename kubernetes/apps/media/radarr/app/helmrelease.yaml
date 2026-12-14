@@ -29,8 +29,8 @@ spec:
             env:
               RADARR__APP__INSTANCENAME: Radarr
               RADARR__APP__THEME: dark
-              RADARR__AUTH__METHOD: External
-              RADARR__AUTH__REQUIRED: DisabledForLocalAddresses
+              RADARR__AUTH__METHOD: Oidc
+              RADARR__AUTH__REQUIRED: Enabled
               RADARR__LOG__DBENABLED: 'False'
               RADARR__LOG__LEVEL: info
               RADARR__SERVER__PORT: &port 80
@@ -40,6 +40,8 @@ spec:
             envFrom:
               - externalSecretRef:
                   identifier: env
+              - secretRef:
+                  name: radarr-oidc-credentials
             probes:
               liveness: &probes
                 enabled: true
@@ -112,6 +114,9 @@ spec:
           template:
             data:
               RADARR__AUTH__APIKEY: '{{ .RADARR_API_KEY }}'
+              RADARR__AUTH__OIDCUSERIDENTIFIER: '{{ .ADMIN_USER_ID }}'
         dataFrom:
           - extract:
               key: *app
+          - extract:
+              key: pocket_id_user_admin

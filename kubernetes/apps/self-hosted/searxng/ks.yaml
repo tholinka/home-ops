@@ -7,13 +7,15 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/ext-auth
+    - ../../../../components/auth/ext
     - ../../../../components/dragonfly/app-template-tunnel
   path: ./kubernetes/apps/self-hosted/searxng/app
   postBuild:
     substitute:
       APP: *app
       EXT_AUTH_TARGET: searxng-external
+      OIDC_NAME: SearXNG
+      OIDC_HOSTNAME: search
     substituteFrom:
       - kind: Secret
         name: ipv6
@@ -24,5 +26,7 @@ spec:
     name: searxng
   targetNamespace: self-hosted
   dependsOn:
+    - name: crds-ready
+      namespace: flux-system
     - name: dragonfly-cluster
       namespace: database

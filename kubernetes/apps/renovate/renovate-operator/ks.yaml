@@ -6,10 +6,19 @@ metadata:
   name: &app renovate-operator
 spec:
   interval: 1h
+  components:
+    - ../../../../components/auth
+  dependsOn:
+    - name: crds-ready
+      namespace: flux-system
   targetNamespace: renovate
   postBuild:
     substitute:
       APP: *app
+      OIDC_NAME: Renovate Operator
+      OIDC_LOGO_NAME: renovate-bot
+      OIDC_HOSTNAME: renovate
+      OIDC_CALLBACK_PATH: /auth/callback
   path: ./kubernetes/apps/renovate/renovate-operator/app
   prune: true
   sourceRef:

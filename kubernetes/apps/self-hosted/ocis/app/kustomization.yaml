@@ -4,6 +4,20 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./helmrelease.yaml
+  - ./oidc-clients.yaml
+  - ./oidc-groups.yaml
+patches:
+  - patch: |-
+      apiVersion: pocketid.internal/v1alpha1
+      kind: PocketIDOIDCClient
+      metadata:
+        name: ${APP}
+      spec:
+        isPublic: true
+        callbackUrls:
+          - https://${OIDC_HOSTNAME}.tholinka.dev/
+          - https://${OIDC_HOSTNAME}.tholinka.dev/oidc-callback.html
+          - https://${OIDC_HOSTNAME}.tholinka.dev/oidc-silent-redirect.html
 configMapGenerator:
   - name: ocis
     files:

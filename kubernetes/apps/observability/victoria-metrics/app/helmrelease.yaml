@@ -97,11 +97,11 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Observability
-          gethomepage.dev/name: Victoria Metrics Alertmanager
+          gethomepage.dev/name: ${OIDC_NAME} Alertmanager
           gethomepage.dev/icon: alertmanager.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=vmalertmanager
         hostnames:
-          - alertmanager.tholinka.dev
+          - ${OIDC_HOSTNAME_2}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -190,8 +190,8 @@ spec:
           enabled: false
         RecordingRulesNoData:
           spec:
-            # The kube-scheduler quantile and authentik recording rules often have no samples
-            expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules",group!~"authentik.*"}) without(id) < 1
+            # The kube-scheduler quantile recording rules often have no samples
+            expr: sum(vmalert_recording_rules_last_evaluation_samples{group!="kube-scheduler.rules"}) without(id) < 1
         TooManyScrapeErrors:
           # TargetDown already alerts on actual scrape failures
           enabled: false
@@ -318,10 +318,10 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Observability
           gethomepage.dev/name: Victoria Logs
-          gethomepage.dev/icon: sh-victorialogs.svg
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=vlsingle
         hostnames:
-          - logs.tholinka.dev
+          - ${OIDC_HOSTNAME_3}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -378,12 +378,12 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Observability
-          gethomepage.dev/name: Victoria Metrics
+          gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/icon: sh-victoriametrics.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=vmsingle
         enabled: true
         hostnames:
-          - metrics.tholinka.dev
+          - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

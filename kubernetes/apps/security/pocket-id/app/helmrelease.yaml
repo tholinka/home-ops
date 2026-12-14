@@ -1,0 +1,140 @@
+---
+# yaml-language-server: $schema=https://flux.tholinka.dev/helmrelease/v2/github/aclerici38/pocket-id-operator/main/charts/pocket-id-operator
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pocket-id-operator
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
+      ref:
+        tag: 1.1.0
+        digest: sha256:a36cc6d95fa8e24f5421bb4560a416fa48849c105615def75d9cff96f81adca7
+  values:
+    operator:
+      autoGenerateLogos: true
+      defaultLogoUrl: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/{{name}}.webp
+      defaultDarkLogoUrl: ''
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+      prometheusRule:
+        enabled: true
+      dashboard:
+        enabled: true
+        grafanaDashboard:
+          enabled: true
+          allowCrossNamespaceImport: true
+          instanceSelector:
+            matchLabels:
+              dashboards: grafana
+    pocket-id-instance:
+      instance:
+        enabled: true
+        spec:
+          replicas: 2
+          podDisruptionBudget:
+            enabled: true
+          appUrl: https://auth.tholinka.dev
+          encryptionKey:
+            valueFrom:
+              secretKeyRef:
+                name: &secret pocket-id-secret
+                key: ENCRYPTION_KEY
+          databaseUrl:
+            valueFrom:
+              secretKeyRef:
+                name: pocket-id-postgres
+                key: url
+          fileBackend: database
+          persistence:
+            enabled: false
+            extraVolumeMounts:
+              - name: postgres-certs
+                mountPath: /var/run/secrets/postgresql
+                readOnly: true
+          annotations:
+            reloader.stakater.com/auto: 'true'
+          podTemplate:
+            spec:
+              topologySpreadConstraints:
+                - maxSkew: 1
+                  topologyKey: kubernetes.io/hostname
+                  whenUnsatisfiable: ScheduleAnyway
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: pocket-id
+                      app.kubernetes.io/instance: pocket-id
+              volumes:
+                - name: postgres-certs
+                  csi:
+                    driver: csi.cert-manager.io
+                    readOnly: true
+                    volumeAttributes:
+                      csi.cert-manager.io/issuer-name: postgres-cluster-client-ca
+                      csi.cert-manager.io/issuer-kind: ClusterIssuer
+                      csi.cert-manager.io/key-algorithm: ECDSA
+                      csi.cert-manager.io/key-size: '384'
+                      csi.cert-manager.io/key-encoding: PKCS8
+                      csi.cert-manager.io/key-usages: client auth
+                      csi.cert-manager.io/common-name: pocket-id
+                      csi.cert-manager.io/dns-names: $${POD_NAME}.$${POD_NAMESPACE}.svc.cluster.local
+          smtp:
+            host: ${EMAIL_SERVER:-test-host}
+            port: 465
+            from: ${EMAIL_FROM:-test-from}
+            user: ${EMAIL_USER:-test-user}
+            password:
+              valueFrom:
+                secretKeyRef:
+                  name: *secret
+                  key: EMAIL_PASS
+            tls: tls
+          emailNotifications:
+            loginCodes: optIn
+            verificationMode: required
+          userManagement:
+            allowUserSignups: disabled
+            allowOwnAccountEdit: true
+            emailsVerified: false
+          uiConfigDisabled: true
+          analyticsDisabled: true
+          versionCheckDisabled: true
+          logging:
+            level: info
+            json: true
+          metrics:
+            enabled: true
+          route:
+            enabled: true
+            annotations:
+              gethomepage.dev/enabled: 'true'
+              gethomepage.dev/icon: sh-pocket-id.svg
+              gethomepage.dev/name: Pocket ID
+              gethomepage.dev/group: Infrastructure
+              gethomepage.dev/app: pocket-id
+            parentRefs:
+              - name: envoy-internal
+                namespace: network
+          ui:
+            homePageUrl: /settings/apps
+            sessionDuration: 525600 # 1 year
+      users:
+        - name: admin
+          spec:
+            userID: ${ADMIN_USER_ID}
+            admin: true
+            userInfoSecretRef:
+              name: pocket-id-user-admin-info
+      userGroups:
+        - name: admin
+          spec:
+            name: admin
+            friendlyName: Admin
+            users:
+              userRefs:
+                - name: admin

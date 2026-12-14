@@ -8,6 +8,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/kopiur
+    - ../../../../components/auth
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -15,6 +16,12 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      OIDC_ALLOWED_GROUP: media-admin
+      OIDC_ALLOWED_GROUP_NAMESPACE: media
+      OIDC_CALLBACK_PATH: /api/auth/oidc/callback
+      OIDC_KEY_CLIENT_ID: AUTOBRR__OIDC_CLIENT_ID
+      OIDC_KEY_CLIENT_SECRET: AUTOBRR__OIDC_CLIENT_SECRET
+      OIDC_KEY_ISSUER_URL: AUTOBRR__OIDC_ISSUER
   prune: true
   sourceRef:
     kind: ExternalArtifact
