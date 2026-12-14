@@ -7,7 +7,12 @@
 			automerge: true,
 			automergeType: "pr",
 			matchUpdateTypes: ["digest"],
-			matchPackageNames: ["/tholinka/", "/home-operations/", "/linuxserver/"],
+			matchPackageNames: [
+				"/tholinka/",
+				"/home-operations/",
+				"/linuxserver/",
+				"ghcr.io/cloudnative-pg/postgresql",
+			],
 			ignoreTests: false,
 		},
 		{
@@ -29,13 +34,6 @@
 			matchUpdateTypes: ["minor", "patch", "digest"],
 			minimumReleaseAge: "1 minute",
 			ignoreTests: true,
-		},
-		{
-			description: "Postgres image rebuilds restart every database, so offer them weekly",
-			matchDatasources: ["docker"],
-			matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
-			matchUpdateTypes: ["digest"],
-			schedule: ["before 6am on Monday"],
 		},
 		{
 			// Merge Flate updates for mise and github action together,
