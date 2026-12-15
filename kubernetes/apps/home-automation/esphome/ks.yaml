@@ -14,7 +14,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: esphome
+    name: *app
   dependsOn:
     - name: multus-networks
       namespace: network

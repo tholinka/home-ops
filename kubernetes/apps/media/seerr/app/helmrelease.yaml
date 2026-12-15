@@ -75,9 +75,9 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
           gethomepage.dev/name: Seerr
-          gethomepage.dev/icon: sh-seerr.svg
+          gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
           gethomepage.dev/widget.type: jellyseerr
-          gethomepage.dev/widget.url: http://seerr.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_SEERR_TOKEN}}`}}'
         hostnames:
           - requests.tholinka.dev

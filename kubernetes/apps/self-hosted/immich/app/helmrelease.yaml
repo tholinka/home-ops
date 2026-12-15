@@ -112,7 +112,7 @@ spec:
         passwordLogin:
           enabled: false
         server:
-          externalDomain: https://photos.tholinka.dev
+          externalDomain: https://${OIDC_HOSTNAME}.tholinka.dev
         storageTemplate:
           enabled: true
           hashVerificationEnabled: true

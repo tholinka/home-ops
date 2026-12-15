@@ -102,9 +102,9 @@ spec:
             namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
-          gethomepage.dev/name: go2rtc
+          gethomepage.dev/name: *app
           gethomepage.dev/group: Infrastructure
-          gethomepage.dev/icon: sh-go2rtc.svg
+          gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
 
     persistence:
       config:

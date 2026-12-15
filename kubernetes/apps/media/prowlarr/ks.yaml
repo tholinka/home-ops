@@ -11,7 +11,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: prowlarr
+    name: *app
   dependsOn:
     - name: crds-ready
       namespace: flux-system

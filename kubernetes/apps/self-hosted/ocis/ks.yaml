@@ -37,5 +37,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: ocis
+    name: *app
   targetNamespace: self-hosted

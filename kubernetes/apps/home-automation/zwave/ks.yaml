@@ -23,5 +23,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: zwave
+    name: *app
   targetNamespace: home-automation

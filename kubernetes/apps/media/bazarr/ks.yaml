@@ -23,5 +23,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: bazarr
+    name: *app
   targetNamespace: media

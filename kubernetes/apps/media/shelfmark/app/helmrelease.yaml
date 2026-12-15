@@ -62,7 +62,7 @@ spec:
               - externalSecretRef:
                   identifier: env
               - secretRef:
-                  name: shelfmark-oidc-credentials
+                  name: ${APP}-oidc-credentials
             probes:
               liveness: &probe
                 enabled: true
@@ -104,10 +104,10 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: Shelfmark
-          gethomepage.dev/icon: sh-shelfmark.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/weight: '100'
-        hostnames: ['{{ .Release.Name }}.tholinka.dev']
+        hostnames: ['${APP}.tholinka.dev']
         parentRefs:
           - name: envoy-internal
             namespace: network

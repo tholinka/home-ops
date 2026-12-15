@@ -136,7 +136,7 @@ spec:
     route:
       app:
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -167,7 +167,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Infrastructure
-          gethomepage.dev/icon: sh-vernemq.svg
+          gethomepage.dev/icon: sh-${APP}.svg
 
     persistence:
       tmpfs:

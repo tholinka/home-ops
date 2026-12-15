@@ -13,7 +13,7 @@ spec:
   parentRefs:
     - name: envoy-internal
       namespace: network
-  hostnames: [kguardian.tholinka.dev]
+  hostnames: ['${APP}.tholinka.dev']
   rules:
     - backendRefs:
         - name: kguardian-frontend

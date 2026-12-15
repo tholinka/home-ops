@@ -18,5 +18,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: seerr
+    name: *app
   targetNamespace: media

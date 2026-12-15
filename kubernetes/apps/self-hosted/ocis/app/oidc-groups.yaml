@@ -6,7 +6,7 @@ metadata:
   name: ocis-admin
 spec:
   name: ocisAdmin
-  friendlyName: oCIS Admin
+  friendlyName: ${OIDC_NAME} Admin
   customClaims:
     - key: roles
       value: ocisAdmin
@@ -22,7 +22,7 @@ metadata:
   name: ocis-space-admin
 spec:
   name: ocisSpaceAdmin
-  friendlyName: oCIS Space Admin
+  friendlyName: ${OIDC_NAME} Space Admin
   customClaims:
     - key: roles
       value: ocisSpaceAdmin
@@ -35,7 +35,7 @@ metadata:
   name: ocis-user
 spec:
   name: ocisUser
-  friendlyName: oCIS User
+  friendlyName: ${OIDC_NAME} User
   customClaims:
     - key: roles
       value: ocisUser
@@ -48,7 +48,7 @@ metadata:
   name: ocis-guest
 spec:
   name: ocisGuest
-  friendlyName: oCIS Guest
+  friendlyName: ${OIDC_NAME} Guest
   customClaims:
     - key: roles
       value: ocisGuest

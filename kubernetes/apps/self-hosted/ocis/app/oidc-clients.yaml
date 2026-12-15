@@ -5,19 +5,16 @@ kind: PocketIDOIDCClient
 metadata:
   name: ocis-desktop
 spec:
-  name: OCIS-Desktop
+  name: ${OIDC_NAME} Desktop
   isPublic: true
   clientID: xdXOt13JKxym1B1QcEncf2XDkLAexMBFwiT9j6EfhhHFJhs2KM9jbjTmf8JBXE69
   callbackUrls:
     - http://127.0.0.1:*
-    - http://localhost:*
-    - http://127.0.0.1
-    - http://localhost
   skipConsent: true
   pkceEnabled: true
-  backchannelLogoutUrl: https://${OIDC_HOSTNAME}.tholinka.dev/backchannel_logout
+  # backchannelLogoutUrl: is set by component
   logo:
-    nameOverride: owncloud
+    nameOverride: ${OIDC_LOGO_NAME}
     darkLogoUrl: ${OIDC_DARK_LOGO_URL}
   secret:
     enabled: false
@@ -28,16 +25,16 @@ kind: PocketIDOIDCClient
 metadata:
   name: ocis-android
 spec:
-  name: OCIS-Android
+  name: ${OIDC_NAME} Android
   isPublic: true
   clientID: e4rAsNUSIUs0lF4nbv9FmCeUkTlV9GdgTLDH1b5uie7syb90SzEVrbN7HIpmWJeD
   callbackUrls:
     - oc://android.owncloud.com
   skipConsent: true
   pkceEnabled: true
-  backchannelLogoutUrl: https://${OIDC_HOSTNAME}.tholinka.dev/backchannel_logout
+  # backchannelLogoutUrl: is set by component
   logo:
-    nameOverride: owncloud
+    nameOverride: ${OIDC_LOGO_NAME}
     darkLogoUrl: ${OIDC_DARK_LOGO_URL}
   secret:
     enabled: false
@@ -48,16 +45,16 @@ kind: PocketIDOIDCClient
 metadata:
   name: ocis-ios
 spec:
-  name: OCIS-IOS
+  name: ${OIDC_NAME} iOS
   isPublic: true
   clientID: mxd5OQDk6es5LzOzRvidJNfXLUZS2oN3oUFeXPP8LpPrhx3UroJFduGEYIBOxkY1
   callbackUrls:
     - oc://ios.owncloud.com
   skipConsent: true
   pkceEnabled: true
-  backchannelLogoutUrl: https://${OIDC_HOSTNAME}.tholinka.dev/backchannel_logout
+  # backchannelLogoutUrl: is set by component
   logo:
-    nameOverride: owncloud
+    nameOverride: ${OIDC_LOGO_NAME}
     darkLogoUrl: ${OIDC_DARK_LOGO_URL}
   secret:
     enabled: false

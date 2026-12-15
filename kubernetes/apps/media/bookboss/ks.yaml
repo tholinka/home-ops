@@ -32,5 +32,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: bookboss
+    name: *app
   targetNamespace: media

@@ -31,7 +31,7 @@ spec:
               tag: latest@sha256:2c7656ab9a5f6d50783c9345174d126c070de859ac784045b603b90db7effcd0
             command: [/usr/local/searxng/.venv/bin/granian, searx.webapp:app]
             env:
-              SEARXNG_BASE_URL: https://search.tholinka.dev
+              SEARXNG_BASE_URL: https://${OIDC_HOSTNAME}.tholinka.dev
               GRANIAN_PORT: &port 8080
               GRANIAN_BLOCKING_THREADS: '1'
             envFrom:
@@ -94,7 +94,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
           gethomepage.dev/name: ${OIDC_NAME}
-          gethomepage.dev/icon: sh-searxng.svg
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name={{ .Release.Name }}
       # external:
       #   hostnames:

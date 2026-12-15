@@ -35,13 +35,13 @@ spec:
               SONARR__LOG__LEVEL: info
               SONARR__SERVER__PORT: &port 80
               SONARR__UPDATE__BRANCH: develop
-              SONARR__SERVER__ALLOWEDHOSTS: '{{ .Release.Name }}.tholinka.dev,{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local'
+              SONARR__SERVER__ALLOWEDHOSTS: '${APP}.tholinka.dev,{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local'
               SONARR__SERVER__TRUSTEDNETWORKS: 10.69.0.0/16,fc69::/108
             envFrom:
               - externalSecretRef:
                   identifier: env
               - secretRef:
-                  name: sonarr-oidc-credentials
+                  name: ${APP}-oidc-credentials
             probes:
               liveness: &probes
                 enabled: true
@@ -87,13 +87,13 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: Sonarr
-          gethomepage.dev/icon: sh-sonarr.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: sonarr
-          gethomepage.dev/widget.url: http://sonarr.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_SONARR_TOKEN}}`}}'
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

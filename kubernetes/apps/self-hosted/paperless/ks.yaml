@@ -33,5 +33,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: paperless
+    name: *app
   targetNamespace: self-hosted

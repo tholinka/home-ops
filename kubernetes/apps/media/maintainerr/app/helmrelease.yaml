@@ -75,12 +75,12 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: Maintainerr
-          gethomepage.dev/icon: sh-maintainerr.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: maintainerr
-          gethomepage.dev/widget.url: http://maintainerr.media.svc.cluster.local:6246
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:6246
         hostnames:
-          - maintainerr.tholinka.dev
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

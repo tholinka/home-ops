@@ -15,5 +15,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: upload-assistant
+    name: *app
   targetNamespace: media

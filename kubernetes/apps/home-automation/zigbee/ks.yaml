@@ -18,9 +18,10 @@ spec:
     substitute:
       APP: *app
       OIDC_NAME: Zigbee2MQTT
+      OIDC_LOGO_NAME: zigbee2mqtt
       SCALER_INSTANCE: zigbee.iot.internal
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: zigbee
+    name: *app
   targetNamespace: home-automation

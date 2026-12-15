@@ -18,7 +18,7 @@ spec:
       - paths: [/spec/replicas]
   values:
     controllers:
-      sabnzbd:
+      *app :
         annotations:
           reloader.stakater.com/auto: 'true'
         containers:
@@ -35,7 +35,7 @@ spec:
                 sabnzbd.media.svc,
                 sabnzbd.media.svc.cluster,
                 sabnzbd.media.svc.cluster.local,
-                sab.tholinka.dev
+                ${OIDC_HOSTNAME}.tholinka.dev
               PUSHOVER_ENABLED: true
             envFrom:
               - externalSecretRef:
@@ -83,10 +83,10 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: SABnzbd
-          gethomepage.dev/icon: sh-sabnzbd.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: sabnzbd
-          gethomepage.dev/widget.url: http://sabnzbd.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_SABNZBD_TOKEN}}`}}'
         hostnames:
           - ${OIDC_HOSTNAME}.tholinka.dev
@@ -96,7 +96,7 @@ spec:
 
     persistence:
       config:
-        existingClaim: sabnzbd
+        existingClaim: *app
       media:
         type: nfs
         server: nas.servers.internal

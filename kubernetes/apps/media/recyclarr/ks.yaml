@@ -19,5 +19,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: recyclarr
+    name: *app
   targetNamespace: media

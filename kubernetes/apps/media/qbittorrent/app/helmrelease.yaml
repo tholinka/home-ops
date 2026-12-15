@@ -210,7 +210,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
           gethomepage.dev/name: qBittorrent
-          gethomepage.dev/icon: sh-qbittorrent.svg
+          gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
           gethomepage.dev/widget.type: qbittorrent
           gethomepage.dev/widget.url: '{{`{{HOMEPAGE_VAR_QBITTORRENT_PROXY}}`}}'
           gethomepage.dev/widget.enableLeechProgress: 'true'

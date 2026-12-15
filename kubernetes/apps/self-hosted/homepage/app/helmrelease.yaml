@@ -15,7 +15,7 @@ spec:
         digest: sha256:40269a78a91c82d942218a170e0f45060623566284e265e03562506287a884c1
   values:
     controllers:
-      homepage:
+      *app :
         strategy: RollingUpdate
         annotations:
           reloader.stakater.com/auto: 'true'
@@ -25,17 +25,17 @@ spec:
               repository: ghcr.io/gethomepage/homepage
               tag: v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
             env:
-              HOMEPAGE_ALLOWED_HOSTS: &host tholinka.dev
+              HOMEPAGE_ALLOWED_HOSTS: &host ${OIDC_BASE_URL}
 
               # Auth
               HOMEPAGE_AUTH_ENABLED: true
-              HOMEPAGE_EXTERNAL_URL: https://tholinka.dev/
+              HOMEPAGE_EXTERNAL_URL: https://${OIDC_BASE_URL}/
               HOMEPAGE_OIDC_NAME: Pocket ID
             envFrom:
               - externalSecretRef:
                   identifier: env
               - secretRef:
-                  name: homepage-oidc-credentials
+                  name: ${APP}-oidc-credentials
             probes:
               liveness: &probes
                 enabled: true
@@ -148,7 +148,7 @@ spec:
       app:
         hostnames:
           # - '{{ .Release.Name }}.tholinka.dev'
-          - tholinka.dev
+          - *host
         parentRefs:
           # - name: envoy-internal
           #   namespace: network

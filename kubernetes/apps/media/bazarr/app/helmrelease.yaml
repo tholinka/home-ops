@@ -69,20 +69,20 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: Bazarr
-          gethomepage.dev/icon: sh-bazarr.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: bazarr
-          gethomepage.dev/widget.url: http://bazarr.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_BAZARR_TOKEN}}`}}'
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
 
     persistence:
       config:
-        existingClaim: bazarr
+        existingClaim: *app
       tmpfs:
         type: emptyDir
         globalMounts:

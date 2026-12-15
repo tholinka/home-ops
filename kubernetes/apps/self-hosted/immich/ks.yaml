@@ -41,5 +41,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: immich
+    name: *app
   targetNamespace: self-hosted

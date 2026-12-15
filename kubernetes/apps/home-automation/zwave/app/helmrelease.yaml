@@ -68,7 +68,7 @@ spec:
     route:
       app:
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

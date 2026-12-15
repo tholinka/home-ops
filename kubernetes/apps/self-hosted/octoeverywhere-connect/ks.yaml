@@ -18,5 +18,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: octoeverywhere-connect
+    name: *app
   targetNamespace: self-hosted

@@ -12,7 +12,7 @@ patches:
   - patch: |-
       - op: add
         path: /spec/callbackUrls/-
-        value: https://photos.tholinka.dev/user-settings
+        value: https://${OIDC_HOSTNAME}.tholinka.dev/user-settings
       - op: add
         path: /spec/callbackUrls/-
         value: app.immich:///oauth-callback

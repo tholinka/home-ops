@@ -24,9 +24,9 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Infrastructure
           gethomepage.dev/name: ${OIDC_NAME}
-          gethomepage.dev/icon: sh-flux-operator.svg
+          gethomepage.dev/icon: sh-${APP}.svg
         hostnames:
-          - flux-operator.tholinka.dev
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

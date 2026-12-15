@@ -22,5 +22,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: maintainerr
+    name: *app
   targetNamespace: media

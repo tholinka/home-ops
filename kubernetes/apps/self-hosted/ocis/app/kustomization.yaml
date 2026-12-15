@@ -16,7 +16,7 @@ patches:
         isPublic: true
         callbackUrls:
           - https://${OIDC_HOSTNAME}.tholinka.dev/
-          - https://${OIDC_HOSTNAME}.tholinka.dev/oidc-callback.html
+          - https://${OIDC_HOSTNAME}.tholinka.dev${OIDC_CALLBACK_PATH}
           - https://${OIDC_HOSTNAME}.tholinka.dev/oidc-silent-redirect.html
 configMapGenerator:
   - name: ocis

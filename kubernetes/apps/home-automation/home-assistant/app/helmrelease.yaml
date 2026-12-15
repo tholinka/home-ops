@@ -90,10 +90,10 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
           gethomepage.dev/name: Home Assistant
-          gethomepage.dev/icon: sh-home-assistant.svg
-          gethomepage.dev/pod-selector: app.kubernetes.io/name=home-assistant
+          gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
+          gethomepage.dev/pod-selector: app.kubernetes.io/name={{ .Release.Name }}
           gethomepage.dev/widget.type: homeassistant
-          gethomepage.dev/widget.url: http://home-assistant.home-automation.svc.cluster.local:8123
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:8123
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_HA_TOKEN}}`}}'
           gethomepage.dev/widget.custom.0.template: "{{`{{ states.person|selectattr('state','equalto','home')|list|length }} / {{ states.person|list|length }}`}}"
           gethomepage.dev/widget.custom.0.label: homeassistant.people_home
@@ -119,7 +119,7 @@ spec:
           gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Dev Tools
           gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
-          gethomepage.dev/pod-selector: app.kubernetes.io/name=home-assistant
+          gethomepage.dev/pod-selector: app.kubernetes.io/name={{ .Release.Name }}
     serviceMonitor:
       app:
         endpoints:

@@ -10,7 +10,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: intel-gpu-resource-driver
+    name: *app
   targetNamespace: &namespace system
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2

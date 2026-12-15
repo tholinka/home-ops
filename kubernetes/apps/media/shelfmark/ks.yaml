@@ -30,5 +30,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: shelfmark
+    name: *app
   targetNamespace: media

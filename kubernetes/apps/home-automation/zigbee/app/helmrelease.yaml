@@ -35,7 +35,7 @@ spec:
               ZIGBEE2MQTT_CONFIG_AVAILABILITY_PASSIVE_TIMEOUT: 2000
               ZIGBEE2MQTT_CONFIG_DEVICE_OPTIONS_RETAIN: 'true'
               ZIGBEE2MQTT_CONFIG_FRONTEND_PORT: &port 80
-              ZIGBEE2MQTT_CONFIG_FRONTEND_URL: https://zigbee.tholinka.dev
+              ZIGBEE2MQTT_CONFIG_FRONTEND_URL: https://${APP}.tholinka.dev
               ZIGBEE2MQTT_CONFIG_HOMEASSISTANT_ENABLED: true
               ZIGBEE2MQTT_CONFIG_HOMEASSISTANT_DISCOVERY_TOPIC: homeassistant
               ZIGBEE2MQTT_CONFIG_HOMEASSISTANT_STATUS_TOPIC: homeassistant/status
@@ -85,7 +85,7 @@ spec:
     route:
       app:
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -93,7 +93,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Infrastructure
-          gethomepage.dev/icon: sh-zigbee2mqtt.svg
+          gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
     persistence:
       config:
         existingClaim: *app

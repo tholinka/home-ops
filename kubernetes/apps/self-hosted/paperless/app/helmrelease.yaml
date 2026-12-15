@@ -28,8 +28,8 @@ spec:
               tag: 3.6.1@sha256:8e9c6b70613bedf4c5c9cfaf651a75707261c8d6e83f43efbe7e21bd207e6056
             env:
               # Configure application
-              PAPERLESS_URL: https://{{ .Release.Name }}.tholinka.dev
-              PAPERLESS_ALLOWED_HOSTS: '{{ .Release.Name }}.tholinka.dev,{{ .Release.Name }}.self-hosted.svc.cluster.local'
+              PAPERLESS_URL: https://${APP}.tholinka.dev
+              PAPERLESS_ALLOWED_HOSTS: '${APP}.tholinka.dev,{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local'
               PAPERLESS_PORT: &port 80
               PAPERLESS_TIME_ZONE: America/Chicago
               PAPERLESS_WEBSERVER_WORKERS: '2'
@@ -184,7 +184,7 @@ spec:
     route:
       app:
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: &gateway envoy-internal
             namespace: &gatewayns network
@@ -194,7 +194,7 @@ spec:
           gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
           gethomepage.dev/widget.type: paperlessngx
-          gethomepage.dev/widget.url: http://{{ .Release.Name }}.self-hosted.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_PAPERLESS_TOKEN}}`}}'
 
     networkpolicies:

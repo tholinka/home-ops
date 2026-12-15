@@ -71,7 +71,7 @@ spec:
       disable_initial_admin_creation: 'true'
     server:
       enable_gzip: 'true'
-      root_url: https://grafana.tholinka.dev
+      root_url: https://${APP}.tholinka.dev
   deployment:
     spec:
       strategy:
@@ -84,7 +84,7 @@ spec:
                 - name: &clientId GF_AUTH_GENERIC_OAUTH_CLIENT_ID
                   valueFrom:
                     secretKeyRef:
-                      name: &oidcSecret grafana-oidc-credentials
+                      name: &oidcSecret ${APP}-oidc-credentials
                       key: *clientId
                 - name: &clientSecret GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
                   valueFrom:
@@ -132,11 +132,11 @@ spec:
         gethomepage.dev/enabled: 'true'
         gethomepage.dev/group: Observability
         gethomepage.dev/name: ${OIDC_NAME}
-        gethomepage.dev/icon: sh-grafana.svg
+        gethomepage.dev/icon: sh-${APP}.svg
         gethomepage.dev/pod-selector: app=grafana
     spec:
       hostnames:
-        - grafana.tholinka.dev
+        - ${APP}.tholinka.dev
       parentRefs:
         - name: envoy-internal
           namespace: network

@@ -91,9 +91,9 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
           gethomepage.dev/name: Plex
-          gethomepage.dev/icon: sh-plex.svg
+          gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
           gethomepage.dev/widget.type: plex
-          gethomepage.dev/widget.url: http://plex.media.svc.cluster.local:32400
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:32400
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_PLEX_TOKEN}}`}}'
           gethomepage.dev/widget.enableNowPlaying: 'true'
         hostnames:

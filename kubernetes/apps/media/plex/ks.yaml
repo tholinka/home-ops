@@ -20,5 +20,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: plex
+    name: *app
   targetNamespace: media

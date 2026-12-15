@@ -15,7 +15,7 @@ spec:
         digest: sha256:40269a78a91c82d942218a170e0f45060623566284e265e03562506287a884c1
   values:
     controllers:
-      esphome:
+      *app :
         annotations:
           secret.reloader.stakater.com/reload: esphome-secrets,esphome-deploykey
 
@@ -86,7 +86,7 @@ spec:
     route:
       app:
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
@@ -115,13 +115,13 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: ${OIDC_NAME}
           gethomepage.dev/group: Dev Tools
-          gethomepage.dev/icon: sh-esphome.svg
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: esphome
-          gethomepage.dev/widget.url: 'http://esphome.home-automation.svc.cluster.local:6052'
+          gethomepage.dev/widget.url: 'http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:6052'
 
     persistence:
       config:
-        existingClaim: esphome
+        existingClaim: *app
         advancedMounts:
           esphome:
             app:

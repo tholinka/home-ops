@@ -29,5 +29,5 @@ spec:
 
   sourceRef:
     kind: ExternalArtifact
-    name: victoria-metrics
+    name: *app
   targetNamespace: observability

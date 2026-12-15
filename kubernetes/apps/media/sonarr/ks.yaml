@@ -28,5 +28,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: sonarr
+    name: *app
   targetNamespace: media

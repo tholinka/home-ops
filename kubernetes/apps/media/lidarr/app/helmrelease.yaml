@@ -35,7 +35,7 @@ spec:
               LIDARR__LOG__LEVEL: info
               LIDARR__SERVER__PORT: &port 80
               LIDARR__UPDATE__BRANCH: develop
-              LIDARR__SERVER__ALLOWEDHOSTS: '{{ .Release.Name }}.tholinka.dev,{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local'
+              LIDARR__SERVER__ALLOWEDHOSTS: '${APP}.tholinka.dev,{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local'
               LIDARR__SERVER__TRUSTEDNETWORKS: 10.69.0.0/16,fc69::/108
             envFrom:
               - externalSecretRef:
@@ -86,12 +86,12 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: Lidarr
-          gethomepage.dev/icon: sh-lidarr.svg
+          gethomepage.dev/name: ${OIDC_NAME}
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: lidarr
-          gethomepage.dev/widget.url: http://lidarr.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_LIDARR_TOKEN}}`}}'
-        hostnames: ['{{ .Release.Name }}.tholinka.dev']
+        hostnames: ['${APP}.tholinka.dev']
         parentRefs:
           - name: envoy-internal
             namespace: network

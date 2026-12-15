@@ -12,7 +12,7 @@ metadata:
     gethomepage.dev/pod-selector: app.kubernetes.io/name=prometheus-json-exporter
 spec:
   hostnames:
-    - json-exporter.tholinka.dev
+    - ${APP}.tholinka.dev
   parentRefs:
     - name: envoy-internal
       namespace: network

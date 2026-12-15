@@ -13,5 +13,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: flaresolverr
+    name: *app
   targetNamespace: media

@@ -35,11 +35,11 @@ spec:
               AUTOBRR__LOG_LEVEL: INFO
 
               AUTOBRR__OIDC_ENABLED: true
-              AUTOBRR__OIDC_REDIRECT_URL: https://autobrr.tholinka.dev/api/auth/oidc/callback
+              AUTOBRR__OIDC_REDIRECT_URL: https://${APP}.tholinka.dev${OIDC_CALLBACK_PATH}
               AUTOBRR__OIDC_DISABLE_BUILT_IN_LOGIN: true
             envFrom:
               - secretRef:
-                  name: autobrr-oidc-credentials
+                  name: ${APP}-oidc-credentials
             probes:
               liveness: &probes
                 enabled: true
@@ -91,19 +91,19 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
           gethomepage.dev/name: Autobrr
-          gethomepage.dev/icon: sh-autobrr.svg
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: autobrr
-          gethomepage.dev/widget.url: http://autobrr.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_AUTOBRR_TOKEN}}`}}'
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network
 
     persistence:
       config:
-        existingClaim: autobrr
+        existingClaim: *app
       tmpfs:
         type: emptyDir
         globalMounts:

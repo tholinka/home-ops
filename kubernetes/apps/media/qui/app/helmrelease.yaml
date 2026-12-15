@@ -36,13 +36,13 @@ spec:
 
               # oidc
               QUI__OIDC_ENABLED: true
-              QUI__OIDC_REDIRECT_URL: https://qui.tholinka.dev/api/auth/oidc/callback
+              QUI__OIDC_REDIRECT_URL: https://${APP}.tholinka.dev${OIDC_CALLBACK_PATH}
               QUI__OIDC_DISABLE_BUILT_IN_LOGIN: true
             envFrom:
               - externalSecretRef:
                   identifier: env
               - secretRef:
-                  name: qui-oidc-credentials
+                  name: ${APP}-oidc-credentials
             probes:
               liveness: &probes
                 enabled: true
@@ -91,13 +91,13 @@ spec:
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Media
-          gethomepage.dev/name: qui
-          gethomepage.dev/icon: sh-qui.svg
+          gethomepage.dev/name: *app
+          gethomepage.dev/icon: sh-${APP}.svg
           gethomepage.dev/widget.type: qui
-          gethomepage.dev/widget.url: http://qui.media.svc.cluster.local:80
+          gethomepage.dev/widget.url: http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_QUI_TOKEN}}`}}'
         hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
+          - ${APP}.tholinka.dev
         parentRefs:
           - name: envoy-internal
             namespace: network

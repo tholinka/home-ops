@@ -27,5 +27,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: qui
+    name: *app
   targetNamespace: media

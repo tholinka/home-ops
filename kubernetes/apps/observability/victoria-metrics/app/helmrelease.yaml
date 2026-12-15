@@ -106,7 +106,7 @@ spec:
           - name: envoy-internal
             namespace: network
       spec:
-        externalURL: https://alertmanager.tholinka.dev
+        externalURL: https://${OIDC_HOSTNAME_2}.tholinka.dev
         image:
           # registry set on chart default level
           repository: prometheus/alertmanager
