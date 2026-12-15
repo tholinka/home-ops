@@ -40,7 +40,7 @@ spec:
         gethomepage.dev/enabled: 'true'
         gethomepage.dev/group: Infrastructure
         gethomepage.dev/name: ${OIDC_NAME}
-        gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.svg
+        gethomepage.dev/icon: sh-${OIDC_LOGO_NAME}.webp
         gethomepage.dev/pod-selector: app=renovate-operator
       hostnames:
         - ${OIDC_HOSTNAME}.tholinka.dev
