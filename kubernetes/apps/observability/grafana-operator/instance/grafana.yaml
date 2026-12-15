@@ -9,6 +9,9 @@ metadata:
 spec:
   # renovate: datasource=github-releases depName=grafana/grafana
   version: 13.4.0
+  client:
+    useKubeAuth: true
+  disableDefaultAdminSecret: true
   config:
     analytics:
       check_for_updates: 'false'
@@ -16,10 +19,12 @@ spec:
       feedback_links_enabled: 'false'
       reporting_enabled: 'false'
     auth:
-      disable_login_form: 'false'
+      disable_login_form: 'true'
       signout_redirect_url: https://auth.tholinka.dev/api/oidc/end-session
       oauth_auto_login: 'true'
       oauth_allow_insecure_email_lookup: 'true'
+    auth.basic:
+      enabled: 'false'
     auth.anonymous:
       enabled: 'true'
       org_id: '1'
@@ -36,6 +41,19 @@ spec:
       api_url: https://auth.tholinka.dev/api/oidc/userinfo
       # Optionally map user groups to Grafana roles
       role_attribute_path: contains(groups[*], 'Grafana Admins') && 'Admin' || contains(groups[*], 'Grafana Editors') && 'Editor' || 'Viewer'
+    auth.jwt:
+      enabled: 'true'
+      header_name: Authorization
+      expect_claims: '{"aud": ["operator.grafana.com"]}'
+      username_claim: sub
+      email_claim: sub
+      auto_sign_up: 'true'
+      allow_assign_grafana_admin: 'true'
+      role_attribute_strict: 'true'
+      role_attribute_path: "contains(sub, 'system:serviceaccount:observability:grafana-operator') && 'GrafanaAdmin' || 'None'"
+      jwk_set_url: https://$${KUBERNETES_SERVICE_HOST}:$${KUBERNETES_SERVICE_PORT_HTTPS}/openid/v1/jwks
+      jwk_set_bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+      tls_client_ca: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
     log:
       mode: console
     metrics:
@@ -50,6 +68,7 @@ spec:
       preinstall_auto_update: 'false'
     security:
       angular_support_enabled: 'true'
+      disable_initial_admin_creation: 'true'
     server:
       enable_gzip: 'true'
       root_url: https://grafana.tholinka.dev
@@ -72,11 +91,6 @@ spec:
                     secretKeyRef:
                       name: *oidcSecret
                       key: *clientSecret
-                - name: &adminPass GF_SECURITY_ADMIN_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: grafana-secret
-                      key: *adminPass
                 - name: GF_DATE_FORMATS_USE_BROWSER_LOCALE
                   value: 'true'
                 - name: GF_SECURITY_COOKIE_SAMESITE
