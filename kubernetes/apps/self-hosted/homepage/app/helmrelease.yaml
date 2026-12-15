@@ -37,10 +37,24 @@ spec:
               - secretRef:
                   name: homepage-oidc-credentials
             probes:
-              liveness:
+              liveness: &probes
                 enabled: true
-              readiness:
-                enabled: true
+                custom: true
+                spec: &probeSpec
+                  httpGet:
+                    path: /api/healthcheck
+                    port: &port 3000
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 3
+              readiness: *probes
+              startup:
+                <<: *probes
+                spec:
+                  <<: *probeSpec
+                  failureThreshold: 30
+                  periodSeconds: 5
             resources:
               requests:
                 cpu: 15m
@@ -62,7 +76,7 @@ spec:
       app:
         ports:
           http:
-            port: 3000
+            port: *port
 
     rbac:
       roles:
