@@ -83,6 +83,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Bookboss
+          gethomepage.dev/icon: sh-booklogr.svg
+          gethomepage.dev/weight: '100'
         hostnames:
           - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:

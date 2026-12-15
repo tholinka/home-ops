@@ -39,7 +39,7 @@ spec:
         gethomepage.dev/name: Gatus
         gethomepage.dev/icon: sh-gatus.svg
         gethomepage.dev/widget.type: *app
-        gethomepage.dev/widget.url: 'http://{{ .Release.Name }}.observability.svc.cluster.local.:80'
+        gethomepage.dev/widget.url: 'http://{{ .Release.Name }}.observability.svc.cluster.local:8080'
       hostnames: [status.tholinka.dev]
       parentRefs:
         - name: envoy-external

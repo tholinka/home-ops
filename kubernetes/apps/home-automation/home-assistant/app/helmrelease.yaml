@@ -86,6 +86,19 @@ spec:
             port: &code 12321
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Home
+          gethomepage.dev/name: Home Assistant
+          gethomepage.dev/icon: sh-home-assistant.svg
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=home-assistant
+          gethomepage.dev/widget.type: homeassistant
+          gethomepage.dev/widget.url: http://home-assistant.home-automation.svc.cluster.local:8123
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_HA_TOKEN}}`}}'
+          gethomepage.dev/widget.custom.0.template: "{{`{{ states.person|selectattr('state','equalto','home')|list|length }} / {{ states.person|list|length }}`}}"
+          gethomepage.dev/widget.custom.0.label: homeassistant.people_home
+          gethomepage.dev/widget.custom.1.template: "{{`{{ states.light|selectattr('state','equalto','on')|list|length }} / {{ states.light|list|length }}`}}"
+          gethomepage.dev/widget.custom.1.label: homeassistant.lights_on
         hostnames:
           - ha.tholinka.dev
         parentRefs:

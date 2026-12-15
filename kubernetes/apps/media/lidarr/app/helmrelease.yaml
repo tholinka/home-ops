@@ -83,6 +83,14 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Lidarr
+          gethomepage.dev/icon: sh-lidarr.svg
+          gethomepage.dev/widget.type: lidarr
+          gethomepage.dev/widget.url: http://lidarr.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_LIDARR_TOKEN}}`}}'
         hostnames: ['{{ .Release.Name }}.tholinka.dev']
         parentRefs:
           - name: envoy-internal

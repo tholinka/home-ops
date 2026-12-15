@@ -101,6 +101,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Shelfmark
+          gethomepage.dev/icon: sh-shelfmark.svg
+          gethomepage.dev/weight: '100'
         hostnames: ['{{ .Release.Name }}.tholinka.dev']
         parentRefs:
           - name: envoy-internal

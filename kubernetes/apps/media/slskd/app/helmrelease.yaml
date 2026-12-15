@@ -103,6 +103,14 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: slskd
+          gethomepage.dev/icon: sh-slskd.svg
+          gethomepage.dev/widget.type: slskd
+          gethomepage.dev/widget.url: http://slskd.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_SLSKD_TOKEN}}`}}'
         hostnames: ['{{ .Release.Name }}.tholinka.dev']
         parentRefs:
           - name: envoy-internal

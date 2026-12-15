@@ -29,6 +29,7 @@ spec:
             env:
               # Configure application
               PAPERLESS_URL: https://{{ .Release.Name }}.tholinka.dev
+              PAPERLESS_ALLOWED_HOSTS: '{{ .Release.Name }}.tholinka.dev,{{ .Release.Name }}.self-hosted.svc.cluster.local'
               PAPERLESS_PORT: &port 80
               PAPERLESS_TIME_ZONE: America/Chicago
               PAPERLESS_WEBSERVER_WORKERS: '2'
@@ -208,6 +209,9 @@ spec:
               - matchLabels:
                   gateway.networking.k8s.io/gateway-name: *gateway
                   k8s:io.kubernetes.pod.namespace: *gatewayns
+              - matchLabels:
+                  app.kubernetes.io/name: homepage
+                  app.kubernetes.io/instance: homepage
             toPorts:
               - ports:
                   - port: '80'

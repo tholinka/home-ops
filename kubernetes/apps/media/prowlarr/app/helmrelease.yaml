@@ -83,6 +83,14 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Prowlarr
+          gethomepage.dev/icon: sh-prowlarr.svg
+          gethomepage.dev/widget.type: prowlarr
+          gethomepage.dev/widget.url: http://prowlarr.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_PROWLARR_TOKEN}}`}}'
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
         parentRefs:

@@ -117,7 +117,7 @@ spec:
           gethomepage.dev/group: Dev Tools
           gethomepage.dev/icon: sh-esphome.svg
           gethomepage.dev/widget.type: esphome
-          gethomepage.dev/widget.url: 'http://esphome.home-automation.svc.cluster.local.:6052'
+          gethomepage.dev/widget.url: 'http://esphome.home-automation.svc.cluster.local:6052'
 
     persistence:
       config:

@@ -25,7 +25,7 @@ spec:
               repository: ghcr.io/gethomepage/homepage
               tag: v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
             env:
-              HOMEPAGE_ALLOWED_HOSTS: tholinka.dev
+              HOMEPAGE_ALLOWED_HOSTS: &host tholinka.dev
 
               # Auth
               HOMEPAGE_AUTH_ENABLED: true
@@ -44,6 +44,9 @@ spec:
                   httpGet:
                     path: /api/healthcheck
                     port: &port 3000
+                    httpHeaders:
+                      - name: Host
+                        value: *host
                   initialDelaySeconds: 0
                   periodSeconds: 10
                   timeoutSeconds: 1
@@ -60,7 +63,7 @@ spec:
                 cpu: 15m
                 memory: 200M
               limits:
-                memory: 2G
+                memory: 4G
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: false # does funky uid stuff
@@ -196,6 +199,7 @@ spec:
               HOMEPAGE_VAR_PLEX_TOKEN: '{{ .PLEX_TOKEN }}'
               HOMEPAGE_VAR_PROWLARR_TOKEN: '{{ .PROWLARR_API_KEY }}'
               HOMEPAGE_VAR_QBITTORRENT_PROXY: 'https://qui.tholinka.dev/proxy/{{ .QBITTORRENT_PROXY }}'
+              HOMEPAGE_VAR_QUI_TOKEN: '{{ .QUI_API_KEY }}'
               HOMEPAGE_VAR_RADARR_TOKEN: '{{ .RADARR_API_KEY }}'
               HOMEPAGE_VAR_SABNZBD_TOKEN: '{{ .SABNZBD_API_KEY }}'
               HOMEPAGE_VAR_SEERR_TOKEN: '{{ .SEERR_API_KEY }}'

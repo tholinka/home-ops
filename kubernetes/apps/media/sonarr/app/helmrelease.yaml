@@ -84,6 +84,14 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Sonarr
+          gethomepage.dev/icon: sh-sonarr.svg
+          gethomepage.dev/widget.type: sonarr
+          gethomepage.dev/widget.url: http://sonarr.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_SONARR_TOKEN}}`}}'
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
         parentRefs:

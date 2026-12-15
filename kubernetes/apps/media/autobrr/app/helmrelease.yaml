@@ -87,6 +87,14 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Autobrr
+          gethomepage.dev/icon: sh-autobrr.svg
+          gethomepage.dev/widget.type: autobrr
+          gethomepage.dev/widget.url: http://autobrr.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_AUTOBRR_TOKEN}}`}}'
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
         parentRefs:

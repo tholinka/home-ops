@@ -69,6 +69,15 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Tautulli
+          gethomepage.dev/icon: sh-tautulli.svg
+          gethomepage.dev/widget.type: tautulli
+          gethomepage.dev/widget.url: http://tautulli.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_TAUTULLI_TOKEN}}`}}'
+          gethomepage.dev/widget.enableNowPlaying: 'true'
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
         parentRefs:

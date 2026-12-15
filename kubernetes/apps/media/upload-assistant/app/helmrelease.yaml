@@ -61,6 +61,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Upload-Assistant
+          gethomepage.dev/icon: mdi-upload
+          gethomepage.dev/weight: '100'
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
         parentRefs:

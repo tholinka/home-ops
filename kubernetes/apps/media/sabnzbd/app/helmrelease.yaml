@@ -80,6 +80,14 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: SABnzbd
+          gethomepage.dev/icon: sh-sabnzbd.svg
+          gethomepage.dev/widget.type: sabnzbd
+          gethomepage.dev/widget.url: http://sabnzbd.media.svc.cluster.local:80
+          gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_SABNZBD_TOKEN}}`}}'
         hostnames:
           - ${OIDC_HOSTNAME}.tholinka.dev
         parentRefs:

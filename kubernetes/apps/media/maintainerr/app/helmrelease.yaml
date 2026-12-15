@@ -72,6 +72,13 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Media
+          gethomepage.dev/name: Maintainerr
+          gethomepage.dev/icon: sh-maintainerr.svg
+          gethomepage.dev/widget.type: maintainerr
+          gethomepage.dev/widget.url: http://maintainerr.media.svc.cluster.local:6246
         hostnames:
           - maintainerr.tholinka.dev
         parentRefs:
