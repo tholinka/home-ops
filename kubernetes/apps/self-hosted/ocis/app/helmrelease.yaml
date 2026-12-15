@@ -138,7 +138,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
           gethomepage.dev/name: ownCloud Infinite Scale
-          gethomepage.dev/icon: owncloud.svg
+          gethomepage.dev/icon: sh-owncloud.svg
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore

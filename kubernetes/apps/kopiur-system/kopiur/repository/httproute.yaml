@@ -8,7 +8,7 @@ metadata:
     gethomepage.dev/enabled: 'true'
     gethomepage.dev/name: Kopia NAS
     gethomepage.dev/group: Infrastructure
-    gethomepage.dev/icon: kopia.svg
+    gethomepage.dev/icon: sh-kopia.svg
 spec:
   parentRefs:
     - name: envoy-internal
@@ -28,7 +28,7 @@ metadata:
     gethomepage.dev/enabled: 'true'
     gethomepage.dev/name: Kopia S3
     gethomepage.dev/group: Infrastructure
-    gethomepage.dev/icon: kopia.svg
+    gethomepage.dev/icon: sh-kopia.svg
 spec:
   parentRefs:
     - name: envoy-internal

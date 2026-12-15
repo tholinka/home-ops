@@ -24,7 +24,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Infrastructure
           gethomepage.dev/name: Flux Operator
-          gethomepage.dev/icon: flux-cd.svg
+          gethomepage.dev/icon: sh-flux-operator.svg
         hostnames:
           - flux-operator.tholinka.dev
         parentRefs:

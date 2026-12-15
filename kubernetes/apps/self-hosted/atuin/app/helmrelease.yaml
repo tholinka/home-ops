@@ -92,7 +92,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: Atuin
           gethomepage.dev/group: Dev Tools
-          gethomepage.dev/icon: atuin.svg
+          gethomepage.dev/icon: sh-atuin.svg
           gethomepage.dev/href: https://sh.tholinka.dev
 
     serviceMonitor:

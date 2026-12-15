@@ -75,7 +75,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: Orcaslicer
           gethomepage.dev/group: Home
-          gethomepage.dev/icon: orcaslicer.webp
+          gethomepage.dev/icon: sh-orca-slicer.svg
 
     persistence:
       config:

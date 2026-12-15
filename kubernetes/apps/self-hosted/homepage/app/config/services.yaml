@@ -2,7 +2,7 @@
 - Home:
     - Home Assistant:
         href: https://ha.tholinka.dev
-        icon: home-assistant.png
+        icon: sh-home-assistant.svg
         #description: Home Assistant
         app: home-assistant
         namespace: home-automation
@@ -20,7 +20,7 @@
 
 - Media:
     - Autobrr:
-        icon: autobrr.svg
+        icon: sh-autobrr.svg
         href: https://autobrr.tholinka.dev
         #description: Download Automation
         app: autobrr
@@ -30,7 +30,7 @@
           url: http://autobrr.media.svc.cluster.local.:80
           key: '{{HOMEPAGE_VAR_AUTOBRR_TOKEN}}'
     - Bazarr:
-        icon: bazarr.svg
+        icon: sh-bazarr.svg
         href: https://bazarr.tholinka.dev
         #description: Subtitles Management
         app: bazarr
@@ -41,7 +41,7 @@
           key: '{{HOMEPAGE_VAR_BAZARR_TOKEN}}'
     - Lidarr:
         href: https://lidarr.tholinka.dev
-        icon: lidarr.svg
+        icon: sh-lidarr.svg
         app: lidarr
         namespace: media
         widget:
@@ -49,7 +49,7 @@
           url: http://lidarr.media.svc.cluster.local
           key: '{{HOMEPAGE_VAR_LIDARR_TOKEN}}'
     - Plex:
-        icon: plex.svg
+        icon: sh-plex.svg
         href: https://plex.tholinka.dev
         #description: Media Server
         app: plex
@@ -60,7 +60,7 @@
           key: '{{HOMEPAGE_VAR_PLEX_TOKEN}}'
           enableNowPlaying: true
     - Prowlarr:
-        icon: prowlarr.svg
+        icon: sh-prowlarr.svg
         href: https://prowlarr.tholinka.dev
         app: prowlarr
         namespace: media
@@ -69,7 +69,7 @@
           url: http://prowlarr.media.svc.cluster.local.:80
           key: '{{HOMEPAGE_VAR_PROWLARR_TOKEN}}'
     - qBittorrent:
-        icon: qbittorrent.svg
+        icon: sh-qbittorrent.svg
         href: https://qb.tholinka.dev
         app: qbittorrent
         namespace: media
@@ -78,13 +78,13 @@
           url: '{{HOMEPAGE_VAR_QBITTORRENT_PROXY}}'
           enableLeechProgress: true # optional, defaults to false
     - qui:
-        icon: qui.svg
+        icon: sh-qui.svg
         href: https://qui.tholinka.dev
         app: qui
         namespace: media
     - Radarr:
         href: https://radarr.tholinka.dev
-        icon: radarr.svg
+        icon: sh-radarr.svg
         #description: Movies
         app: radarr
         namespace: media
@@ -93,7 +93,7 @@
           url: http://radarr.media.svc.cluster.local.:80
           key: '{{HOMEPAGE_VAR_RADARR_TOKEN}}'
     - SABnzbd:
-        icon: sabnzbd.svg
+        icon: sh-sabnzbd.svg
         href: https://sab.tholinka.dev
         app: sabnzbd
         namespace: media
@@ -102,7 +102,7 @@
           url: http://sabnzbd.media.svc.cluster.local.:80
           key: '{{HOMEPAGE_VAR_SABNZBD_TOKEN}}'
     - Seerr:
-        icon: jellyseerr.svg
+        icon: sh-seerr.svg
         href: https://requests.tholinka.dev
         app: seerr
         namespace: media
@@ -112,7 +112,7 @@
           key: '{{HOMEPAGE_VAR_SEERR_TOKEN}}'
     - slskd:
         href: https://slskd.tholinka.dev
-        icon: slskd.svg
+        icon: sh-slskd.svg
         app: slskd
         namespace: media
         widget:
@@ -121,7 +121,7 @@
           key: '{{HOMEPAGE_VAR_SLSKD_TOKEN}}'
     - Sonarr:
         href: https://sonarr.tholinka.dev
-        icon: sonarr.svg
+        icon: sh-sonarr.svg
         #description: TV Shows
         app: sonarr
         namespace: media
@@ -130,7 +130,7 @@
           url: http://sonarr.media.svc.cluster.local.:80
           key: '{{HOMEPAGE_VAR_SONARR_TOKEN}}'
     - Tautulli:
-        icon: tautulli.svg
+        icon: sh-tautulli.svg
         href: https://tautulli.tholinka.dev
         app: plex
         namespace: media
@@ -142,17 +142,17 @@
     ### no widgets at bottom of list
     - Bookboss:
         href: https://books.tholinka.dev
-        icon: booklogr.svg
+        icon: sh-booklogr.svg
         app: bookboss
         namespace: media
     - Shelfmark:
         href: https://shelfmark.tholinka.dev
-        icon: calibre.svg
+        icon: sh-shelfmark.svg
         app: shelfmark
         namespace: media
     - Maintainerr:
         href: https://maintainerr.tholinka.dev
-        icon: maintainerr.svg
+        icon: sh-maintainerr.svg
         app: maintainerr
         namespace: media
     - Upload-Assistant:
@@ -163,7 +163,7 @@
 
 - Infrastructure:
     - Unifi:
-        icon: unifi.svg
+        icon: sh-ubiquiti-unifi.svg
         href: https://router.tholinka.dev
         #description: Unifi Network Application
         namespace: network

@@ -318,7 +318,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Observability
           gethomepage.dev/name: Victoria Logs
-          gethomepage.dev/icon: victorialogs.svg
+          gethomepage.dev/icon: sh-victorialogs.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=vlsingle
         hostnames:
           - logs.tholinka.dev
@@ -379,7 +379,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Observability
           gethomepage.dev/name: Victoria Metrics
-          gethomepage.dev/icon: victoriametrics.svg
+          gethomepage.dev/icon: sh-victoriametrics.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=vmsingle
         enabled: true
         hostnames:

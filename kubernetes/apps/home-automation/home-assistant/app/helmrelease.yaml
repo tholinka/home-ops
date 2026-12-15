@@ -105,7 +105,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: Home Assistant Code Server
           gethomepage.dev/group: Dev Tools
-          gethomepage.dev/icon: code-server.webp
+          gethomepage.dev/icon: sh-visual-studio-code.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name=home-assistant
     serviceMonitor:
       app:

@@ -94,7 +94,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
           gethomepage.dev/name: SearXNG Search
-          gethomepage.dev/icon: searxng.svg
+          gethomepage.dev/icon: sh-searxng.svg
           gethomepage.dev/pod-selector: app.kubernetes.io/name={{ .Release.Name }}
       # external:
       #   hostnames:

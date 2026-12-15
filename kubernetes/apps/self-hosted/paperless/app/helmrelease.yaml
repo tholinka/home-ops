@@ -191,7 +191,7 @@ spec:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
           gethomepage.dev/name: Paperless
-          gethomepage.dev/icon: paperless-ngx.png
+          gethomepage.dev/icon: sh-paperless-ngx.svg
           gethomepage.dev/widget.type: paperlessngx
           gethomepage.dev/widget.url: http://{{ .Release.Name }}.self-hosted.svc.cluster.local:80
           gethomepage.dev/widget.key: '{{`{{HOMEPAGE_VAR_PAPERLESS_TOKEN}}`}}'
