@@ -140,20 +140,11 @@ spec:
               output: 'stdout'
 
             streams:
-              doorbell:
-                - https://doorbell.iot.internal/flv?port=1935&app=bcs&stream=channel0_main.bcs&user=${NVR_USERNAME}&password=${NVR_PASSWORD} # required for 2 way audio
-                - rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_main
-              doorbell_low:
-                - https://doorbell.iot.internal/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user=${NVR_USERNAME}&password=${NVR_PASSWORD} # required for 2 way audio
-                - rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_sub
+              doorbell: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_main
               front_north: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_main
-              front_north_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_sub
               front_south: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_main
-              front_south_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_sub
               alley: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_main
-              alley_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_sub
               backyard: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_main
-              backyard_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_sub
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore
