@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: ghcr.io/alexxit/go2rtc
-              tag: 1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
+              tag: 1.11.0-slim@sha256:ece8ebaebec1b4817ee56a0235736ad0ed748ba694454939f2f503d89ca1235a
             envFrom:
               - externalSecretRef:
                   identifier: env
@@ -141,19 +141,19 @@ spec:
 
             streams:
               doorbell:
-                - ffmpeg:https://doorbell.iot.internal/flv?port=1935&app=bcs&stream=channel0_main.bcs&user=${NVR_USERNAME}&password=${NVR_PASSWORD}#video=copy#audio=copy#audio=opus # required for 2 way audio
-                - ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_main#video=copy#audio=copy#audio=opus
+                - https://doorbell.iot.internal/flv?port=1935&app=bcs&stream=channel0_main.bcs&user=${NVR_USERNAME}&password=${NVR_PASSWORD} # required for 2 way audio
+                - rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_main
               doorbell_low:
-                - ffmpeg:https://doorbell.iot.internal/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user=${NVR_USERNAME}&password=${NVR_PASSWORD}#video=copy#audio=copy#audio=opus # required for 2 way audio
-                - ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_sub#video=copy#audio=copy#audio=opus
-              front_north: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_main#video=copy#audio=copy#audio=opus
-              front_north_low: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_sub#video=copy#audio=copy#audio=opus
-              front_south: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_main#video=copy#audio=copy#audio=opus
-              front_south_low: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_sub#video=copy#audio=copy#audio=opus
-              alley: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_main#video=copy#audio=copy#audio=opus
-              alley_low: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_sub#video=copy#audio=copy#audio=opus
-              backyard: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_main#video=copy#audio=copy#audio=opus
-              backyard_low: ffmpeg:rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_sub#video=copy#audio=copy#audio=opus
+                - https://doorbell.iot.internal/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user=${NVR_USERNAME}&password=${NVR_PASSWORD} # required for 2 way audio
+                - rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_sub
+              front_north: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_main
+              front_north_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_sub
+              front_south: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_main
+              front_south_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_sub
+              alley: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_main
+              alley_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_sub
+              backyard: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_main
+              backyard_low: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_sub
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore
