@@ -30,12 +30,9 @@ spec:
               QUI_HOST: qui.media.svc.cluster.local
               SABNZBD__PORT: &port 80
               SABNZBD__HOST_WHITELIST_ENTRIES: >-
-                sabnzbd,
-                sabnzbd.media,
-                sabnzbd.media.svc,
-                sabnzbd.media.svc.cluster,
-                sabnzbd.media.svc.cluster.local,
+                {{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local,
                 ${OIDC_HOSTNAME}.tholinka.dev
+              SABNZBD__VERIFY_XFF_HEADER: '1'
               PUSHOVER_ENABLED: true
             envFrom:
               - externalSecretRef:
