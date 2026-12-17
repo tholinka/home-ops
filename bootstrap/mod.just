@@ -18,11 +18,7 @@ talos:
 
     just talos topf apply --auto-bootstrap
 
-    just talos topf kubeconfig > ~/.kube/config
-    if [ $? -ne 0 ]; then
-        just log fatal "Failed to fetch kubeconfig" "stage" "$(basename $0)"
-        exit 1
-    fi
+    just kube auth-cert
 
     just talos topf talosconfig > ~/.talos/config
     if [ $? -ne 0 ]; then
@@ -30,7 +26,7 @@ talos:
         exit 2
     fi
 
-[doc('Fetch kubeconfig')]
+[doc('Switch kubeconfig endpoint depending on load balancer type')]
 kubeconfig lb="cilium":
     just log info "Running stage..." "stage" "$(basename $0)"
 

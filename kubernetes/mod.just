@@ -8,6 +8,63 @@ set shell := ['bash', '-euo', 'pipefail', '-c']
 apply-ks ns ks:
     just kube render-local-ks "{{ ns }}" "{{ ks }}" | kubectl apply --server-side --force-conflicts --field-manager=kustomize-controller -f -
 
+[doc('Replace kubeconfig with cert-based auth')]
+auth-cert:
+    just log info "Running stage..." "stage" "$(basename $0)"
+
+    if ! just talos topf kubeconfig > ~/.kube/config; then
+        just log fatal "Failed to fetch kubeconfig" "stage" "$(basename $0)"
+        exit 1
+    fi
+
+[doc('Replace kubeconfig with OIDC auth')]
+auth-oidc:
+    just log info "Running stage..." "stage" "$(basename $0)"
+
+    ca=""
+    if command -v op &>/dev/null && [[ -n "$(op account list 2>/dev/null)" ]]; then
+        ca=$(op read op://home-ops/talos/certs_k8s_crt </dev/null 2>/dev/null || true)
+    fi
+    if [[ -z "${ca}" ]]; then
+        read -rp "Paste base64 cluster public CA public cert (op://home-ops/talos/certs_k8s_crt): " ca
+    fi
+    if [[ -z "${ca}" ]]; then
+        just log fatal "Cluster CA public certificate is required" "stage" "$(basename $0)"
+        exit 1
+    fi
+
+    mkdir -p ~/.kube
+    cat <<EOF > ~/.kube/config
+    apiVersion: v1
+    kind: Config
+    clusters:
+      - name: kubernetes
+        cluster:
+          server: https://cluster.servers.internal:6443
+          certificate-authority-data: ${ca}
+    contexts:
+      - name: admin@kubernetes
+        context:
+          cluster: kubernetes
+          user: admin@kubernetes
+    current-context: admin@kubernetes
+    users:
+      - name: admin@kubernetes
+        user:
+          exec:
+            apiVersion: client.authentication.k8s.io/v1beta1
+            command: kubectl
+            args:
+              - oidc-login
+              - get-token
+              - --oidc-issuer-url=https://auth.tholinka.dev
+              - --oidc-client-id=kubernetes
+              - --oidc-extra-scope=email
+              - --oidc-extra-scope=groups
+            interactiveMode: IfAvailable
+    EOF
+    chmod 600 ~/.kube/config
+
 [doc('Browse a PVC')]
 browse-pvc ns claim:
     kubectl browse-pvc -n {{ ns }} -i mirror.gcr.io/alpine:latest {{ claim }}

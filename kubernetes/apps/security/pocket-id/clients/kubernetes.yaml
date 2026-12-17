@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/pocketid.internal/pocketidoidcclient_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: kubernetes
+spec:
+  name: Kubernetes
+  isPublic: true
+  clientID: kubernetes
+  callbackUrls:
+    - http://localhost:8000
+    - http://localhost:18000
+  skipConsent: true
+  pkceEnabled: true
+  allowedUserGroups:
+    - name: admin
+      namespace: security
+  logo:
+    nameOverride: kubernetes
+  secret:
+    enabled: false
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/master/clusterrolebinding-rbac-v1.json
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: oidc-cluster-admins
+subjects:
+  - kind: Group
+    name: oidc:admin
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io

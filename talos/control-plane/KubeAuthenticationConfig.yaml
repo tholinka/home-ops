@@ -1,0 +1,22 @@
+---
+apiVersion: v1alpha1
+kind: KubeAuthenticationConfig
+configuration:
+  anonymous:
+    enabled: true
+    conditions:
+      - path: /livez
+      - path: /readyz
+      - path: /healthz
+  jwt:
+    - issuer:
+        url: https://auth.tholinka.dev
+        audiences:
+          - kubernetes
+      claimMappings:
+        username:
+          claim: email
+          prefix: 'oidc:'
+        groups:
+          claim: groups
+          prefix: 'oidc:'
