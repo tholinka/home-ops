@@ -48,8 +48,7 @@ spec:
               pods verified
               fallthrough in-addr.arpa ip6.arpa
               ttl 30
-          - name: autopath
-            parameters: '@kubernetes'
+          # can't add autopath, because it breaks cilium L7 dns netpols
           - name: forward
             # blocky forwards arpa to coredns (to pick up pod names), coredns forwards arpa to router to pick up reverse DNS for local network devices
             parameters: 168.192.in-addr.arpa. dns://192.168.20.1
