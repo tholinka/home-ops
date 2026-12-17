@@ -29,8 +29,3 @@ spec:
     name: multus
   dependsOn:
     - name: multus
-  postBuild:
-    substituteFrom:
-      - kind: Secret
-        name: ipv6
-        optional: false

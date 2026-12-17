@@ -40,8 +40,7 @@ spec:
     ipv6NativeRoutingCIDR: fc69::/108
     dashboards:
       enabled: true
-    # NOTE: devices might need to be set if you have more than one active NIC on your hosts
-    # devices: eno+ eth+
+    devices: bond+
     endpointRoutes:
       enabled: true
     envoy:
