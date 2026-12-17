@@ -14,6 +14,21 @@ spec:
         digest: sha256:3ef0cc312d4dc809d343e05156ec15ffad66e70d769bba2d9f59beb1d6c6e97e
   interval: 1h
   values:
+    ai:
+      enabled: true
+      provider: openai
+      secret: &secret kguardian-secret
+      baseUrl: https://openrouter.ai/api/v1
+      model: ~deepseek/deepseek-flash-latest
+      mcp:
+        enabled: true
+        auth:
+          existingSecret: *secret
+
+    llmBridge:
+      podAnnotations:
+        reloader.stakater.com/auto: 'true'
+
     controller:
       excludedNamespaces:
         - *app
