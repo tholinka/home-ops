@@ -62,6 +62,9 @@ spec:
                 name: kguardian-broker
               spec:
                 template:
+                  metadata:
+                    labels:
+                      netpol.tholinka.dev/postgres: ${DATABASE_CLUSTER}
                   spec:
                     containers:
                       - name: broker

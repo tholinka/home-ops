@@ -16,6 +16,9 @@ patches:
         name: not-used
       spec:
         values:
+          defaultPodOptions:
+            labels:
+              netpol.tholinka.dev/postgres: ${DATABASE_CLUSTER:=postgres-cluster}
           persistence:
             postgres-certs:
               type: custom

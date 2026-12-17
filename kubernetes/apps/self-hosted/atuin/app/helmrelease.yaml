@@ -112,7 +112,7 @@ spec:
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
         ingress:
-          - fromEndpoints:
+          - fromEndpoints: # envoy on http
               - matchLabels:
                   gateway.networking.k8s.io/gateway-name: *gateway
                   k8s:io.kubernetes.pod.namespace: *gatewayns
@@ -120,7 +120,7 @@ spec:
               - ports:
                   - port: '80'
                     protocol: TCP
-          - fromEndpoints:
+          - fromEndpoints: # vmagent on metrics
               - matchLabels:
                   k8s:io.kubernetes.pod.namespace: observability
                   app.kubernetes.io/name: vmagent
@@ -129,3 +129,12 @@ spec:
               - ports:
                   - port: '8081'
                     protocol: TCP
+        egress:
+          - toEndpoints: # dns (postgres egress is granted via cnpg component)
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: kube-system
+                  k8s-app: kube-dns
+            toPorts:
+              - ports:
+                  - port: '53'
+                    protocol: ANY

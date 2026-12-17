@@ -59,6 +59,8 @@ spec:
                 readOnly: true
           annotations:
             reloader.stakater.com/auto: 'true'
+          labels:
+            netpol.tholinka.dev/postgres: postgres-cluster
           podTemplate:
             spec:
               topologySpreadConstraints:

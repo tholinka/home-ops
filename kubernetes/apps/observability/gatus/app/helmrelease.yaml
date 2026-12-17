@@ -19,6 +19,9 @@ spec:
     deploymentAnnotations:
       reloader.stakater.com/auto: 'true'
 
+    podLabels:
+      netpol.tholinka.dev/postgres: postgres-cluster # needed to healthcheck postgres
+
     *app :
       delayStartSeconds: '5'
       envFrom:

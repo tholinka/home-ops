@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ../cluster-nobackup
   - externalsecret.yaml
+  - networkpolicy.yaml
   - objectstore.yaml
   - scheduledbackup.yaml
 patches:

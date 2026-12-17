@@ -77,6 +77,9 @@ spec:
       strategy:
         type: Recreate
       template:
+        metadata:
+          labels:
+            netpol.tholinka.dev/postgres: postgres-nobackup # required for postgres-nobackup datasource
         spec:
           containers:
             - name: grafana

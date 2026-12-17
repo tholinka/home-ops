@@ -1,0 +1,85 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: postgres-${APP}-client-egress
+spec:
+  enableDefaultDeny:
+    egress: false
+  endpointSelector:
+    matchLabels:
+      netpol.tholinka.dev/postgres: postgres-${APP}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: database
+            cnpg.io/cluster: postgres-${APP}
+            cnpg.io/podRole: instance
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: postgres-${APP}
+spec:
+  endpointSelector:
+    matchLabels:
+      cnpg.io/cluster: postgres-${APP}
+      cnpg.io/podRole: instance
+  ingress:
+    - fromEndpoints:
+        - matchLabels: # labeled postgres clients in any namespace
+            netpol.tholinka.dev/postgres: postgres-${APP}
+          matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+        - matchLabels: &clusterPods # peers/jobs
+            cnpg.io/cluster: postgres-${APP}
+        - matchLabels: &cnpgOperator # cnpg operator
+            app.kubernetes.io/name: cloudnative-pg
+            app.kubernetes.io/instance: cnpg
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
+    - fromEndpoints: # cnpg instance manager status/control
+        - matchLabels: *clusterPods
+        - matchLabels: *cnpgOperator
+      toPorts:
+        - ports:
+            - port: '8000'
+              protocol: TCP
+    - fromEndpoints: # metrics scraping
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: observability
+            app.kubernetes.io/name: vmagent
+            app.kubernetes.io/instance: victoria-metrics
+        - matchLabels: *cnpgOperator
+      toPorts:
+        - ports:
+            - port: '9187'
+              protocol: TCP
+  egress:
+    - toEntities: # cnpg instance manager watches k8s api
+        - kube-apiserver
+    - toEndpoints: # peer replication and instance manager
+        - matchLabels: *clusterPods
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
+            - port: '8000'
+              protocol: TCP
+    - toEndpoints: # dns
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY

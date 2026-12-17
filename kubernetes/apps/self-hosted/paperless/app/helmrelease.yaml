@@ -135,6 +135,8 @@ spec:
                 memory: 256Mi
 
     defaultPodOptions:
+      labels:
+        netpol.tholinka.dev/postgres: postgres-cluster
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch

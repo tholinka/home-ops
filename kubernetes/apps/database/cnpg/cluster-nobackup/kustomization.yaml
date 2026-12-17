@@ -6,4 +6,5 @@ resources:
   - ca.yaml
   - certificate.yaml
   - cluster.yaml
+  - networkpolicy.yaml
   - podmonitor.yaml
