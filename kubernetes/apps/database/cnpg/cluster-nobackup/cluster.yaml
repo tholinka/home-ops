@@ -31,6 +31,8 @@ spec:
       hugepages-2Mi: 1Gi # Requires sysctl set on the host
       memory: 2Gi
 
+  resourcesUpdateStrategy: inPlace
+
   affinity:
     enablePodAntiAffinity: true
     topologyKey: kubernetes.io/hostname
