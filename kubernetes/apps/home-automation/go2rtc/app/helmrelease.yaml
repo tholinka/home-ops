@@ -68,7 +68,7 @@ spec:
     defaultPodOptions:
       hostUsers: false
       labels:
-        netpol.tholinka.dev/dns: 'false' # restrict DNS via local L7 rules only
+        netpol.tholinka.dev/dns: l7 # required for toFQDNs (cameras/NVR)
       securityContext:
         runAsUser: 2000
         runAsGroup: 2000
@@ -141,19 +141,7 @@ spec:
                     protocol: TCP
                   - port: '8555'
                     protocol: UDP
-        egress:
-          - toEndpoints: # allow DNS lookups for camera/NVR hostnames
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: kube-system
-                  k8s-app: kube-dns
-            toPorts:
-              - ports:
-                  - port: '53'
-                    protocol: ANY
-                rules:
-                  dns:
-                    - matchName: doorbell.iot.internal
-                    - matchName: nvr.iot.internal
+        egress: # l7 dns is granted via clusterwide netpol
           - toFQDNs: # only allow RTSP egress to cameras/NVR
               - matchName: doorbell.iot.internal
               - matchName: nvr.iot.internal
