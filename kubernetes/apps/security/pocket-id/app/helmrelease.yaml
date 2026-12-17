@@ -115,7 +115,7 @@ spec:
             enabled: true
             annotations:
               gethomepage.dev/enabled: 'true'
-              gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
+              gethomepage.dev/icon: sh-${APP}.svg
               gethomepage.dev/name: Pocket ID
               gethomepage.dev/group: Infrastructure
               gethomepage.dev/app: pocket-id
