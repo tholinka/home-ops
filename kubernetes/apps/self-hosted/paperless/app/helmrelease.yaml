@@ -137,6 +137,7 @@ spec:
     defaultPodOptions:
       labels:
         netpol.tholinka.dev/postgres: postgres-cluster
+        netpol.tholinka.dev/envoy-internal: 'true' # pocket-id oidc via auth.tholinka.dev
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
@@ -217,6 +218,23 @@ spec:
             toPorts:
               - ports:
                   - port: '80'
+                    protocol: TCP
+        egress: # postgres, dragonfly, envoy-internal, and dns are granted via clusterwide netpols
+          - toEndpoints: # dns inspection for openrouter.ai
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: kube-system
+                  k8s-app: kube-dns
+            toPorts:
+              - ports:
+                  - port: '53'
+                    protocol: ANY
+                rules:
+                  dns: &aiFQDNs
+                    - matchName: openrouter.ai
+          - toFQDNs: *aiFQDNs # paperless-ai llm and embeddings
+            toPorts:
+              - ports:
+                  - port: '443'
                     protocol: TCP
 
     defaultExternalSecretStoreRef:
