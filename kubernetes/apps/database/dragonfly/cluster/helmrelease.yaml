@@ -130,6 +130,26 @@ spec:
           matchLabels: &dfguardLabels
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
+        ingress:
+          - fromEndpoints: # labeled dfguard clients in any namespace
+              - matchLabels:
+                  netpol.tholinka.dev/dragonfly: 'true'
+                matchExpressions:
+                  - key: k8s:io.kubernetes.pod.namespace
+                    operator: Exists
+            toPorts:
+              - ports:
+                  - port: '6379'
+                    protocol: TCP
+          - fromEndpoints: # vmagent metrics scraping
+              - matchLabels: &vmagent
+                  k8s:io.kubernetes.pod.namespace: observability
+                  app.kubernetes.io/name: vmagent
+                  app.kubernetes.io/instance: victoria-metrics
+            toPorts:
+              - ports:
+                  - port: '9464'
+                    protocol: TCP
         egress:
           - toEndpoints:
               - matchLabels: &dragonflyLabels
@@ -155,10 +175,7 @@ spec:
           matchLabels: *dragonflyLabels
         ingress:
           - fromEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: observability
-                  app.kubernetes.io/name: vmagent
-                  app.kubernetes.io/instance: victoria-metrics
+              - matchLabels: *vmagent
               - matchLabels:
                   control-plane: controller-manager
               - matchLabels: *dragonflyLabels

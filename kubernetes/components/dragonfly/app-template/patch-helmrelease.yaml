@@ -6,6 +6,9 @@ metadata:
   name: not-used
 spec:
   values:
+    defaultPodOptions:
+      labels:
+        netpol.tholinka.dev/dragonfly: 'true'
     persistence:
       dragonfly-certs:
         type: custom

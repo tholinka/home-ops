@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: dfguard-client-egress
+spec:
+  enableDefaultDeny:
+    egress: false
+  endpointSelector:
+    matchLabels:
+      netpol.tholinka.dev/dragonfly: 'true'
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: database
+            app.kubernetes.io/name: dfguard
+            app.kubernetes.io/instance: dfguard
+      toPorts:
+        - ports:
+            - port: '6379'
+              protocol: TCP

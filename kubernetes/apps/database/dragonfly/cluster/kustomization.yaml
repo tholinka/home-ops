@@ -7,5 +7,6 @@ resources:
   - ./dragonfly.yaml
   - ./helmrelease.yaml
   - ./issuer.yaml
+  - ./networkpolicy.yaml
   - ./podmonitor.yaml
   - ./resourceset.yaml
