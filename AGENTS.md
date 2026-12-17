@@ -194,6 +194,16 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 - Available Gateways: `internal` (default), `external` (only for publicly accessible apps where security is not a concern)
 - Apps with HTTPRoutes that lack native auth → add `../../../../components/auth/ext` in `ks.yaml` (apps with native OIDC → add `../../../../components/auth`)
 
+### Network Policies
+
+- Add network policies (both ingress and egress) to new apps and to existing apps whenever doing a major refactor
+- Prefer `CiliumNetworkPolicy` (`cilium.io/v2`) — in `app-template` HelmReleases, define under `values.networkpolicies` with `type: cilium`
+- Shared services use `CiliumClusterwideNetworkPolicy` with `enableDefaultDeny: { egress: false }` and `netpol.tholinka.dev/*` pod labels so apps don't repeat common egress rules:
+  - `netpol.tholinka.dev/postgres: <cluster>` (`postgres-cluster` or `postgres-nobackup`) — allows TCP `5432` to/from that CNPG cluster; auto-injected by `components/cnpg/app-template` (add manually to pod labels for `components/cnpg/app` or direct clients)
+  - `netpol.tholinka.dev/dragonfly: 'true'` — allows TCP `6379` to/from `dfguard`; auto-injected by `components/dragonfly/app-template` (and `app-template-tunnel`)
+  - `netpol.tholinka.dev/dns: 'false'` — opt-out for CoreDNS; all pods get port `53` egress to `kube-dns` by default via `coredns-client-egress`, so only set `'false'` when restricting DNS via local L7 `rules.dns`
+- When an app's egress is fully covered by shared CCNPs, set `enableDefaultDeny: { egress: true }` in its `CiliumNetworkPolicy` (do not use `egress: []` in `app-template`, which strips empty lists)
+
 ### Storage
 
 - **Kopiur**: Add `../../../../components/kopiur` to `ks.yaml` for any data that should survive cluster failure
