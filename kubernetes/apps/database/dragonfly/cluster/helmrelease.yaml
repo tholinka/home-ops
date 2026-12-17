@@ -124,15 +124,15 @@ spec:
 
     networkpolicies:
       main:
+        forceRename: *app
         type: cilium
         endpointSelector:
-          matchLabels:
+          matchLabels: &dfguardLabels
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
         egress:
           - toEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: database
+              - matchLabels: &dragonflyLabels
                   app: *cluster
                   app.kubernetes.io/name: dragonfly
                   app.kubernetes.io/part-of: dragonfly
@@ -140,7 +140,8 @@ spec:
               - ports:
                   - port: '6379'
                     protocol: TCP
-          - toEndpoints:
+          - &dnsEgress
+            toEndpoints:
               - matchLabels:
                   k8s:io.kubernetes.pod.namespace: kube-system
                   k8s-app: kube-dns
@@ -148,6 +149,34 @@ spec:
               - ports:
                   - port: '53'
                     protocol: ANY
-                rules:
-                  dns:
-                    - matchPattern: '*'
+      dragonfly:
+        type: cilium
+        endpointSelector:
+          matchLabels: *dragonflyLabels
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: observability
+                  app.kubernetes.io/name: vmagent
+                  app.kubernetes.io/instance: victoria-metrics
+              - matchLabels:
+                  control-plane: controller-manager
+              - matchLabels: *dragonflyLabels
+            toPorts:
+              - ports:
+                  - port: '9999'
+                    protocol: TCP
+          - fromEndpoints:
+              - matchLabels: *dfguardLabels
+            toPorts:
+              - ports:
+                  - port: '6379'
+                    protocol: TCP
+        egress:
+          - toEndpoints:
+              - matchLabels: *dragonflyLabels
+            toPorts:
+              - ports:
+                  - port: '9999'
+                    protocol: TCP
+          - *dnsEgress
