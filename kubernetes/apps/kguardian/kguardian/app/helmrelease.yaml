@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://schemas.tholinka.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+# yaml-language-server: $schema=https://flux.tholinka.dev/helmrelease/v2/github/kguardian-dev/kguardian/main/charts/kguardian
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -19,15 +19,61 @@ spec:
         - *app
 
     database:
-      persistence:
-        storageClassName: openebs-hostpath
-      resources:
-        limits:
-          cpu: 4
-          memory: 1Gi
+      enabled: false
+      user: *app
+      databaseName: *app
+      external:
+        host: ${DATABASE_CLUSTER}-rw.database.svc.cluster.local
+        sslMode: verify-full
 
     seccomp:
       distribute: true
 
     telemetry:
       enabled: false
+
+  postRenderers:
+    - kustomize:
+        patches: # kguardian hardcodes using a password, but we want to use mTLS instead
+          - target:
+              group: apps
+              version: v1
+              kind: Deployment
+              name: kguardian-broker
+            patch: |-
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: kguardian-broker
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: broker
+                        env:
+                          - name: DB_PASSWORD
+                            $patch: delete
+                          - name: DATABASE_URL
+                            value: null
+                            valueFrom:
+                              secretKeyRef:
+                                name: ${APP}-postgres
+                                key: url
+                        volumeMounts:
+                          - name: postgres-certs
+                            mountPath: /var/run/secrets/postgresql
+                            readOnly: true
+                    volumes:
+                      - name: postgres-certs
+                        csi:
+                          driver: csi.cert-manager.io
+                          readOnly: true
+                          volumeAttributes:
+                            csi.cert-manager.io/issuer-name: postgres-cluster-client-ca
+                            csi.cert-manager.io/issuer-kind: ClusterIssuer
+                            csi.cert-manager.io/key-algorithm: ECDSA
+                            csi.cert-manager.io/key-size: '384'
+                            csi.cert-manager.io/key-encoding: PKCS8
+                            csi.cert-manager.io/key-usages: client auth
+                            csi.cert-manager.io/common-name: ${DATABASE_OWNER:=${APP}}
+                            csi.cert-manager.io/dns-names: $${POD_NAME}.$${POD_NAMESPACE}.svc.cluster.local
