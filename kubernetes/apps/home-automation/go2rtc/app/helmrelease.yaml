@@ -74,7 +74,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
 
     service:
-      app:
+      streams:
         type: LoadBalancer
         ipFamilies: [IPv4, IPv6]
         ipFamilyPolicy: PreferDualStack
@@ -82,29 +82,63 @@ spec:
         annotations:
           external-dns.kubernetes.io/hostname: go2rtc-streams.tholinka.dev
           lbipam.cilium.io/ips: 192.168.21.9, fd83:43a4:6dab:21::9
-        ports:
-          http:
-            port: *port
-          rtsp:
-            port: 554
+        # we don't allow port 80 to be accessed from outside, only via envoy (or home assistant)
+        ports: &ports
           webrtc-tcp:
             port: 8555
           webrtc-udp:
             port: 8555
             protocol: UDP
+      app:
+        forceRename: *app
+        ports:
+          <<: *ports
+          http:
+            port: *port
 
     route:
       app:
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
+        rules:
+          - backendRefs:
+              - identifier: app
         parentRefs:
-          - name: envoy-internal
-            namespace: network
+          - name: &gateway envoy-internal
+            namespace: &gatewayns network
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: *app
           gethomepage.dev/group: Infrastructure
           gethomepage.dev/icon: sh-{{ .Release.Name }}.svg
+
+    networkpolicies:
+      main:
+        type: cilium
+        endpointSelector:
+          matchLabels:
+            app.kubernetes.io/name: *app
+            app.kubernetes.io/instance: *app
+        ingress:
+          - fromEndpoints: # only envoy and home-assistant can access port 80
+              - matchLabels:
+                  gateway.networking.k8s.io/gateway-name: *gateway
+                  k8s:io.kubernetes.pod.namespace: *gatewayns
+              - matchLabels:
+                  app.kubernetes.io/name: home-assistant
+                  app.kubernetes.io/instance: home-assistant
+            toPorts:
+              - ports:
+                  - port: '80'
+                    protocol: TCP
+          - fromEntities: # webrtc clients connect directly on port 8555
+              - world
+            toPorts:
+              - ports:
+                  - port: '8555'
+                    protocol: TCP
+                  - port: '8555'
+                    protocol: UDP
 
     persistence:
       config:
@@ -125,26 +159,29 @@ spec:
               origin: '*'
 
             rtsp:
-              listen: :554
+              listen: ''
 
             webrtc:
               listen: :8555
               candidates:
                 - 192.168.21.9:8555
-                - stun:8555
-              ice_servers:
-                - urls:
-                    - stun:stun.cloudflare.com:3478
+                - '[fd83:43a4:6dab:21::9]:8555'
+              # stun isn't needed, since we always use a VPN to access the cameras
+              ice_servers: []
+              #   - stun:8555
+              # ice_servers:
+              #   - urls:
+              #       - stun:stun.cloudflare.com:3478
 
             log:
               output: 'stdout'
 
             streams:
-              doorbell: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_main
-              front_north: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_04_main
-              front_south: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_02_main
-              alley: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_03_main
-              backyard: rtsp://${NVR_USERNAME}:${NVR_PASSWORD}@nvr.iot.internal/Preview_05_main
+              doorbell: rtsp://$${NVR_USERNAME}:$${NVR_PASSWORD}@doorbell.iot.internal/Preview_01_main
+              front_north: rtsp://$${NVR_USERNAME}:$${NVR_PASSWORD}@nvr.iot.internal/Preview_04_main
+              front_south: rtsp://$${NVR_USERNAME}:$${NVR_PASSWORD}@nvr.iot.internal/Preview_02_main
+              alley: rtsp://$${NVR_USERNAME}:$${NVR_PASSWORD}@nvr.iot.internal/Preview_03_main
+              backyard: rtsp://$${NVR_USERNAME}:$${NVR_PASSWORD}@nvr.iot.internal/Preview_05_main
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore
