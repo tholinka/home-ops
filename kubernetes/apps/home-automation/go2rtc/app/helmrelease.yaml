@@ -139,6 +139,26 @@ spec:
                     protocol: TCP
                   - port: '8555'
                     protocol: UDP
+        egress:
+          - toEndpoints: # allow DNS lookups for camera/NVR hostnames
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: kube-system
+                  k8s-app: kube-dns
+            toPorts:
+              - ports:
+                  - port: '53'
+                    protocol: ANY
+                rules:
+                  dns:
+                    - matchName: doorbell.iot.internal
+                    - matchName: nvr.iot.internal
+          - toFQDNs: # only allow RTSP egress to cameras/NVR
+              - matchName: doorbell.iot.internal
+              - matchName: nvr.iot.internal
+            toPorts:
+              - ports:
+                  - port: '554'
+                    protocol: TCP
 
     persistence:
       config:
