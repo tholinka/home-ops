@@ -160,15 +160,6 @@ spec:
               - ports:
                   - port: '6379'
                     protocol: TCP
-          - &dnsEgress
-            toEndpoints:
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: kube-system
-                  k8s-app: kube-dns
-            toPorts:
-              - ports:
-                  - port: '53'
-                    protocol: ANY
       dragonfly:
         type: cilium
         endpointSelector:
@@ -189,11 +180,10 @@ spec:
               - ports:
                   - port: '6379'
                     protocol: TCP
-        egress:
+        egress: # dns granted through clusterwide netpol
           - toEndpoints:
               - matchLabels: *dragonflyLabels
             toPorts:
               - ports:
                   - port: '9999'
                     protocol: TCP
-          - *dnsEgress

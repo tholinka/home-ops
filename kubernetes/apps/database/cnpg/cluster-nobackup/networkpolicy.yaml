@@ -64,7 +64,7 @@ spec:
         - ports:
             - port: '9187'
               protocol: TCP
-  egress:
+  egress: # dns granted through clusterwide netpol
     - toEntities: # cnpg instance manager watches k8s api
         - kube-apiserver
     - toEndpoints: # peer replication and instance manager
@@ -75,11 +75,3 @@ spec:
               protocol: TCP
             - port: '8000'
               protocol: TCP
-    - toEndpoints: # dns
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kube-system
-            k8s-app: kube-dns
-      toPorts:
-        - ports:
-            - port: '53'
-              protocol: ANY

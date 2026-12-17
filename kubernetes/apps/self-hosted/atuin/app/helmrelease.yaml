@@ -129,12 +129,5 @@ spec:
               - ports:
                   - port: '8081'
                     protocol: TCP
-        egress:
-          - toEndpoints: # dns (postgres egress is granted via cnpg component)
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: kube-system
-                  k8s-app: kube-dns
-            toPorts:
-              - ports:
-                  - port: '53'
-                    protocol: ANY
+        enableDefaultDeny:
+          egress: true # dns & postgres egress are granted via clusterwide netpols
