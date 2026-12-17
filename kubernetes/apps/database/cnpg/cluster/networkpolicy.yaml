@@ -18,19 +18,9 @@ spec:
         - ports:
             - port: '9090'
               protocol: TCP
-    - toEndpoints: # dns inspection for S3 backup target
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kube-system
-            k8s-app: kube-dns
-      toPorts:
-        - ports:
-            - port: '53'
-              protocol: ANY
-          rules:
-            dns: &s3FQDNs
-              - matchName: '${S3_POSTGRES_HOST}'
-              - matchPattern: '*.${S3_POSTGRES_HOST}'
-    - toFQDNs: *s3FQDNs # S3 WAL archive and backup uploads
+    - toFQDNs: # S3 WAL archive and backup uploads (l7 dns granted via clusterwide netpol)
+        - matchName: '${S3_POSTGRES_HOST}'
+        - matchPattern: '*.${S3_POSTGRES_HOST}'
       toPorts:
         - ports:
             - port: '443'
