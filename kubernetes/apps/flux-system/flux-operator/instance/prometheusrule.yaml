@@ -19,8 +19,10 @@ spec:
             severity: critical
 
         - alert: FluxInstanceNotReady
+          # `ArtifactFailed` seems to fire when git operations fail and the `ExternalArtifact` is not updated.
+          # it's a transient github error that'll resolve itself
           expr: |-
-            flux_instance_info{exported_namespace="flux-system", name="flux", ready!="True"}
+            flux_instance_info{exported_namespace="flux-system", name="flux", ready!="True", reason!="ArtifactFailed"}
           for: 5m
           annotations:
             summary: >-
