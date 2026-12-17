@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/prometheus-community/charts/prometheus-adapter
       ref:
-        tag: 5.4.4
-        digest: sha256:9e9b762427155b101b3a47016b165f43c365c470a55886b5bc2a6869e68074c9
+        tag: 5.5.0
+        digest: sha256:483598bdb1abcf28603580b8a1df7afe3dbd4cf76281c9afec2e4157c67e295c
   interval: 1h
   values:
     logLevel: 1
