@@ -37,7 +37,14 @@ spec:
           app:
             image:
               repository: ghcr.io/alexxit/go2rtc
-              tag: 1.11.0-slim@sha256:ece8ebaebec1b4817ee56a0235736ad0ed748ba694454939f2f503d89ca1235a
+              # TODO switch to -slim once HA updates to no longer create `ffmpeg:` streams
+              tag: 1.11.0@sha256:9d36e11da12b098efae2342c50f11e4531874762f4b275151ddb23fe8f3e2a81
+            args:
+              - go2rtc
+              - -config
+              - /state/go2rtc.yaml
+              - -config
+              - /config/go2rtc.yaml
             envFrom:
               - externalSecretRef:
                   identifier: env
@@ -70,6 +77,7 @@ spec:
       labels:
         netpol.tholinka.dev/dns: l7 # required for toFQDNs (cameras/NVR)
       securityContext:
+        runAsNonRoot: true
         runAsUser: 2000
         runAsGroup: 2000
         fsGroup: 2000
@@ -85,7 +93,7 @@ spec:
           external-dns.kubernetes.io/hostname: go2rtc-streams.tholinka.dev
           lbipam.cilium.io/ips: 192.168.21.9, fd83:43a4:6dab:21::9
         # we don't allow port 80 to be accessed from outside, only via envoy (or home assistant)
-        ports: &ports
+        ports:
           webrtc-tcp:
             port: 8555
           webrtc-udp:
@@ -94,7 +102,6 @@ spec:
       app:
         forceRename: *app
         ports:
-          <<: *ports
           http:
             port: *port
 
@@ -145,10 +152,14 @@ spec:
           - toFQDNs: # only allow RTSP egress to cameras/NVR
               - matchName: doorbell.iot.internal
               - matchName: nvr.iot.internal
-            toPorts:
+            toPorts: &rtspPorts
               - ports:
                   - port: '554'
                     protocol: TCP
+          - toCIDR: # HA dynamic streams sometimes connect directly by IP
+              - 192.168.30.21/32 # doorbell.iot.internal
+              - 192.168.30.22/32 # nvr.iot.internal
+            toPorts: *rtspPorts
 
     persistence:
       config:
@@ -158,6 +169,10 @@ spec:
           - path: /config/go2rtc.yaml
             subPath: go2rtc.yaml
             readOnly: true
+      state: # go2rtc writes dynamic HA streams to the first -config file
+        type: emptyDir
+        globalMounts:
+          - path: /state
 
     configMaps:
       config:
