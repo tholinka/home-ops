@@ -12,8 +12,8 @@ spec:
     spec:
       url: oci://ghcr.io/rook/rook-ceph
       ref:
-        tag: 1.21.4
-        digest: sha256:c0b3cde5c3aaea8d348c77a02a74665516be203132599ce3bbc6384daa533c52
+        tag: 1.21.5
+        digest: sha256:93bb3b1de10aaab9320bfdf69814aa49816ef769d36264e8867782dd8ecd7cec
   values:
     image:
       repository: ghcr.io/rook/ceph
