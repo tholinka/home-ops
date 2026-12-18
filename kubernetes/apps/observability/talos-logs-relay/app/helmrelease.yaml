@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/fluent/helm-charts/fluent-bit-collector
       ref:
-        tag: 1.2.0
-        digest: sha256:ba0f452c8d7c5746b7d00892c809ef2a479d9547e339fcd4185c9ea2a760599a
+        tag: 1.2.1
+        digest: sha256:03d474b17eea6d12fd3dafe4d79e10d50e509df80d66d112acf98aedf72b95fd
   # talos/all/machine.yaml and talos/all/KmsgLogConfig.yaml send to 127.0.0.1:6050 from the host network namespace.
   postRenderers:
     - kustomize:
