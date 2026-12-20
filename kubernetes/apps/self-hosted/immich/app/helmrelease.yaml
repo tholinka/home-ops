@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/immich-app/immich-charts/immich
       ref:
-        tag: 0.13.4
-        digest: sha256:9957cfe69ed64f4d4550f39b369c6cf3b2b040bb4d9a5abdced9a60c1153093f
+        tag: 0.14.0
+        digest: sha256:664c0038d5ae6ff0e6cd3852caa0edd48b76a37939cedd29362916edff96bcde
   driftDetection:
     ignore:
       - paths: [/spec/replicas]
