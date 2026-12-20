@@ -100,4 +100,5 @@ spec:
           - SYS_RESOURCE
     socketLB:
       enabled: true
-      hostNamespaceOnly: true
+      # hostNamespaceOnly: true # breaks same-namespace netpols - treats SYN and ACK as new connections that cilium then blocks
+      # terminatePodConnections: true # true is the default when not using hostNamespaceOnly, which it's not compatible with
