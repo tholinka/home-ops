@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
       ref:
-        tag: 1.1.0
-        digest: sha256:a36cc6d95fa8e24f5421bb4560a416fa48849c105615def75d9cff96f81adca7
+        tag: 1.2.0
+        digest: sha256:a28686608190020d3d27f81a4db222e181ec6bb7005bab3a4383c663dea1735a
   values:
     operator:
       autoGenerateLogos: true
