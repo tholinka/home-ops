@@ -54,11 +54,7 @@ spec:
         - ports:
             - port: '8000'
               protocol: TCP
-    - fromEndpoints: # metrics scraping
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: observability
-            app.kubernetes.io/name: vmagent
-            app.kubernetes.io/instance: victoria-metrics
+    - fromEndpoints: # metrics scraping (vmagent granted via clusterwide netpol)
         - matchLabels: *cnpgOperator
       toPorts:
         - ports:

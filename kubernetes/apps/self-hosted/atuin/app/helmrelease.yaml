@@ -72,6 +72,8 @@ spec:
 
     defaultPodOptions:
       hostUsers: false
+      labels:
+        metrics.netpol.tholinka.dev/scrape: 'true'
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -126,15 +128,6 @@ spec:
             toPorts:
               - ports:
                   - port: '80'
-                    protocol: TCP
-          - fromEndpoints: # vmagent on metrics
-              - matchLabels:
-                  k8s:io.kubernetes.pod.namespace: observability
-                  app.kubernetes.io/name: vmagent
-                  app.kubernetes.io/instance: victoria-metrics
-            toPorts:
-              - ports:
-                  - port: '8081'
                     protocol: TCP
         enableDefaultDeny:
           egress: true # dns & postgres egress are granted via clusterwide netpols
