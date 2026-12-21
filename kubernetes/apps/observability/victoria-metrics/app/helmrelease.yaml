@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-k8s-stack
       ref:
-        tag: 0.100.2
-        digest: sha256:10048f346ee832f80c363a91db88ab5ef874db20f2ba7f4875fee5be9ca47245
+        tag: 0.101.0
+        digest: sha256:d6eeeaef1f698280df98530f3c4fa146f3f92b9e6ddcf5f8bd405558af940c9f
   interval: 1h
   valuesFrom:
     - kind: ConfigMap
