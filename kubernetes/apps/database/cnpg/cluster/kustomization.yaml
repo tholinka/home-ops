@@ -23,7 +23,7 @@ patches:
       spec:
         inheritedMetadata:
           labels:
-            netpol.tholinka.dev/dns: l7 # required for S3 toFQDNs backup egress
+            dns.netpol.tholinka.dev/access: l7 # required for S3 toFQDNs backup egress
         plugins: # comment when doing a temporary cluster for a single db restore
           - name: barman-cloud.cloudnative-pg.io
             isWALArchiver: true

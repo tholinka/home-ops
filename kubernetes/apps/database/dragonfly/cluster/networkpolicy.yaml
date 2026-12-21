@@ -9,7 +9,7 @@ spec:
     egress: false
   endpointSelector:
     matchLabels:
-      netpol.tholinka.dev/dragonfly: 'true'
+      dragonfly.netpol.tholinka.dev/cluster: 'true'
   egress:
     - toEndpoints:
         - matchLabels:

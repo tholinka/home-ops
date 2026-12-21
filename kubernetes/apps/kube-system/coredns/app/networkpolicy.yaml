@@ -9,7 +9,7 @@ spec:
     egress: false
   endpointSelector:
     matchExpressions:
-      - key: netpol.tholinka.dev/dns
+      - key: dns.netpol.tholinka.dev/access
         operator: NotIn
         values: ['false', 'l7']
   egress:
@@ -32,7 +32,7 @@ spec:
     egress: false
   endpointSelector:
     matchLabels:
-      netpol.tholinka.dev/dns: l7
+      dns.netpol.tholinka.dev/access: l7
   egress:
     - toEndpoints:
         - matchLabels:

@@ -13,7 +13,7 @@ spec:
   postBuild:
     substitute:
       APP: ${APP}
-      CLUSTER: ${DATABASE_CLUSTER:=postgres-cluster}
+      CLUSTER: postgres-${DATABASE_CLUSTER:=cluster}
       OWNER: ${DATABASE_OWNER:=${APP}}
       EXTENSIONS: ${q:='}${DATABASE_EXTENSIONS:=}${q:='}
       PERMISSIONS: ${q:='}${DATABASE_PERMISSIONS:=}${q:='}

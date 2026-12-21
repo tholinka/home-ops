@@ -18,7 +18,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      DATABASE_CLUSTER: postgres-nobackup
+      DATABASE_CLUSTER: nobackup
       OIDC_NAME: KGuardian
       OIDC_LOGO_URL: https://api.iconify.design/mdi/lock.svg
       OIDC_DARK_LOGO_URL: https://api.iconify.design/mdi/lock.svg?color=%23ffffff

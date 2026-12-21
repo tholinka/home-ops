@@ -39,11 +39,11 @@ healthCheckExprs:
 
 ## Targeting a cluster from an app
 
-Apps using `components/cnpg/app` or `components/cnpg/app-template` default to `postgres-cluster`. Set `DATABASE_CLUSTER` in `postBuild.substitute` to target another cluster:
+Apps using `components/cnpg/app` or `components/cnpg/app-template` default to `cluster` (`postgres-cluster`). Set `DATABASE_CLUSTER` in `postBuild.substitute` to target another cluster:
 
 ```yaml
 postBuild:
   substitute:
     APP: *app
-    DATABASE_CLUSTER: postgres-nobackup # default: postgres-cluster
+    DATABASE_CLUSTER: nobackup # default: cluster (targets postgres-${DATABASE_CLUSTER})
 ```

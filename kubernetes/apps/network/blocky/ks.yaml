@@ -14,7 +14,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      DATABASE_CLUSTER: postgres-nobackup
+      DATABASE_CLUSTER: nobackup
       DATABASE_PERMISSIONS: |
         {
           connect: [

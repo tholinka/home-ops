@@ -60,7 +60,7 @@ spec:
           annotations:
             reloader.stakater.com/auto: 'true'
           labels:
-            netpol.tholinka.dev/postgres: postgres-cluster
+            postgres.netpol.tholinka.dev/cluster: 'true'
           podTemplate:
             spec:
               topologySpreadConstraints:

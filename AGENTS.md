@@ -198,11 +198,11 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 
 - Add network policies (both ingress and egress) to new apps and to existing apps whenever doing a major refactor
 - Prefer `CiliumNetworkPolicy` (`cilium.io/v2`) — in `app-template` HelmReleases, define under `values.networkpolicies` with `type: cilium`
-- Shared services use `CiliumClusterwideNetworkPolicy` with `enableDefaultDeny: { egress: false }` and `netpol.tholinka.dev/*` pod labels so apps don't repeat common egress rules:
-  - `netpol.tholinka.dev/postgres: <cluster>` (`postgres-cluster`, `postgres-nobackup`, or `all`) — allows TCP `5432` to/from that CNPG cluster; auto-injected by `components/cnpg/app-template` (add manually to pod labels for `components/cnpg/app` or direct clients)
-  - `netpol.tholinka.dev/dragonfly: 'true'` — allows TCP `6379` to/from `dfguard`; auto-injected by `components/dragonfly/app-template` (and `app-template-tunnel`)
-  - `netpol.tholinka.dev/envoy-internal: 'true'` / `netpol.tholinka.dev/envoy-external: 'true'` / `netpol.tholinka.dev/envoy-internal-root: 'true'` — allows TCP `10443` egress to the corresponding Envoy Gateway (e.g. for in-cluster HTTPS calls like Pocket ID OIDC at `auth.tholinka.dev`)
-  - `netpol.tholinka.dev/dns: 'l7'` / `'false'` — all pods get L4 port `53` egress to `kube-dns` by default via `coredns-client-egress`; set `'l7'` on pods using `toFQDNs` (enables Cilium's L7 DNS proxy via `coredns-client-egress-l7` without repeating a `kube-dns` rule — preferred over `'false'` + local `rules.dns` because Kubernetes `ndots: 5` search-domain queries like `<host>.<ns>.svc.cluster.local.` time out if blocked by a narrow DNS allowlist), or `'false'` only to disable DNS egress completely
+- Shared services use `CiliumClusterwideNetworkPolicy` with `enableDefaultDeny: { egress: false }` and `*.netpol.tholinka.dev/*` pod labels so apps don't repeat common egress rules:
+  - `postgres.netpol.tholinka.dev/<cluster>: 'true'` (`cluster` or `nobackup`) — allows TCP `5432` to/from `postgres-<cluster>`; auto-injected by `components/cnpg/app-template` (add manually to pod labels for `components/cnpg/app` or direct clients)
+  - `dragonfly.netpol.tholinka.dev/cluster: 'true'` — allows TCP `6379` to/from `dfguard`; auto-injected by `components/dragonfly/app-template` (and `app-template-tunnel`)
+  - `envoy.netpol.tholinka.dev/<gateway>: 'true'` (`internal`, `external`, or `internal-root`) — allows TCP `10443` egress to the corresponding Envoy Gateway (e.g. for in-cluster HTTPS calls like Pocket ID OIDC at `auth.tholinka.dev`)
+  - `dns.netpol.tholinka.dev/access: 'l7'` / `'false'` — all pods get L4 port `53` egress to `kube-dns` by default via `coredns-client-egress`; set `'l7'` on pods using `toFQDNs` (enables Cilium's L7 DNS proxy via `coredns-client-egress-l7` without repeating a `kube-dns` rule — preferred over `'false'` + local `rules.dns` because Kubernetes `ndots: 5` search-domain queries like `<host>.<ns>.svc.cluster.local.` time out if blocked by a narrow DNS allowlist), or `'false'` only to disable DNS egress completely
 - When an app's egress is fully covered by shared CCNPs, set `enableDefaultDeny: { egress: true }` in its `CiliumNetworkPolicy` (do not use `egress: []` in `app-template`, which strips empty lists)
 
 ### Storage

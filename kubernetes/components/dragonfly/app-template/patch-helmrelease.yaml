@@ -8,7 +8,7 @@ spec:
   values:
     defaultPodOptions:
       labels:
-        netpol.tholinka.dev/dragonfly: 'true'
+        dragonfly.netpol.tholinka.dev/cluster: 'true'
     persistence:
       dragonfly-certs:
         type: custom

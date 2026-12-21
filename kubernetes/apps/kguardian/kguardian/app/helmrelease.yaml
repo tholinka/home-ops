@@ -38,7 +38,7 @@ spec:
       user: *app
       databaseName: *app
       external:
-        host: ${DATABASE_CLUSTER}-rw.database.svc.cluster.local
+        host: postgres-${DATABASE_CLUSTER}-rw.database.svc.cluster.local
         sslMode: verify-full
 
     seccomp:
@@ -64,7 +64,7 @@ spec:
                 template:
                   metadata:
                     labels:
-                      netpol.tholinka.dev/postgres: ${DATABASE_CLUSTER}
+                      postgres.netpol.tholinka.dev/${DATABASE_CLUSTER}: 'true'
                   spec:
                     containers:
                       - name: broker

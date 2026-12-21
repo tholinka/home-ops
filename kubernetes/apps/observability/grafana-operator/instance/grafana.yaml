@@ -79,7 +79,7 @@ spec:
       template:
         metadata:
           labels:
-            netpol.tholinka.dev/postgres: postgres-nobackup # required for postgres-nobackup datasource
+            postgres.netpol.tholinka.dev/nobackup: 'true' # required for postgres-nobackup datasource
         spec:
           containers:
             - name: grafana

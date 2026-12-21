@@ -55,5 +55,5 @@ spec:
       sslKeyFile: /var/run/secrets/postgresql/tls.key
       sslmode: verify-full
       sslRootCertFile: /var/run/secrets/postgresql/ca.crt
-    url: ${DATABASE_CLUSTER}-rw.database.svc.cluster.local:5432
+    url: postgres-${DATABASE_CLUSTER}-rw.database.svc.cluster.local:5432
     user: grafana-read

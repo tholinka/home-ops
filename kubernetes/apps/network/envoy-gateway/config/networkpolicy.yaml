@@ -9,7 +9,7 @@ spec:
     egress: false
   endpointSelector:
     matchLabels:
-      netpol.tholinka.dev/envoy-internal: 'true'
+      envoy.netpol.tholinka.dev/internal: 'true'
   egress:
     - toEndpoints:
         - matchLabels:
@@ -30,7 +30,7 @@ spec:
     egress: false
   endpointSelector:
     matchLabels:
-      netpol.tholinka.dev/envoy-internal-root: 'true'
+      envoy.netpol.tholinka.dev/internal-root: 'true'
   egress:
     - toEndpoints:
         - matchLabels:
@@ -51,7 +51,7 @@ spec:
     egress: false
   endpointSelector:
     matchLabels:
-      netpol.tholinka.dev/envoy-external: 'true'
+      envoy.netpol.tholinka.dev/external: 'true'
   egress:
     - toEndpoints:
         - matchLabels:

@@ -136,9 +136,9 @@ spec:
 
     defaultPodOptions:
       labels:
-        netpol.tholinka.dev/postgres: postgres-cluster
-        netpol.tholinka.dev/envoy-internal: 'true' # pocket-id oidc via auth.tholinka.dev
-        netpol.tholinka.dev/dns: l7 # required for toFQDNs (openrouter.ai)
+        postgres.netpol.tholinka.dev/cluster: 'true'
+        envoy.netpol.tholinka.dev/internal: 'true' # pocket-id oidc via auth.tholinka.dev
+        dns.netpol.tholinka.dev/access: l7 # required for toFQDNs (openrouter.ai)
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch

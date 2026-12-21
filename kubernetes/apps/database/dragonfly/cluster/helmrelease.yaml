@@ -133,7 +133,7 @@ spec:
         ingress:
           - fromEndpoints: # labeled dfguard clients in any namespace
               - matchLabels:
-                  netpol.tholinka.dev/dragonfly: 'true'
+                  dragonfly.netpol.tholinka.dev/cluster: 'true'
                 matchExpressions:
                   - key: k8s:io.kubernetes.pod.namespace
                     operator: Exists
