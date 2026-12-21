@@ -34,6 +34,7 @@ spec:
   path: ./kubernetes/apps/flux-system/flux-operator/instance
   prune: true
   # If source-watcher is down, point this and flux-operator at the flux-system GitRepository to apply a fix from Git
+  # this causes flate to report a ton of `ConflictingProducers`, but this is a flate limitation and not a problem for Flux
   sourceRef:
     kind: ExternalArtifact
     name: flux-operator
