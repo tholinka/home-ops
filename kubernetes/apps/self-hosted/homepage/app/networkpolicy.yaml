@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: homepage-access-ingress
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchLabels:
+      homepage.netpol.tholinka.dev/ingress: 'true'
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: self-hosted
+            app.kubernetes.io/name: homepage
+            app.kubernetes.io/instance: homepage

@@ -76,7 +76,7 @@ spec:
       hostUsers: false
       labels:
         ingress.gateway.netpol.tholinka.dev/internal: 'true'
-        dns.netpol.tholinka.dev/access: l7 # required for toFQDNs (cameras/NVR)
+        dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (cameras/NVR)
       securityContext:
         runAsNonRoot: true
         runAsUser: 2000
