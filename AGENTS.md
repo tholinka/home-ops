@@ -201,10 +201,11 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 - Shared services use `CiliumClusterwideNetworkPolicy` with `enableDefaultDeny: { egress: false }` and `*.netpol.tholinka.dev/*` pod labels so apps don't repeat common egress rules:
   - `postgres.netpol.tholinka.dev/<cluster>: 'true'` (`cluster` or `nobackup`) — allows TCP `5432` to/from `postgres-<cluster>`; auto-injected by `components/cnpg/app-template` (add manually to pod labels for `components/cnpg/app` or direct clients)
   - `dragonfly.netpol.tholinka.dev/cluster: 'true'` — allows TCP `6379` to/from `dfguard`; auto-injected by `components/dragonfly/app-template` (and `app-template-tunnel`)
-  - `envoy.netpol.tholinka.dev/<gateway>: 'true'` (`internal`, `external`, or `internal-root`) — allows TCP `10443` egress to the corresponding Envoy Gateway (e.g. for in-cluster HTTPS calls like Pocket ID OIDC at `auth.tholinka.dev`)
+  - `ingress.gateway.netpol.tholinka.dev/<gateway>: 'true'` (`internal`, `external`, or `internal-root`) — allows ingress from the corresponding Envoy Gateway (for HTTPRoute backends)
+  - `egress.gateway.netpol.tholinka.dev/<gateway>: 'true'` (`internal`, `external`, or `internal-root`) — allows TCP `10443` egress to the corresponding Envoy Gateway (e.g. for in-cluster HTTPS calls like Pocket ID OIDC at `auth.tholinka.dev`)
   - `dns.netpol.tholinka.dev/access: 'l7'` / `'false'` — all pods get L4 port `53` egress to `kube-dns` by default via `coredns-client-egress`; set `'l7'` on pods using `toFQDNs` (enables Cilium's L7 DNS proxy via `coredns-client-egress-l7` without repeating a `kube-dns` rule — preferred over `'false'` + local `rules.dns` because Kubernetes `ndots: 5` search-domain queries like `<host>.<ns>.svc.cluster.local.` time out if blocked by a narrow DNS allowlist), or `'false'` only to disable DNS egress completely
   - `metrics.netpol.tholinka.dev/scrape: 'true'` — allows `vmagent` (`observability`) ingress for metrics scraping via `vmagent-scrape-ingress`
-- When an app's egress is fully covered by shared CCNPs, set `enableDefaultDeny: { egress: true }` in its `CiliumNetworkPolicy` (do not use `egress: []` in `app-template`, which strips empty lists)
+- When an app's ingress or egress is fully covered by shared CCNPs, set `enableDefaultDeny` (`ingress: true` and/or `egress: true`) on its `CiliumNetworkPolicy`. If _both_ directions have no local rules, also include `ingress: [{}]` (matches nothing) to satisfy Cilium's requirement for at least one non-empty rule block
 
 ### Storage
 

@@ -73,6 +73,7 @@ spec:
     defaultPodOptions:
       hostUsers: false
       labels:
+        ingress.gateway.netpol.tholinka.dev/internal: 'true'
         metrics.netpol.tholinka.dev/scrape: 'true'
       securityContext:
         runAsNonRoot: true
@@ -95,8 +96,8 @@ spec:
           - '{{ .Release.Name }}.tholinka.dev'
           - sh.tholinka.dev
         parentRefs:
-          - name: &gateway envoy-internal
-            namespace: &gatewayns network
+          - name: envoy-internal
+            namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: Atuin
@@ -120,14 +121,8 @@ spec:
           matchLabels:
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
-        ingress:
-          - fromEndpoints: # envoy on http
-              - matchLabels:
-                  gateway.networking.k8s.io/gateway-name: *gateway
-                  k8s:io.kubernetes.pod.namespace: *gatewayns
-            toPorts:
-              - ports:
-                  - port: '80'
-                    protocol: TCP
+        ingress: # cilium requires at least one rule block; {} matches nothing
+          - {}
         enableDefaultDeny:
+          ingress: true # envoy & vmagent ingress are granted via clusterwide netpols
           egress: true # dns & postgres egress are granted via clusterwide netpols

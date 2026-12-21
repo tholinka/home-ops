@@ -75,6 +75,7 @@ spec:
     defaultPodOptions:
       hostUsers: false
       labels:
+        ingress.gateway.netpol.tholinka.dev/internal: 'true'
         dns.netpol.tholinka.dev/access: l7 # required for toFQDNs (cameras/NVR)
       securityContext:
         runAsNonRoot: true
@@ -113,8 +114,8 @@ spec:
           - backendRefs:
               - identifier: app
         parentRefs:
-          - name: &gateway envoy-internal
-            namespace: &gatewayns network
+          - name: envoy-internal
+            namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/name: *app
@@ -128,11 +129,8 @@ spec:
           matchLabels:
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
-        ingress:
-          - fromEndpoints: # only envoy and home-assistant can access port 80
-              - matchLabels:
-                  gateway.networking.k8s.io/gateway-name: *gateway
-                  k8s:io.kubernetes.pod.namespace: *gatewayns
+        ingress: # envoy-internal ingress is granted via clusterwide netpol
+          - fromEndpoints: # home-assistant access on port 80
               - matchLabels:
                   app.kubernetes.io/name: home-assistant
                   app.kubernetes.io/instance: home-assistant

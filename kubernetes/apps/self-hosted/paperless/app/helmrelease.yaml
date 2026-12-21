@@ -137,7 +137,8 @@ spec:
     defaultPodOptions:
       labels:
         postgres.netpol.tholinka.dev/cluster: 'true'
-        envoy.netpol.tholinka.dev/internal: 'true' # pocket-id oidc via auth.tholinka.dev
+        ingress.gateway.netpol.tholinka.dev/internal: 'true'
+        egress.gateway.netpol.tholinka.dev/internal: 'true' # pocket-id oidc via auth.tholinka.dev
         dns.netpol.tholinka.dev/access: l7 # required for toFQDNs (openrouter.ai)
       securityContext:
         fsGroup: 1000
@@ -190,8 +191,8 @@ spec:
         hostnames:
           - ${APP}.tholinka.dev
         parentRefs:
-          - name: &gateway envoy-internal
-            namespace: &gatewayns network
+          - name: envoy-internal
+            namespace: network
         annotations:
           gethomepage.dev/enabled: 'true'
           gethomepage.dev/group: Home
@@ -208,11 +209,8 @@ spec:
           matchLabels:
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
-        ingress:
+        ingress: # envoy-internal ingress is granted via clusterwide netpol
           - fromEndpoints:
-              - matchLabels:
-                  gateway.networking.k8s.io/gateway-name: *gateway
-                  k8s:io.kubernetes.pod.namespace: *gatewayns
               - matchLabels:
                   app.kubernetes.io/name: homepage
                   app.kubernetes.io/instance: homepage
