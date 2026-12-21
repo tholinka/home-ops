@@ -8,8 +8,10 @@ spec:
   enableDefaultDeny:
     egress: false
   endpointSelector:
-    matchLabels:
-      netpol.tholinka.dev/postgres: postgres-${APP}
+    matchExpressions:
+      - key: netpol.tholinka.dev/postgres
+        operator: In
+        values: ['postgres-${APP}', 'all']
   egress:
     - toEndpoints:
         - matchLabels:
@@ -33,9 +35,10 @@ spec:
       cnpg.io/podRole: instance
   ingress:
     - fromEndpoints:
-        - matchLabels: # labeled postgres clients in any namespace
-            netpol.tholinka.dev/postgres: postgres-${APP}
-          matchExpressions:
+        - matchExpressions: # labeled postgres clients in any namespace
+            - key: netpol.tholinka.dev/postgres
+              operator: In
+              values: ['postgres-${APP}', 'all']
             - key: k8s:io.kubernetes.pod.namespace
               operator: Exists
         - matchLabels: &clusterPods # peers/jobs

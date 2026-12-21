@@ -20,7 +20,7 @@ spec:
       reloader.stakater.com/auto: 'true'
 
     podLabels:
-      netpol.tholinka.dev/postgres: postgres-cluster # needed to healthcheck postgres
+      netpol.tholinka.dev/postgres: all # needed to healthcheck postgres clusters
 
     *app :
       delayStartSeconds: '5'

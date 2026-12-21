@@ -50,6 +50,16 @@ endpoints:
     conditions:
       - '[CONNECTED] == true'
 
+  - name: PostgreSQL No Backup Cluster
+    group: infrastructure
+    url: tcp://postgres-nobackup-rw.database.svc.cluster.local:5432
+    interval: 1m
+    ui:
+      hide-url: true
+      hide-hostname: true
+    conditions:
+      - '[CONNECTED] == true'
+
   - name: Cloudflare
     group: connectivity
     url: icmp://1.1.1.1
