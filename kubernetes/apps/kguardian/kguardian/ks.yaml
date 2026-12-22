@@ -9,16 +9,21 @@ spec:
   components:
     - ../../../../components/auth/ext
     - ../../../../components/cnpg/app
+    - ../../../../components/toolhive/auth
   dependsOn:
     - name: crds-ready
       namespace: flux-system
     - name: postgres-nobackup
       namespace: database
+    - name: toolhive-config
+      namespace: ai
   path: ./kubernetes/apps/kguardian/kguardian/app
   postBuild:
     substitute:
       APP: *app
       DATABASE_CLUSTER: nobackup
+      MCP_URL: http://kguardian-llm-bridge.kguardian.svc.cluster.local:8080/mcp
+      MCP_AUTH_SECRET_KEY: KGUARDIAN_MCP_API_KEY
       OIDC_NAME: KGuardian
       OIDC_LOGO_URL: https://api.iconify.design/mdi/lock.svg
       OIDC_DARK_LOGO_URL: https://api.iconify.design/mdi/lock.svg?color=%23ffffff

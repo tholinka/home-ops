@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://flux.tholinka.dev/helmrelease/v2/github/stacklok/toolhive/main/deploy/charts/operator
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: toolhive-operator
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/stacklok/toolhive/toolhive-operator
+      ref:
+        tag: 0.81.0
+  values:
+    operator:
+      env:
+        - name: TOOLHIVE_SKIP_UPDATE_CHECK
+          value: 'true'
+      resources:
+        limits:
+          memory: 200Mi

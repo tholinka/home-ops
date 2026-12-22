@@ -1,0 +1,66 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/toolhive.stacklok.dev/mcpoidcconfig_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPOIDCConfig
+metadata:
+  name: toolhive-oidc
+spec:
+  type: inline
+  inline:
+    issuer: https://mcp.tholinka.dev
+    jwksAllowPrivateIP: true
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/toolhive.stacklok.dev/virtualmcpserver_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: VirtualMCPServer
+metadata:
+  name: mcp-gateway
+spec:
+  groupRef:
+    name: mcp-tools
+  config:
+    aggregation:
+      conflictResolution: prefix
+      conflictResolutionConfig:
+        prefixFormat: '{workload}_'
+  authServerConfig:
+    issuer: https://mcp.tholinka.dev
+    disableUpstreamTokenInjection: true
+    upstreamProviders:
+      - name: pocket-id
+        type: oidc
+        oidcConfig:
+          issuerUrl: https://auth.tholinka.dev
+          allowPrivateIPs: true
+          clientId: toolhive
+          clientSecretRef:
+            name: toolhive-oidc-credentials
+            key: client_secret
+          redirectUri: https://mcp.tholinka.dev/oauth/callback
+          scopes:
+            - openid
+            - profile
+            - email
+  incomingAuth:
+    type: oidc
+    oidcConfigRef:
+      name: toolhive-oidc
+      audience: https://mcp.tholinka.dev/mcp
+      resourceUrl: https://mcp.tholinka.dev/mcp
+  outgoingAuth:
+    source: discovered
+  podTemplateSpec:
+    metadata:
+      labels:
+        ingress.gateway.netpol.tholinka.dev/internal: 'true'
+        egress.gateway.netpol.tholinka.dev/internal: 'true'
+        dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (remote MCP servers)
+    spec:
+      containers:
+        - name: vmcp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 512Mi

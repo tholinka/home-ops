@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/toolhive.stacklok.dev/mcpserverentry_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServerEntry
+metadata:
+  name: ${APP}
+spec:
+  remoteUrl: ${MCP_URL}
+  allowPrivateEndpoint: true
+  transport: ${MCP_TRANSPORT:=streamable-http}
+  groupRef:
+    name: ${MCP_GROUP:=mcp-tools}

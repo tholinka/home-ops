@@ -175,14 +175,15 @@ When adding a new app, choose the namespace that best matches its purpose. Revie
 
 All components are Kustomize Components (`kind: Component`). They are referenced either from category-level `kustomization.yaml` or from app-level `ks.yaml` depending on scope.
 
-| Component                         | Referenced from               | Purpose                                                                         |
-| --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------- |
-| `common`                          | Category `kustomization.yaml` | Creates namespace, common alerts, substitution ExternalSecret                   |
-| `kopiur`                          | App `ks.yaml`                 | PVC backup/restore via Kopiur                                                   |
-| `auth` / `auth/ext`               | App `ks.yaml`                 | Pocket ID OIDC client (`auth`) & Envoy Gateway OIDC SecurityPolicy (`auth/ext`) |
-| `cnpg/app` or `cnpg/app-template` | App `ks.yaml`                 | PostgreSQL database provisioning                                                |
-| `dragonfly/*`                     | App `ks.yaml`                 | Dragonfly instance (see `components/dragonfly/readme.md` for type selection)    |
-| `scaler/*`                        | App `ks.yaml`                 | HPA Scale to zero variants (`instance`, `metrics`, `statefulset`)               |
+| Component                         | Referenced from               | Purpose                                                                              |
+| --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
+| `common`                          | Category `kustomization.yaml` | Creates namespace, common alerts, substitution ExternalSecret                        |
+| `kopiur`                          | App `ks.yaml`                 | PVC backup/restore via Kopiur                                                        |
+| `auth` / `auth/ext`               | App `ks.yaml`                 | Pocket ID OIDC client (`auth`) & Envoy Gateway OIDC SecurityPolicy (`auth/ext`)      |
+| `cnpg/app` or `cnpg/app-template` | App `ks.yaml`                 | PostgreSQL database provisioning                                                     |
+| `dragonfly/*`                     | App `ks.yaml`                 | Dragonfly instance (see `components/dragonfly/readme.md` for type selection)         |
+| `toolhive/{,auth}`                | App `ks.yaml`                 | ToolHive `MCPServerEntry` registration in `ai` (see `components/toolhive/readme.md`) |
+| `scaler/*`                        | App `ks.yaml`                 | HPA Scale to zero variants (`instance`, `metrics`, `statefulset`)                    |
 
 ---
 
@@ -206,6 +207,7 @@ All components are Kustomize Components (`kind: Component`). They are referenced
   - `dns.netpol.tholinka.dev/egress: 'l7'` / `'false'` — all pods get L4 port `53` egress to `kube-dns` by default via `coredns-client-egress`; set `'l7'` on pods using `toFQDNs` (enables Cilium's L7 DNS proxy via `coredns-client-egress-l7` without repeating a `kube-dns` rule — preferred over `'false'` + local `rules.dns` because Kubernetes `ndots: 5` search-domain queries like `<host>.<ns>.svc.cluster.local.` time out if blocked by a narrow DNS allowlist), or `'false'` only to disable DNS egress completely
   - `metrics.netpol.tholinka.dev/scrape: 'true'` — allows `vmagent` (`observability`) ingress for metrics scraping via `vmagent-scrape-ingress`
   - `homepage.netpol.tholinka.dev/ingress: 'true'` — allows `homepage` (`self-hosted`) ingress for widgets/healthchecks via `homepage-access-ingress`
+  - `toolhive.netpol.tholinka.dev/ingress: 'true'` — allows `vmcp-mcp-gateway` (`ai`) ingress to in-cluster MCP backends via `toolhive-mcp-ingress`
 - When an app's ingress or egress is fully covered by shared CCNPs, set `enableDefaultDeny` (`ingress: true` and/or `egress: true`) on its `CiliumNetworkPolicy`. If _both_ directions have no local rules, also include `ingress: [{}]` (matches nothing) to satisfy Cilium's requirement for at least one non-empty rule block
 
 ### Storage

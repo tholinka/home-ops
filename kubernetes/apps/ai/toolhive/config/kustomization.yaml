@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./mcpgroup.yaml
+  - ./virtualmcpserver.yaml
+  - ./httproute.yaml
+  - ./networkpolicy.yaml
+  - ./github.yaml
+  - ./kubesearch.yaml
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/clientID
+        value: toolhive
+    target:
+      group: pocketid.internal
+      kind: PocketIDOIDCClient

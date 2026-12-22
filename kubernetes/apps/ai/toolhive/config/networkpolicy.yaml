@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: vmcp-mcp-gateway
+spec:
+  enableDefaultDeny:
+    ingress: true
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: virtualmcpserver
+      app.kubernetes.io/instance: mcp-gateway
+  egress: # dns and internal gateway egress granted through clusterwide netpols
+    - toEntities:
+        - kube-apiserver
+    - toEndpoints:
+        - matchLabels:
+            toolhive.netpol.tholinka.dev/ingress: 'true'
+          matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+        - matchLabels:
+            app.kubernetes.io/managed-by: toolhive-operator
+    - toFQDNs:
+        - matchName: api.githubcopilot.com
+        - matchName: beta.kubesearch.dev
+      toPorts:
+        - ports:
+            - port: '443'
+              protocol: TCP
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: toolhive-mcp-ingress
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchLabels:
+      toolhive.netpol.tholinka.dev/ingress: 'true'
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ai
+            app.kubernetes.io/name: virtualmcpserver
+            app.kubernetes.io/instance: mcp-gateway

@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+components:
+  - ../base
+patches:
+  - target:
+      group: kustomize.toolkit.fluxcd.io
+      kind: Kustomization
+      name: .*-mcp
+    patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./kubernetes/apps/ai/toolhive-component/auth
+      - op: add
+        path: /spec/postBuild/substitute/MCP_AUTH_HEADER
+        value: ${MCP_AUTH_HEADER:=Authorization}
+      - op: add
+        path: /spec/postBuild/substitute/MCP_AUTH_PREFIX
+        value: ${MCP_AUTH_PREFIX:=Bearer}
+      - op: add
+        path: /spec/postBuild/substitute/MCP_AUTH_BITWARDEN_KEY
+        value: ${MCP_AUTH_BITWARDEN_KEY:=${APP}}
+      - op: add
+        path: /spec/postBuild/substitute/MCP_AUTH_SECRET_KEY
+        value: ${MCP_AUTH_SECRET_KEY}

@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ${APP}-mcp
+spec:
+  dependsOn:
+    - name: toolhive-config
+      namespace: &namespace ai
+  interval: 1h
+  path: ./kubernetes/apps/ai/toolhive-component
+  postBuild:
+    substitute:
+      APP: ${APP}
+      MCP_URL: ${MCP_URL}
+      MCP_TRANSPORT: ${MCP_TRANSPORT:=streamable-http}
+      MCP_GROUP: ${MCP_GROUP:=mcp-tools}
+  prune: true
+  retryInterval: 2m
+  sourceRef:
+    kind: ExternalArtifact
+    name: toolhive-component
+    namespace: *namespace
+  targetNamespace: *namespace
+  timeout: 5m
+  wait: false

@@ -1,0 +1,61 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: toolhive-operator-crds
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/ai/toolhive/crds
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: toolhive
+  targetNamespace: ai
+  wait: true
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: toolhive-operator
+spec:
+  interval: 1h
+  dependsOn:
+    - name: toolhive-operator-crds
+    - name: crds-ready
+      namespace: flux-system
+  path: ./kubernetes/apps/ai/toolhive/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: toolhive
+  targetNamespace: ai
+  wait: true
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: toolhive-config
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/auth
+  dependsOn:
+    - name: toolhive-operator
+    - name: crds-ready
+      namespace: flux-system
+  path: ./kubernetes/apps/ai/toolhive/config
+  postBuild:
+    substitute:
+      APP: toolhive
+      OIDC_NAME: ToolHive
+      OIDC_HOSTNAME: mcp
+      OIDC_CALLBACK_PATH: /oauth/callback
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: toolhive
+  targetNamespace: ai
+  wait: true
