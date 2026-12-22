@@ -1,0 +1,101 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app unifi-mcp
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
+        digest: sha256:40269a78a91c82d942218a170e0f45060623566284e265e03562506287a884c1
+  values:
+    controllers:
+      *app :
+        annotations:
+          reloader.stakater.com/auto: 'true'
+        containers:
+          app:
+            image:
+              repository: ghcr.io/sirkirby/unifi-network-mcp
+              tag: 0.60.3@sha256:b5b87767a6318e477ea98ef501d8efafb3c60163c98ba7a00a6785dcdc506967
+            env:
+              UNIFI_HOST: 192.168.20.1
+              UNIFI_MCP_ALLOWED_HOSTS: localhost,127.0.0.1,unifi-mcp.ai.svc.cluster.local,unifi-mcp.ai.svc.cluster.local:3000
+              UNIFI_MCP_HOST: 0.0.0.0
+              UNIFI_MCP_HTTP_ENABLED: true
+              UNIFI_NETWORK_WEBSOCKET_ENABLED: false
+
+              UNIFI_READ_ONLY: true
+            envFrom:
+              - externalSecretRef:
+                  identifier: env
+            # TCP probes: HTTP probes get a 421 for the kubelet Host header
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+              startup:
+                enabled: true
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ['ALL'] }
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+
+    defaultPodOptions:
+      hostUsers: false
+      labels:
+        toolhive.netpol.tholinka.dev/ingress: 'true'
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+
+    service:
+      app:
+        ports:
+          http:
+            port: 3000
+
+    networkpolicies:
+      app:
+        type: cilium
+        endpointSelector:
+          matchLabels:
+            app.kubernetes.io/name: *app
+            app.kubernetes.io/instance: *app
+        enableDefaultDeny:
+          ingress: true # toolhive ingress is granted via clusterwide netpol
+        egress:
+          - toCIDR:
+              - 192.168.20.1/32 # UniFi controller
+            toPorts:
+              - ports:
+                  - port: '443'
+                    protocol: TCP
+
+    defaultExternalSecretStoreRef:
+      kind: ClusterSecretStore
+      name: bitwarden
+
+    externalSecrets:
+      env:
+        target:
+          template:
+            data:
+              UNIFI_API_KEY: '{{ .UNIFI_API_KEY }}'
+              UNIFI_USERNAME: '{{ .UNIFI_USERNAME }}'
+              UNIFI_PASSWORD: '{{ .UNIFI_PASSWORD }}'
+        dataFrom:
+          - extract:
+              key: unifi_mcp

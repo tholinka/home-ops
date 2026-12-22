@@ -6,5 +6,6 @@ namespace: ai
 resources:
   - ./memini/ks.yaml
   - ./toolhive/ks.yaml
+  - ./unifi-mcp/ks.yaml
 components:
   - ../../components/common
