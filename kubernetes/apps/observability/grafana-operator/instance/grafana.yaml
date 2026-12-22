@@ -8,7 +8,7 @@ metadata:
     dashboards: grafana
 spec:
   # renovate: datasource=github-releases depName=grafana/grafana
-  version: 13.4.0
+  version: 13.4.1
   client:
     useKubeAuth: true
   disableDefaultAdminSecret: true
