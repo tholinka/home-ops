@@ -248,6 +248,12 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 
 - **cert-manager** handles all certificate provisioning and renewal
 
+### Images & Charts
+
+- **Always pin both version/tag and digest** for container images and OCI Helm charts whenever possible:
+  - **OCI charts** (`OCIRepository`): set both `spec.ref.tag` and `spec.ref.digest` (e.g. `tag: 5.4.0` + `digest: sha256:...`)
+  - **Container images**: pin both the version tag and `sha256` digest (e.g. `tag: v2.10.0@sha256:...`, or separate `tag` and `digest` fields if the chart schema splits them)
+
 ---
 
 ## Talos Configuration
@@ -340,6 +346,7 @@ Verify schema URLs resolve before using them.
 8. **Manual TZ config** — k8tz handles it
 9. **Missing schema comments** — Add `# yaml-language-server: $schema=` to all YAML files
 10. **Forgetting to register the app** — Add the `ks.yaml` reference to the category `kustomization.yaml`
+11. **Unpinned images or charts** — Always pin both version/tag and `sha256` digest when possible
 
 ---
 

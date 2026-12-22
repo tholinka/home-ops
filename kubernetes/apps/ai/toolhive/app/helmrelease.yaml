@@ -12,6 +12,7 @@ spec:
       url: oci://ghcr.io/stacklok/toolhive/toolhive-operator
       ref:
         tag: 0.81.0
+        digest: sha256:0feb9d688feb67d5501052a465655b7431a0d297335a78259817e08aa60cce0d
   values:
     operator:
       env:

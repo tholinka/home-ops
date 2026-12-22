@@ -12,6 +12,7 @@ spec:
       url: oci://ghcr.io/eleboucher/charts/memini
       ref:
         tag: v0.7.48
+        digest: sha256:5f0ac4b5885bd10f9b7f4b0f93ff72f1206c8405c235312a739b343aee49e418
   values:
     controllers:
       main:

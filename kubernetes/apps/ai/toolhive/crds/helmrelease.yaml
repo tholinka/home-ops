@@ -12,3 +12,4 @@ spec:
       url: oci://ghcr.io/stacklok/toolhive/toolhive-operator-crds
       ref:
         tag: 0.81.0
+        digest: sha256:4e3cea8adad7a16f132f9cbdddc571125b5602d0b2bc0146eab9a426308bcbbf
