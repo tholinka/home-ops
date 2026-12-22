@@ -96,5 +96,11 @@
 			matchPackageNames: ["docker.io/ekofr/pihole-exporter"],
 			sourceUrl: "https://github.com/eko/pihole-exporter",
 		},
+		{
+			description: "Set unifi-network-mcp source",
+			matchDatasources: ["docker"],
+			matchPackageNames: ["ghcr.io/sirkirby/unifi-network-mcp"],
+			sourceUrl: "https://github.com/sirkirby/unifi-mcp",
+		},
 	],
 }
