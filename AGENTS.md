@@ -105,6 +105,7 @@ Key rules:
 
 - Always set `APP: *app` in `postBuild.substitute` when using components
 - Use `dependsOn` for anything the app requires at deploy time
+- Never add `crds-ready` (`flux-system`) to `dependsOn` for CRDs already installed during bootstrap, or if the app doesn't use CRDs covered by `crds-ready` (`kubernetes/apps/flux-system/healthcheck/ks.yaml`).
 - Components are referenced with relative paths from the ks.yaml location (`../../../../components/...`)
 - `sourceRef` always points to `flux-system`
 

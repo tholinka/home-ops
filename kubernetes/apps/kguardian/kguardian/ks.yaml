@@ -15,8 +15,6 @@ spec:
       namespace: flux-system
     - name: postgres-nobackup
       namespace: database
-    - name: toolhive-config
-      namespace: ai
   path: ./kubernetes/apps/kguardian/kguardian/app
   postBuild:
     substitute:

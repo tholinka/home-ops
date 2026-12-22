@@ -15,8 +15,6 @@ spec:
       namespace: flux-system
     - name: postgres-cluster
       namespace: database
-    - name: toolhive-config
-      namespace: ai
   path: ./kubernetes/apps/ai/memini/app
   postBuild:
     substitute:

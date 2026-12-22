@@ -2,7 +2,7 @@
 
 Registers an in-cluster MCP server with ToolHive by creating a `${APP}-mcp` Flux `Kustomization` that deploys an `MCPServerEntry` in the `ai` namespace.
 
-Add `toolhive-config` (`namespace: ai`) to `dependsOn` in the app's `ks.yaml`, and add the `toolhive.netpol.tholinka.dev/ingress: 'true'` label to the backend pod.
+Add the `toolhive.netpol.tholinka.dev/ingress: 'true'` label to the backend pod.
 
 ## `components/toolhive`
 

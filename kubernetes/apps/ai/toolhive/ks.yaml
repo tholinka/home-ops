@@ -23,8 +23,6 @@ spec:
   interval: 1h
   dependsOn:
     - name: toolhive-operator-crds
-    - name: crds-ready
-      namespace: flux-system
   path: ./kubernetes/apps/ai/toolhive/app
   prune: true
   sourceRef:

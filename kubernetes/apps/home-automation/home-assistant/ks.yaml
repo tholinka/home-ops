@@ -43,11 +43,7 @@ spec:
   components:
     - ../../../../components/toolhive
   dependsOn:
-    - name: crds-ready
-      namespace: flux-system
-    - name: home-assistant
-    - name: toolhive-config
-      namespace: ai
+    - name: &app home-assistant
   path: ./kubernetes/apps/home-automation/home-assistant/mcp
   postBuild:
     substitute:
@@ -56,5 +52,5 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: home-assistant
+    name: *app
   targetNamespace: home-automation

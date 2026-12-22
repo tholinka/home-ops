@@ -8,11 +8,6 @@ spec:
   interval: 1h
   components:
     - ../../../../components/toolhive
-  dependsOn:
-    - name: crds-ready
-      namespace: flux-system
-    - name: toolhive-config
-      namespace: ai
   path: ./kubernetes/apps/ai/unifi-mcp/app
   postBuild:
     substitute:
