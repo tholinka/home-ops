@@ -1,0 +1,125 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app home-assistant-mcp
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.4.0
+        digest: sha256:40269a78a91c82d942218a170e0f45060623566284e265e03562506287a884c1
+  values:
+    controllers:
+      *app :
+        annotations:
+          reloader.stakater.com/auto: 'true'
+        containers:
+          app:
+            image:
+              repository: ghcr.io/homeassistant-ai/ha-mcp
+              tag: 9.5.0@sha256:ac52bdc92f4b4c88f5aff85f5e1660860823d3486147f82b6726ea9b9d06cbe6
+            command:
+              - ha-mcp-web
+            env:
+              FASTMCP_CHECK_FOR_UPDATES: 'off'
+              HA_MCP_CONFIG_DIR: /config
+              HA_MCP_DISABLE_SETTINGS_UI: true
+              HA_MCP_DISABLE_UPDATE_CHECK: true
+              HOMEASSISTANT_URL: http://home-assistant.home-automation.svc.cluster.local
+              MCP_HEALTHZ: true
+              MCP_HOST: 0.0.0.0
+              MCP_PORT: &port 8086
+
+              READ_ONLY_MODE: true
+            envFrom:
+              - externalSecretRef:
+                  identifier: env
+            probes:
+              liveness:
+                enabled: true
+                spec:
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: *port
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              startup:
+                enabled: true
+                spec:
+                  failureThreshold: 30
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ['ALL'] }
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 512Mi
+
+    defaultPodOptions:
+      hostUsers: false
+      labels:
+        toolhive.netpol.tholinka.dev/ingress: 'true'
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+
+    persistence:
+      config:
+        type: emptyDir
+        sizeLimit: 1Gi
+
+    networkpolicies:
+      app:
+        type: cilium
+        endpointSelector:
+          matchLabels:
+            app.kubernetes.io/name: *app
+            app.kubernetes.io/instance: *app
+        enableDefaultDeny:
+          ingress: true # toolhive ingress is granted via clusterwide netpol
+        egress:
+          - toEndpoints:
+              - matchLabels:
+                  app.kubernetes.io/name: home-assistant
+                  app.kubernetes.io/instance: home-assistant
+            toPorts:
+              - ports:
+                  - port: '80'
+                    protocol: TCP
+
+    defaultExternalSecretStoreRef:
+      kind: ClusterSecretStore
+      name: bitwarden
+
+    externalSecrets:
+      env:
+        target:
+          template:
+            data:
+              HOMEASSISTANT_TOKEN: '{{ .HASS_LONG_LIVED_TOKEN }}'
+        dataFrom:
+          - extract:
+              key: home_assistant

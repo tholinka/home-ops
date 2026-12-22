@@ -32,3 +32,29 @@ spec:
     kind: ExternalArtifact
     name: *app
   targetNamespace: home-automation
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app home-assistant-mcp
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/toolhive
+  dependsOn:
+    - name: crds-ready
+      namespace: flux-system
+    - name: home-assistant
+    - name: toolhive-config
+      namespace: ai
+  path: ./kubernetes/apps/home-automation/home-assistant/mcp
+  postBuild:
+    substitute:
+      APP: *app
+      MCP_URL: http://home-assistant-mcp.home-automation.svc.cluster.local:8086/mcp
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: home-assistant
+  targetNamespace: home-automation
