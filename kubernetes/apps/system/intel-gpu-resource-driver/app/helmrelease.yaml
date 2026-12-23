@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/intel/intel-gpu-resource-driver-chart
       ref:
-        tag: 0.12.1
-        digest: sha256:1901047392b64f7c7913f6be61ce06a3428395e3c855476b32be02d3f89e01de
+        tag: 0.13.0
+        digest: sha256:b5364e7362030fd5711895f66785fc3d8ac1d5fbf1a6a12a9d30c2d76a21f5af
   interval: 1h
   values:
     cdi:
