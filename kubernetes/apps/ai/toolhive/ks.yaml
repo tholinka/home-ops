@@ -54,6 +54,7 @@ spec:
       OIDC_NAME: ToolHive
       OIDC_HOSTNAME: mcp
       OIDC_CALLBACK_PATH: /oauth/callback
+      OIDC_LOGO_URL: https://cdn.jsdelivr.net/gh/stacklok/toolhive-studio@main/icons/source-files/app-icons/windows-linux/512.png
   prune: true
   sourceRef:
     kind: ExternalArtifact
