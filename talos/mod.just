@@ -53,7 +53,7 @@ shutdown-cluster *args:
     done
 
 reset-cluster:
-    topf reset --full=false --wait-for-maintenance
+    topf reset --system-labels-to-wipe STATE,EPHEMERAL --reboot=true --wait-for-maintenance
 
 [doc('Wrapper around topf to run in the talos folder')]
 topf *args:

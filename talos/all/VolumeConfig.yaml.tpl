@@ -1,4 +1,4 @@
-{{ if hasKey .Node.Data "encryption" }}
+{{ if hasKey "encryption" .Node.Data }}
 {{ if eq true .Node.Data.encryption }}
 ---
 apiVersion: v1alpha1
