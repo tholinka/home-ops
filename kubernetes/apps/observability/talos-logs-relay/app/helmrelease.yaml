@@ -13,7 +13,7 @@ spec:
       ref:
         tag: 1.2.1
         digest: sha256:03d474b17eea6d12fd3dafe4d79e10d50e509df80d66d112acf98aedf72b95fd
-  # talos/all/machine.yaml and talos/all/KmsgLogConfig.yaml send to 127.0.0.1:6050 from the host network namespace.
+  # talos/all/machine.yaml.tpl and talos/all/KmsgLogConfig.yaml.tpl send to 127.0.0.1:6050 from the host network namespace.
   postRenderers:
     - kustomize:
         patches:
@@ -43,11 +43,6 @@ spec:
         memory: 32Mi
       limits:
         memory: 128Mi
-    env:
-      - name: NODE_NAME
-        valueFrom:
-          fieldRef:
-            fieldPath: spec.nodeName
     serviceMonitor:
       enabled: true
     hostVolumes: []
@@ -85,13 +80,12 @@ spec:
             chunk_size: 64
             storage.type: filesystem
         # The "kernel" service duplicates the lines that KmsgLogConfig sends.
-        # auditd is mostly SELinux AVC records, and dns-resolve-cache logs two
-        # debug lines per host DNS query (hostDNS.logLevel requires Talos 1.15).
+        # auditd is mostly SELinux AVC records.
         # The console dashboard polls machined every second.
         filters:
           - name: grep
             match: talos
-            exclude: $talos-service ^(kernel|auditd|dns-resolve-cache)$
+            exclude: $talos-service ^(kernel|auditd)$
           - name: grep
             match: talos
             logical_op: and
@@ -105,8 +99,6 @@ spec:
           - name: modify
             match: talos
             hard_rename: talos-level level
-            # KmsgLogConfig.extraTags requires Talos 1.15, so stamp node here for now
-            set: node ${NODE_NAME}
         # syslogd puts its message in content, not msg.
         outputs:
           - name: http
