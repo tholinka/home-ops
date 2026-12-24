@@ -34,9 +34,8 @@ spec:
     hmacSecretRefs: # allow auth codes and refresh tokens to work after pod restart
       - name: toolhive-oauth-hmac
         key: hmac-secret
-    # TODO: uncomment once the operator CRD relaxes authServerConfig.storage.redis.aclUserConfig
-    # (runtime support landed in stacklok/toolhive#6551, but CRD relaxation is still pending;
-    # dfguard blocks downstream AUTH commands).
+    # TODO: move here once the operator CRD relaxes authServerConfig.storage.redis.aclUserConfig
+    # (currently injected via MutatingAdmissionPolicy/toolhive-authserver-redis; see stacklok/toolhive#6551).
     # storage:
     #   type: redis
     #   redis:

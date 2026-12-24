@@ -1,0 +1,45 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.36.0/mutatingadmissionpolicybinding-admissionregistration-v1.json
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: &name toolhive-authserver-redis
+spec:
+  policyName: *name
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.36.0/mutatingadmissionpolicy-admissionregistration-v1.json
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: toolhive-authserver-redis
+spec:
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: ai
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [configmaps]
+  matchConditions:
+    - name: is-mcp-gateway-config
+      expression: >-
+        object.metadata.name == "mcp-gateway-vmcp-config" &&
+        "authserver-config.yaml" in object.data
+    - name: missing-storage
+      expression: >-
+        !object.data["authserver-config.yaml"].contains("\nstorage:")
+  failurePolicy: Fail
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          [
+            JSONPatch{
+              op: "replace",
+              path: "/data/authserver-config.yaml",
+              value: object.data["authserver-config.yaml"] + "storage:\n    type: redis\n    redis_config:\n        addr: localhost:6379\n        key_prefix: 'thv:auth:ai:mcp-gateway:'\n"
+            }
+          ]
