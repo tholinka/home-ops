@@ -19,42 +19,6 @@
 			minimumGroupSize: 2,
 		},
 		{
-			description: "Cert-Manager Group",
-			groupName: "Cert-Manager",
-			matchDatasources: ["docker"],
-			matchPackageNames: ["/cert-manager/"],
-			group: {
-				commitMessageTopic: "{{{groupName}}} group",
-			},
-		},
-		{
-			description: "Cilium Group",
-			groupName: "Cilium",
-			matchDatasources: ["docker"],
-			matchPackageNames: ["/cilium/"],
-			group: {
-				commitMessageTopic: "{{{groupName}}} group",
-			},
-		},
-		{
-			description: "CoreDNS Group",
-			groupName: "CoreDNS",
-			matchDatasources: ["docker"],
-			matchPackageNames: ["/coredns/"],
-			group: {
-				commitMessageTopic: "{{{groupName}}} group",
-			},
-		},
-		{
-			description: "External Secrets Operator Group",
-			groupName: "External Secrets Operator",
-			matchDatasources: ["docker"],
-			matchPackageNames: ["/external-secrets/"],
-			group: {
-				commitMessageTopic: "{{{groupName}}} group",
-			},
-		},
-		{
 			description: "Flux Operator Group",
 			groupName: "Flux Operator",
 			matchDatasources: ["docker"],
@@ -69,16 +33,6 @@
 			groupName: "Rook-Ceph",
 			matchDatasources: ["docker"],
 			matchPackageNames: ["/rook-ceph/", "/rook-ceph-cluster/"],
-			group: {
-				commitMessageTopic: "{{{groupName}}} group",
-			},
-			minimumGroupSize: 2,
-		},
-		{
-			description: "Spegel Group",
-			groupName: "Spegel",
-			matchDatasources: ["docker"],
-			matchPackageNames: ["/spegel/"],
 			group: {
 				commitMessageTopic: "{{{groupName}}} group",
 			},
