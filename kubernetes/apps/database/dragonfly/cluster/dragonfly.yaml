@@ -5,10 +5,12 @@ kind: Dragonfly
 metadata:
   name: dragonfly-cluster
 spec:
-  annotations:
-    reloader.stakater.com/auto: 'true'
-  labels:
-    metrics.netpol.tholinka.dev/scrape: 'true'
+  ownedObjectsMetadata:
+    annotations:
+      reloader.stakater.com/auto: 'true'
+  podMetadata:
+    labels:
+      metrics.netpol.tholinka.dev/scrape: 'true'
 
   image: ghcr.io/dragonflydb/dragonfly:v2.2.1@sha256:5fb33b152ccf54d304e1914cb6b94e0a18f06a70140762f50ed51a63de49c858
 
