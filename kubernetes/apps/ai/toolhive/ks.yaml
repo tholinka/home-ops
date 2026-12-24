@@ -40,8 +40,11 @@ spec:
   interval: 1h
   components:
     - ../../../../components/auth
+    - ../../../../components/dragonfly/manual
   dependsOn:
     - name: toolhive-operator
+    - name: dragonfly-cluster
+      namespace: database
     - name: crds-ready
       namespace: flux-system
   path: ./kubernetes/apps/ai/toolhive/config

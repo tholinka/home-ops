@@ -23,8 +23,13 @@ spec:
         - matchLabels:
             app.kubernetes.io/managed-by: toolhive-operator
     - toFQDNs:
+        # remote MCP servers
         - matchName: api.githubcopilot.com
         - matchName: beta.kubesearch.dev
+        # CIMD client metadata documents
+        - matchName: antigravity.google
+        - matchName: chatgpt.com
+        - matchName: claude.ai
       toPorts:
         - ports:
             - port: '443'

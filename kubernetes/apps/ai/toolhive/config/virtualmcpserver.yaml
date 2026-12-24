@@ -26,6 +26,21 @@ spec:
   authServerConfig:
     issuer: https://mcp.tholinka.dev
     disableUpstreamTokenInjection: true
+    cimd:
+      enabled: true
+    signingKeySecretRefs: # allow tokens to work after pod restart
+      - name: toolhive-oauth-signing-key
+        key: tls.key
+    hmacSecretRefs: # allow auth codes and refresh tokens to work after pod restart
+      - name: toolhive-oauth-hmac
+        key: hmac-secret
+    # TODO: uncomment once the operator CRD relaxes authServerConfig.storage.redis.aclUserConfig
+    # (runtime support landed in stacklok/toolhive#6551, but CRD relaxation is still pending;
+    # dfguard blocks downstream AUTH commands).
+    # storage:
+    #   type: redis
+    #   redis:
+    #     addr: localhost:6379
     upstreamProviders:
       - name: pocket-id
         type: oidc
@@ -49,13 +64,63 @@ spec:
       resourceUrl: https://mcp.tholinka.dev/mcp
   outgoingAuth:
     source: discovered
+  sessionStorage:
+    provider: redis
+    address: localhost:6379
   podTemplateSpec:
     metadata:
       labels:
+        dragonfly.netpol.tholinka.dev/cluster: 'true'
         ingress.gateway.netpol.tholinka.dev/internal: 'true'
         egress.gateway.netpol.tholinka.dev/internal: 'true'
         dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (remote MCP servers)
     spec:
+      volumes:
+        - name: dragonfly-certs
+          csi:
+            driver: csi.cert-manager.io
+            readOnly: true
+            volumeAttributes:
+              csi.cert-manager.io/issuer-name: dfguard-client-ca
+              csi.cert-manager.io/issuer-kind: ClusterIssuer
+              csi.cert-manager.io/key-algorithm: ECDSA
+              csi.cert-manager.io/key-size: '384'
+              csi.cert-manager.io/key-encoding: PKCS8
+              csi.cert-manager.io/key-usages: client auth
+              csi.cert-manager.io/dns-names: toolhive.cluster.local
+      initContainers:
+        - name: dragonfly-tunnel
+          restartPolicy: Always
+          image: ghcr.io/m00nwtchr/dfguard:0.2.9@sha256:2a098b5d81e1dc56cabdd783f901660ffafdc4f4f6b6bc09271c4e926985b0a1
+          args: ['tunnel']
+          env:
+            - name: DFGUARD_TUNNEL_CERT
+              value: /var/run/secrets/dragonfly/tls.crt
+            - name: DFGUARD_TUNNEL_KEY
+              value: /var/run/secrets/dragonfly/tls.key
+            - name: DFGUARD_TUNNEL_CA
+              value: /var/run/secrets/dragonfly/ca.crt
+            - name: DFGUARD_TUNNEL_UPSTREAM
+              value: dfguard.database.svc.cluster.local.:6379
+            - name: DFGUARD_TUNNEL_TCP_NODELAY
+              value: 'true'
+          volumeMounts:
+            - name: dragonfly-certs
+              mountPath: /var/run/secrets/dragonfly
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: 2m
+            limits:
+              memory: 32Mi
       containers:
         - name: vmcp
           resources:
