@@ -1,0 +1,8 @@
+---
+apiVersion: v1alpha1
+kind: CPUScalingConfig
+name: all
+selector:
+  match: 'true'
+governor: powersave
+energyPerformancePreference: balance_power
