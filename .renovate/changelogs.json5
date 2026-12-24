@@ -102,5 +102,11 @@
 			matchPackageNames: ["ghcr.io/sirkirby/unifi-network-mcp"],
 			sourceUrl: "https://github.com/sirkirby/unifi-mcp",
 		},
+		{
+			description: "Set toolhive source",
+			matchDatasources: ["docker"],
+			matchPackageNames: ["/^ghcr\\.io\/stacklok\/toolhive\//"],
+			sourceUrl: "https://github.com/stacklok/toolhive",
+		},
 	],
 }

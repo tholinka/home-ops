@@ -39,6 +39,16 @@
 			minimumGroupSize: 2,
 		},
 		{
+			description: "ToolHive Operator Group",
+			groupName: "ToolHive Operator",
+			matchDatasources: ["docker"],
+			matchPackageNames: ["/toolhive-operator/"],
+			group: {
+				commitMessageTopic: "{{{groupName}}} group",
+			},
+			minimumGroupSize: 2,
+		},
+		{
 			description: "Ignore bad upload assistant version",
 			groupName: "Upload Assistant",
 			matchDatasources: ["docker"],
