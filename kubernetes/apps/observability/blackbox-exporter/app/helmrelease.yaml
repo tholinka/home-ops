@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/prometheus-community/charts/prometheus-blackbox-exporter
       ref:
-        tag: 12.2.0
-        digest: sha256:1e1311a073a0b32c1ec8cf37b5066c583a2915facce39322ef047bf2ee1a260e
+        tag: 13.0.0
+        digest: sha256:23f2c6ea47ac29fb77f771cf425de004df899d834fc3ad654d5816ce1a37fb32
   values:
     fullnameOverride: blackbox-exporter
     config:
