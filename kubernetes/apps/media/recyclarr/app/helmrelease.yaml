@@ -11,7 +11,7 @@ spec:
       url: oci://ghcr.io/recyclarr/charts-dev/recyclarr
       ref:
         tag: 0.0.0-master
-        digest: sha256:332ee6628136b43b846355ac7f1a419a84ee8c150faa76464d73a56e7bb89f8a
+        digest: sha256:00d1d5476f25b8ca9e91f08eea514a3627fd62f3e7a2de61072267e3da5ceee8
   interval: 1h
   values:
     controller:
