@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/unpoller/unpoller
-              tag: v5.13.7@sha256:93110a70b9b124cf683f583ffb3ed80f09ac9cf4fa23d779c725974c4bf14906
+              tag: v5.14.2@sha256:92645f3b6e8f879ad99c90d1dec51f487901c329df1e34af595aae2bcd0f1fcf
             env:
               UP_UNIFI_DEFAULT_ROLE: home-ops
               UP_UNIFI_DEFAULT_URL: https://192.168.20.1
