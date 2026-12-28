@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/bjw-s-labs/helm/app-template
       ref:
-        tag: 5.4.0
-        digest: sha256:40269a78a91c82d942218a170e0f45060623566284e265e03562506287a884c1
+        tag: 5.5.2
+        digest: sha256:81aab42275a1cbb1f627d1eda582c76a9f156437868876db83bef20b6d857c70
   interval: 1h
   values:
     controllers:
