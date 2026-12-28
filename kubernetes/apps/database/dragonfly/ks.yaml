@@ -6,6 +6,8 @@ metadata:
   name: dragonfly-operator
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   path: ./kubernetes/apps/database/dragonfly/app
   prune: true
   sourceRef:

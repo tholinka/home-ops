@@ -6,6 +6,8 @@ metadata:
   name: external-secrets
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   path: ./kubernetes/apps/security/external-secrets/app
   prune: true
   sourceRef:

@@ -27,6 +27,9 @@ spec:
           timeout: 5s
           tcp:
             preferred_ip_protocol: ip4
+    service:
+      ipDualStack:
+        enabled: true
     serviceMonitor:
       selfMonitor:
         enabled: true

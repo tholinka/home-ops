@@ -21,3 +21,5 @@ spec:
     podDisruptionBudget:
       enabled: true
     replicaCount: 2
+    service:
+      ipFamilyPolicy: PreferDualStack

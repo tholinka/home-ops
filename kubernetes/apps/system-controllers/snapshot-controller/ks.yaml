@@ -6,6 +6,8 @@ metadata:
   name: snapshot-controller
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   path: ./kubernetes/apps/system-controllers/snapshot-controller/app
   prune: true
   sourceRef:

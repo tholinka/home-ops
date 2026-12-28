@@ -6,6 +6,8 @@ metadata:
   name: gatus
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   dependsOn:
     - name: crds-ready
       namespace: flux-system

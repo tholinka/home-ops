@@ -196,10 +196,12 @@ spec:
     service:
       app:
         forceRename: *app
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port
       *gluetun :
+        ipFamilyPolicy: PreferDualStack
         ports:
           socks-proxy:
             port: *proxy-port

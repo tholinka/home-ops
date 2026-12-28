@@ -6,6 +6,8 @@ metadata:
   name: cert-manager
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   targetNamespace: &namespace security
   path: ./kubernetes/apps/security/cert-manager/app
   prune: true

@@ -15,6 +15,9 @@ spec:
         digest: sha256:d1bcc7d48f9af5156cad45b2681b20fa0b7a784dc399c3949c985ac755a97bf9
   values:
     fullnameOverride: *app
+    service:
+      ipDualStack:
+        enabled: true
     serviceMonitor:
       enabled: true
       relabelings:

@@ -25,6 +25,7 @@ spec:
               tag: 2.19.2@sha256:6056e5719cf8b1d07b85cacecbe4334c7849b79636721e35b2e42745672886e2
             env:
               TAUTULLI_HTTP_BASE_URL: https://tautulli.tholinka.dev
+              TAUTULLI_HTTP_HOST: '::'
               TAUTULLI_HTTP_PORT: &port 80
             envFrom:
               - externalSecretRef:
@@ -63,6 +64,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port

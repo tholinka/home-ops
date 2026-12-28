@@ -21,9 +21,8 @@ spec:
             image:
               repository: mirror.gcr.io/rhasspy/wyoming-piper
               tag: 2.5.7@sha256:c20e2b4db66e4deafab706bc9200243f6848e87d42e17aa9c7c22b7f8b9d7020
-            args:
-              - --voice
-              - en_US-hfc_female-medium
+            args: # does not support dual stack
+              - --voice=en_US-hfc_female-medium
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

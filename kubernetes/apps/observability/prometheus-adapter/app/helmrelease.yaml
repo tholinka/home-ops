@@ -15,6 +15,9 @@ spec:
   interval: 1h
   values:
     logLevel: 1
+    service:
+      ipDualStack:
+        enabled: true
     prometheus:
       url: http://vmsingle-victoria-metrics.observability.svc.cluster.local
       port: 8428

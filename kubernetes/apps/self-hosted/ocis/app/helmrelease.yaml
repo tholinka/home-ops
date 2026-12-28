@@ -97,6 +97,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: 9200

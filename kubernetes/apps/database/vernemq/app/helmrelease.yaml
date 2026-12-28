@@ -52,6 +52,10 @@ spec:
               DOCKER_VERNEMQ_ALLOW_PUBLISH_DURING_NETSPLIT: 'on'
               DOCKER_VERNEMQ_ALLOW_SUBSCRIBE_DURING_NETSPLIT: 'on'
               DOCKER_VERNEMQ_ALLOW_UNSUBSCRIBE_DURING_NETSPLIT: 'on'
+              DOCKER_VERNEMQ_LISTENER__TCP__DEFAULT: ':::1883'
+              DOCKER_VERNEMQ_LISTENER__WS__DEFAULT: ':::8080'
+              DOCKER_VERNEMQ_LISTENER__HTTP__DEFAULT: ':::8888'
+              DOCKER_VERNEMQ_LISTENER__HTTP__METRICS: ':::8889'
             envFrom:
               - externalSecretRef:
                   identifier: env
@@ -129,6 +133,7 @@ spec:
         clusterIP: None
         ports: *ports
       http:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *http

@@ -176,15 +176,16 @@ When adding a new app, choose the namespace that best matches its purpose. Revie
 
 All components are Kustomize Components (`kind: Component`). They are referenced either from category-level `kustomization.yaml` or from app-level `ks.yaml` depending on scope.
 
-| Component                         | Referenced from               | Purpose                                                                              |
-| --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
-| `common`                          | Category `kustomization.yaml` | Creates namespace, common alerts, substitution ExternalSecret                        |
-| `kopiur`                          | App `ks.yaml`                 | PVC backup/restore via Kopiur                                                        |
-| `auth` / `auth/ext`               | App `ks.yaml`                 | Pocket ID OIDC client (`auth`) & Envoy Gateway OIDC SecurityPolicy (`auth/ext`)      |
-| `cnpg/app` or `cnpg/app-template` | App `ks.yaml`                 | PostgreSQL database provisioning                                                     |
-| `dragonfly/*`                     | App `ks.yaml`                 | Dragonfly instance (see `components/dragonfly/readme.md` for type selection)         |
-| `toolhive/{,auth}`                | App `ks.yaml`                 | ToolHive `MCPServerEntry` registration in `ai` (see `components/toolhive/readme.md`) |
-| `scaler/*`                        | App `ks.yaml`                 | HPA Scale to zero variants (`instance`, `metrics`, `statefulset`)                    |
+| Component                         | Referenced from               | Purpose                                                                                        |
+| --------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `common`                          | Category `kustomization.yaml` | Creates namespace, common alerts, substitution ExternalSecret                                  |
+| `kopiur`                          | App `ks.yaml`                 | PVC backup/restore via Kopiur                                                                  |
+| `auth` / `auth/ext`               | App `ks.yaml`                 | Pocket ID OIDC client (`auth`) & Envoy Gateway OIDC SecurityPolicy (`auth/ext`)                |
+| `cnpg/app` or `cnpg/app-template` | App `ks.yaml`                 | PostgreSQL database provisioning                                                               |
+| `dragonfly/*`                     | App `ks.yaml`                 | Dragonfly instance (see `components/dragonfly/readme.md` for type selection)                   |
+| `dual-stack`                      | App `ks.yaml`                 | Patches HelmRelease `postRenderers` to set `ipFamilyPolicy: PreferDualStack` on chart Services |
+| `toolhive/{,auth}`                | App `ks.yaml`                 | ToolHive `MCPServerEntry` registration in `ai` (see `components/toolhive/readme.md`)           |
+| `scaler/*`                        | App `ks.yaml`                 | HPA Scale to zero variants (`instance`, `metrics`, `statefulset`)                              |
 
 ---
 
@@ -195,6 +196,7 @@ All components are Kustomize Components (`kind: Component`). They are referenced
 - **Always use HTTPRoutes**, never Ingress
 - Available Gateways: `internal` (default), `external` (only for publicly accessible apps where security is not a concern)
 - Apps with HTTPRoutes that lack native auth → add `../../../../components/auth/ext` in `ks.yaml` (apps with native OIDC → add `../../../../components/auth`)
+- **Prefer dual-stack Services** (`ipFamilyPolicy: PreferDualStack`, or `../../../../components/dual-stack` in `ks.yaml` for charts that don't expose it) whenever the app can be made to listen on both IPv4 and IPv6 (e.g. binds `::` / `[::]`, or `host: ''` for Uvicorn); leave IPv4-only apps as `SingleStack` so Envoy/clients don't fail on IPv6 endpoints
 
 ### Network Policies
 

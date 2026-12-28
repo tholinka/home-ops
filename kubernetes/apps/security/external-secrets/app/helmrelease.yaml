@@ -15,6 +15,8 @@ spec:
         digest: sha256:5dd124b65ae97d5196aab684427b79ee55d513036839d7e44a940d95c3ef3f86
   values:
     leaderElect: true
+    service:
+      ipFamilyPolicy: PreferDualStack
     webhook:
       replicaCount: 2
     serviceMonitor:

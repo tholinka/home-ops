@@ -81,16 +81,16 @@ spec:
     service:
       app:
         forceRename: '{{ .Release.Name }}'
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port
       soulseek:
         type: LoadBalancer
-        ipFamilies: [IPv4, IPv6]
-        ipFamilyPolicy: PreferDualStack
+        ipFamilyPolicy: SingleStack # soulseek P2P is only IPv4
         externalTrafficPolicy: Local
         annotations:
-          lbipam.cilium.io/ips: 192.168.21.11, fd83:43a4:6dab:21::11
+          lbipam.cilium.io/ips: 192.168.21.11 #, fd83:43a4:6dab:21::11
         ports:
           soulseek-tcp:
             port: *soulseekPort

@@ -6,6 +6,8 @@ metadata:
   name: tuppr
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   path: ./kubernetes/apps/system-upgrade/tuppr/app
   prune: true
   sourceRef:

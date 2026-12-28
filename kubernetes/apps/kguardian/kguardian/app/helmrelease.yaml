@@ -110,3 +110,23 @@ spec:
                   metadata:
                     labels:
                       toolhive.netpol.tholinka.dev/ingress: 'true'
+          - target: # implements components/dual-stack
+              version: v1
+              kind: Service
+            patch: |-
+              apiVersion: v1
+              kind: Service
+              metadata:
+                name: ignored
+              spec:
+                ipFamilyPolicy: PreferDualStack
+          - target:
+              version: v1
+              kind: Service
+            patch: |-
+              apiVersion: v1
+              kind: Service
+              metadata:
+                name: ignored
+              spec:
+                ipFamilyPolicy: PreferDualStack

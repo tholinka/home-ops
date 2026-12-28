@@ -22,6 +22,7 @@ spec:
   interval: 1h
   components:
     - ../../../../components/cnpg/app
+    - ../../../../components/dual-stack
   dependsOn:
     - name: postgres-cluster
       namespace: database

@@ -25,7 +25,7 @@ spec:
               repository: ghcr.io/zariel/cleanrr
               tag: v0.3.1@sha256:15a4da401933fd9398e81f625c490ef6eb914026ccfb2870194a48c02d64f261
             env:
-              CLEANRR_LISTEN_ADDR: 0.0.0.0:80
+              CLEANRR_LISTEN_ADDR: '[::]:80'
               CLEANRR_MINIMUM_AGE: 5m
               CLEANRR_SERVERS__RADARR__URL: http://radarr.media.svc.cluster.local
               CLEANRR_SERVERS__SONARR__URL: http://sonarr.media.svc.cluster.local
@@ -80,6 +80,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port

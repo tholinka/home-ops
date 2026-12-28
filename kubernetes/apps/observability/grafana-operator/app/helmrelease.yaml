@@ -16,5 +16,7 @@ spec:
   values:
     dashboard:
       enabled: true
+    metricsService:
+      ipFamilyPolicy: PreferDualStack
     serviceMonitor:
       enabled: true

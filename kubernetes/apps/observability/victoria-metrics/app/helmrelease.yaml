@@ -266,6 +266,10 @@ spec:
               scheme: https
               tlsConfig:
                 insecureSkipVerify: true
+    kube-state-metrics:
+      service:
+        ipDualStack:
+          enabled: true
     prometheus-node-exporter:
       hostNetwork: false
       resources:
@@ -338,6 +342,10 @@ spec:
                   type: Exact
                   value: /
       spec:
+        serviceSpec: &dualStackServiceSpec
+          useAsDefault: true
+          spec:
+            ipFamilyPolicy: PreferDualStack
         retentionMaxDiskSpaceUsageBytes: 90GiB
         retentionPeriod: 90d
         storage:
@@ -347,6 +355,7 @@ spec:
           storageClassName: ceph-block
     vmagent:
       spec:
+        serviceSpec: *dualStackServiceSpec
         # On another node, vmagent keeps scraping into its queue while the vmsingle node restarts
         affinity:
           podAntiAffinity:
@@ -373,6 +382,13 @@ spec:
             cpu: 500m
             memory: 1Gi
         useStrictSecurity: true
+    vmalert:
+      spec:
+        serviceSpec: *dualStackServiceSpec
+    internal:
+      vmauth:
+        spec:
+          serviceSpec: *dualStackServiceSpec
     vmsingle:
       route:
         annotations:
@@ -388,6 +404,7 @@ spec:
           - name: envoy-internal
             namespace: network
       spec:
+        serviceSpec: *dualStackServiceSpec
         extraArgs:
           downsampling.period: 30d:5m,180d:1h
         resources:

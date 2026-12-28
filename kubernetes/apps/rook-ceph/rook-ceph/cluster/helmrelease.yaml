@@ -87,6 +87,10 @@ spec:
         urlPrefix: /
         ssl: false
         prometheusEndpoint: http://vmsingle-victoria-metrics.observability.svc.cluster.local:8428
+      # network:
+      #   # causes timeouts with pod networking, as rook only passes the pod's IPv4 address
+      #   # and the linux ceph client doesn't fully support dual stack (e.g. https://tracker.ceph.com/issues/49581)
+      #   dualStack: true
       security:
         cephx:
           allowedCiphers: [aes256k]

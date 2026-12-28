@@ -40,6 +40,8 @@ spec:
     txtPrefix: k8s.%{record_type}-
     txtOwnerId: default
     domainFilters: [tholinka.dev]
+    service:
+      ipFamilyPolicy: PreferDualStack
     serviceMonitor:
       enabled: true
     podAnnotations:

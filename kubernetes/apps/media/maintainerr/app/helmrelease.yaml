@@ -21,6 +21,8 @@ spec:
             image:
               repository: ghcr.io/maintainerr/maintainerr
               tag: 3.36.0@sha256:ed961c3beeaffe85a5863f18deee58a73ab9877041f6724770aca10efe054b56
+            env:
+              UI_HOSTNAME: '::'
             probes:
               liveness:
                 enabled: true
@@ -66,6 +68,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port

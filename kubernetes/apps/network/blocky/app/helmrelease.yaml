@@ -116,6 +116,7 @@ spec:
 
       metrics:
         controller: *app
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: 4000

@@ -52,6 +52,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           metrics:
             port: 9199

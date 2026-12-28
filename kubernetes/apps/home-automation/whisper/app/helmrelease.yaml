@@ -21,7 +21,7 @@ spec:
             image:
               repository: mirror.gcr.io/rhasspy/wyoming-whisper
               tag: 3.13.0@sha256:7f7a34703ccf5ba6bb9343be6c9194caa9422ef2be0cdadb2ea577f092b3dfdd
-            args:
+            args: # does not support dual stack
               - --stt-library=qwen3-asr
               - --vad-clip=qwen3-asr
               - --qwen3-asr-streaming

@@ -78,6 +78,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           redis:
             port: 6379

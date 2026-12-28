@@ -28,6 +28,7 @@ spec:
               repository: ghcr.io/calibrain/shelfmark
               tag: v1.9.1@sha256:6dfa08d02fa72876f3420d39ab482dbe9613a09998d00048dd9ae26b5a297267
             env:
+              FLASK_HOST: '[::]'
               FLASK_PORT: &port 80
               DEBUG: false
               BOOK_LANGUAGE: en
@@ -95,6 +96,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port

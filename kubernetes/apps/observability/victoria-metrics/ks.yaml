@@ -12,6 +12,7 @@ spec:
     - ../../../../components/auth/ext
     - ../../../../components/auth/ext/two
     - ../../../../components/auth/ext/three
+    - ../../../../components/dual-stack
   interval: 1h
   path: ./kubernetes/apps/observability/victoria-metrics/app
   prune: true

@@ -6,6 +6,8 @@ metadata:
   name: chaski
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   path: ./kubernetes/apps/media/chaski/app
   prune: true
   sourceRef:

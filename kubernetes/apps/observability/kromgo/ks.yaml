@@ -6,6 +6,8 @@ metadata:
   name: kromgo
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   path: ./kubernetes/apps/observability/kromgo/app
   prune: true
   sourceRef:

@@ -28,7 +28,7 @@ spec:
               tag: v7.1.7@sha256:9361d3c59a4fd92cf1197d0d08af635f3f7578c0c2f2b32aaea385e37115cc92
             args:
               - --webui
-              - 0.0.0.0:80
+              - 0.0.0.0:80 # `Invalid port number in web UI address` when attempting IPv6
             env:
               UA_BROWSE_ROOTS: /media/downloads/qbittorrent,/Upload-Assistant/tmp
               SESSION_SECRET_FILE: &session /Upload-Assistant/data/session_secret

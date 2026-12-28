@@ -102,6 +102,7 @@ spec:
             protocol: UDP
       app:
         forceRename: *app
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *port

@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: HelmRelease
+      group: helm.toolkit.fluxcd.io
+      version: v2
+    patch: |-
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: not-used
+      spec:
+        postRenderers:
+          - kustomize:
+              patches:
+                - target:
+                    version: v1
+                    kind: Service
+                  patch: |-
+                    apiVersion: v1
+                    kind: Service
+                    metadata:
+                      name: ignored
+                    spec:
+                      ipFamilyPolicy: PreferDualStack

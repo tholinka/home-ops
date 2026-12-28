@@ -66,6 +66,10 @@ spec:
       tmp:
         type: emptyDir
 
+    service:
+      main:
+        ipFamilyPolicy: PreferDualStack
+
     route:
       main:
         enabled: true

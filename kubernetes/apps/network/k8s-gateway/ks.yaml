@@ -6,6 +6,8 @@ metadata:
   name: &app k8s-gateway
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   targetNamespace: network
   path: ./kubernetes/apps/network/k8s-gateway/app
   prune: true

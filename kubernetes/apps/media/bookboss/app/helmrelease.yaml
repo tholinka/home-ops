@@ -26,6 +26,7 @@ spec:
             env:
               BOOKBOSS__DATABASE__DATABASE_URL: sqlite:///data/bookboss.db?mode=rwc
               BOOKBOSS__FRONTEND__BASE_URL: https://${OIDC_HOSTNAME}.tholinka.dev
+              BOOKBOSS__FRONTEND__LISTEN_IP: '::'
               BOOKBOSS__FRONTEND__LISTEN_PORT: &httpPort 80
               BOOKBOSS__LIBRARY__LIBRARY_PATH: /library/books
               BOOKBOSS__IMPORT__BOOKDROP_PATH: /library/bookdrop
@@ -77,6 +78,7 @@ spec:
 
     service:
       app:
+        ipFamilyPolicy: PreferDualStack
         ports:
           http:
             port: *httpPort

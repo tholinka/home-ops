@@ -49,3 +49,23 @@ spec:
               kind: Namespace
               metadata:
                 name: not-used
+          - target: # implements components/dual-stack
+              version: v1
+              kind: Service
+            patch: |-
+              apiVersion: v1
+              kind: Service
+              metadata:
+                name: ignored
+              spec:
+                ipFamilyPolicy: PreferDualStack
+          - target:
+              version: v1
+              kind: Service
+            patch: |-
+              apiVersion: v1
+              kind: Service
+              metadata:
+                name: ignored
+              spec:
+                ipFamilyPolicy: PreferDualStack

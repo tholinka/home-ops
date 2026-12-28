@@ -6,6 +6,8 @@ metadata:
   name: spegel
 spec:
   interval: 1h
+  components:
+    - ../../../../components/dual-stack
   targetNamespace: system
   path: ./kubernetes/apps/system/spegel/app
   prune: true
