@@ -8,10 +8,10 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://ghcr.io/recyclarr/charts-dev/recyclarr
+      url: oci://ghcr.io/recyclarr/charts/recyclarr
       ref:
-        tag: 0.0.0-master
-        digest: sha256:332ee6628136b43b846355ac7f1a419a84ee8c150faa76464d73a56e7bb89f8a
+        tag: 9.3.0
+        digest: sha256:454f38ef7c00e8d1e5e2bb2044a8f5fec70aee0a6cad850c0ba54d017855a04c
   interval: 1h
   values:
     controller:
