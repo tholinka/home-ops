@@ -2,7 +2,7 @@
 FLATE_PATH = '{{config_root}}/kubernetes/apps'
 FLATE_SUPPLY = '{{config_root}}/flate-supply.yaml'
 MINIJINJA_CONFIG_FILE = "{{config_root}}/.minijinja.toml"
-TALOSCONFIG = "{{config_root}}/talos/talosconfig"
+# TALOSCONFIG = "{{config_root}}/talos/talosconfig" # use ~/.talos/config
 JUST_UNSTABLE = "1"
 
 [tools]
