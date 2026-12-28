@@ -30,10 +30,11 @@ mtu: 9000
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
-# nameservers: # use config from DHCP instead
-#   - address: 192.168.21.6
-#   - address: 192.168.20.100
-#   - address: fd83:43a4:6dab:21::6
+# we'd like use config from DHCP instead, but then we use Talos' default IPv6 servers added in 1.15, or we'd have to run DHCPv6
+nameservers:
+  - address: 192.168.21.6
+  - address: 192.168.20.100
+  - address: fd83:43a4:6dab:21::6
 #   - address: 1.1.1.1
 searchDomains:
   domains: []
