@@ -9,6 +9,7 @@ spec:
   components:
     - ../../../../components/kopiur
     - ../../../../components/auth
+    - ../../../../components/auth/backchannel
     - ../../../../components/scaler/instance
   dependsOn:
     - name: crds-ready
@@ -22,6 +23,7 @@ spec:
       OIDC_ALLOWED_GROUP_NAMESPACE: media
       OIDC_CALLBACK_PATH: /signin-oidc
       OIDC_LOGOUT_CALLBACK_PATH: /signout-callback-oidc
+      OIDC_BACKCHANNEL_LOGOUT_PATH: /logout/backchannel
       OIDC_KEY_CLIENT_ID: RADARR__AUTH__OIDCCLIENTID
       OIDC_KEY_CLIENT_SECRET: RADARR__AUTH__OIDCCLIENTSECRET
       OIDC_KEY_ISSUER_URL: RADARR__AUTH__OIDCAUTHORITY
