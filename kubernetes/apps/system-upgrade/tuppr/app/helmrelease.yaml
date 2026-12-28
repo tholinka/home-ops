@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/home-operations/charts/tuppr
       ref:
-        tag: 0.5.16
-        digest: sha256:a62140b7a64610f9240db9aae1293d26f16ce287bd929e957c7731416cba19e6
+        tag: 0.5.18
+        digest: sha256:c91e9e2db3631bb853aad2ec13b48c918b4c71203e7aa9e547510627d0f97b25
   values:
     replicaCount: 2
     silences:
