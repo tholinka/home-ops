@@ -22,8 +22,14 @@ params:
   user.max_user_namespaces: 11255 # User Namespaces requires this
 
   # Enable IPv6 Privacy Extensions
-  net.ipv6.conf.all.use_tempaddr: 2
-  net.ipv6.conf.default.use_tempaddr: 2
+  ## `use_tempaddr` causes Cilium's `routingMode: native` & `autoDirectNodeRoutes: true`
+  ## to race condition temp addresses vs real address
+  ## and the amount of "privacy" this gives to servers is questionable at best anyway
+  ## so instead, use RFC 7217, which makes the "real" address boot-time random,
+  ## instead of using outgoing per-day random addresses
+  ## or leaking the server's mac address in the "real" address
+  net.ipv6.conf.all.addr_gen_mode: 3
+  net.ipv6.conf.default.addr_gen_mode: 3
 
   # ignore router adverts so we don't get an ip we don't need
   # multus will handle it on the pods that need it
