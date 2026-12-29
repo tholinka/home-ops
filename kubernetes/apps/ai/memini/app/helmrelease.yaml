@@ -73,6 +73,9 @@ spec:
     route:
       main:
         enabled: true
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            conditions: ['[STATUS] == 401']
         hostnames:
           - '{{ .Release.Name }}.tholinka.dev'
         parentRefs:

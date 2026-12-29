@@ -28,9 +28,19 @@ spec:
           labels:
             severity: critical
 
-        - alert: GatusInternalExposed
+        - alert: GatusInternalDown
           expr: |
             gatus_results_endpoint_success{group="internal"} == 0
+          for: 5m
+          annotations:
+            summary: >-
+              The {{ $labels.name }} endpoint is down internally
+          labels:
+            severity: critical
+
+        - alert: GatusInternalExposed
+          expr: |
+            gatus_results_endpoint_success{group="guarded"} == 0
           for: 5m
           annotations:
             summary: >-
