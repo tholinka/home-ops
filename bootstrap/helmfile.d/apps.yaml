@@ -3,7 +3,7 @@
 
 helmDefaults:
   cleanupOnFail: true
-  forceConflicts: true
+  serverSide: 'false' # we do not want owner information recorded, so that it fully mirrors flux
   wait: true
   waitForJobs: true
 
