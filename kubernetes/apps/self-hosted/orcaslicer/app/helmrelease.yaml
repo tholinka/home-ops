@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/linuxserver/orcaslicer
-              tag: 2.5.5@sha256:b1a592bfb9a52bca6b5d7bbe01ee6c57531f0a5840bed88d967559f67472e159
+              tag: 2.5.5@sha256:85b8e12bc4ee89e4a6bf39dfb6f336586e9a9f06eb1bfddc22d907cc9ed47066
             env:
               DRINODE: /dev/dri/renderD128
               GTK_THEME: Adwaita:dark # segfaults if no theme is set
