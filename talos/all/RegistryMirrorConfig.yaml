@@ -1,0 +1,6 @@
+---
+apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: '*'
+endpoints:
+  - url: http://127.0.0.1:30020

@@ -14,7 +14,11 @@ spec:
         tag: 0.8.3
         digest: sha256:a1b0c2ba42915dea9985c113aa867e1991f01aef2bfc7d24b85f8d4c5e2aab79
   values:
+    service:
+      registry:
+        nodePort: 30020
     serviceMonitor:
       enabled: true
     spegel:
+      containerdMirrorAdd: false
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts

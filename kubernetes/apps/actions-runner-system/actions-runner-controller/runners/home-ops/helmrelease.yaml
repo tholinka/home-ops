@@ -38,26 +38,26 @@ spec:
             env:
               - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
                 value: 'false'
-              - name: NODE
-                valueFrom:
-                  fieldRef:
-                    fieldPath: status.hostIP
+              - name: IMAGE_SERVICE_ENDPOINT
+                value: unix:///run/containerd/containerd.sock
             volumeMounts:
-              - mountPath: /var/run/secrets/talos.dev
-                name: talos
-                readOnly: true
-              - mountPath: /opt/talosctl
-                name: talosctl
+              - mountPath: /run/containerd/containerd.sock
+                name: containerd
+              - mountPath: /opt/crictl
+                name: crictl
                 readOnly: true
         securityContext:
           fsGroup: 1001
           fsGroupChangePolicy: OnRootMismatch
+          supplementalGroups:
+            - 0
         serviceAccountName: *name
         volumes:
-          - name: talos
-            secret:
-              secretName: *name
-          - name: talosctl
+          - name: containerd
+            hostPath:
+              path: /run/containerd/containerd.sock
+              type: Socket
+          - name: crictl
             image:
-              reference: ghcr.io/siderolabs/talosctl:${TALOSCTL_VERSION}
+              reference: mirror.gcr.io/rancher/hardened-crictl:${CRICTL_VERSION}
               pullPolicy: IfNotPresent

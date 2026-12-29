@@ -79,7 +79,7 @@ jobs:
       - name: Pull Image
         env:
           IMAGE: ${{ matrix.image }}
-        run: /opt/talosctl/talosctl --nodes "$NODE" image pull "$IMAGE"
+        run: /opt/crictl/usr/local/bin/crictl pull "$IMAGE"
 
   success:
     if: ${{ !cancelled() }}

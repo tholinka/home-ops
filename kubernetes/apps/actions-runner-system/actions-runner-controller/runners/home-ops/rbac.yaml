@@ -18,11 +18,3 @@ subjects:
   - kind: ServiceAccount
     name: home-ops-runner
     namespace: actions-runner-system
----
-# yaml-language-server: $schema=https://schemas.tholinka.dev/talos.dev/serviceaccount_v1alpha1.json
-apiVersion: talos.dev/v1alpha1
-kind: ServiceAccount
-metadata:
-  name: home-ops-runner
-spec:
-  roles: [os:admin]

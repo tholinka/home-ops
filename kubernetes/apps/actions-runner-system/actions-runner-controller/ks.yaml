@@ -26,8 +26,8 @@ spec:
   path: ./kubernetes/apps/actions-runner-system/actions-runner-controller/runners
   postBuild:
     substitute:
-      # renovate: datasource=custom.talos-factory depName=siderolabs/talos
-      TALOSCTL_VERSION: v1.15.0
+      # renovate: datasource=docker depName=mirror.gcr.io/rancher/hardened-crictl
+      CRICTL_VERSION: v1.38.0-build20261218
   prune: true
   sourceRef:
     kind: ExternalArtifact
