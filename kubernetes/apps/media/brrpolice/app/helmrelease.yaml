@@ -22,15 +22,17 @@ spec:
       name: *app
       valuesKey: QBITTORRENT_URL
   values:
+    controller:
+      type: statefulset
+      updateStrategy: Recreate
     config:
       qbittorrent:
-        base_url: 'unused'
+        base_url: unused
+        ban_list_mode: exclusive
     podSecurityContext:
       runAsUser: 1000
       runAsGroup: 1000
       fsGroup: 1000
-    persistence:
-      existingClaim: *app
     monitoring:
       serviceMonitor:
         enabled: true

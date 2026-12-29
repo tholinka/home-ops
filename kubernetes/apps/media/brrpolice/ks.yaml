@@ -7,7 +7,6 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/kopiur
     - ../../../../components/scaler/instance
   dependsOn:
     - name: crds-ready
