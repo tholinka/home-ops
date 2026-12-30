@@ -20,51 +20,6 @@ spec:
         target:
           kind: CephCluster
   values:
-    monitoring:
-      enabled: true
-      createPrometheusRules: true
-      prometheusRuleOverrides:
-        CephNodeInconsistentMTU:
-          # the default, but with pikvm ignored in
-          expr: |
-            node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0) ==
-            scalar(
-              max by (device) (
-                node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0)
-              ) !=
-              quantile by (device) (
-                0.5, node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0)
-              )
-            )
-            or
-            node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0) ==
-            scalar(
-              min by (device) (node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0)) !=
-              quantile by (device) (0.5, node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0))
-            )
-        CephPGImbalance:
-          disabled: true
-        CephNodeNetworkPacketDrops:
-          disabled: true
-        CephPoolGrowthWarning:
-          # the default doesn't consider the `pod` label, which leads to a `duplicate time series on the left side of` error
-          # can probably be removed after the bad time series have been gone for 2 days
-          expr: (predict_linear(ceph_pool_percent_used[2d], 3600 * 24 * 5) * on(cluster,pool_id,instance,pod) group_right() ceph_pool_metadata) >= 95
-    toolbox:
-      enabled: true
-    route:
-      dashboard:
-        annotations:
-          gethomepage.dev/enabled: 'true'
-          gethomepage.dev/group: Infrastructure
-          gethomepage.dev/name: Rook Ceph
-          gethomepage.dev/icon: rook.svg
-          gethomepage.dev/pod-selector: app.kubernetes.io/name=ceph-mgr
-        host:
-          name: rook.tholinka.dev
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
     cephClusterSpec:
       cephConfig:
         global: # all values must be string
@@ -116,35 +71,151 @@ spec:
         config:
           encryptedDevice: 'true'
           osdsPerDevice: '1'
+    monitoring:
+      enabled: true
+      createPrometheusRules: true
+      prometheusRuleOverrides:
+        CephNodeInconsistentMTU:
+          # the default, but with pikvm ignored in
+          expr: |
+            node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0) ==
+            scalar(
+              max by (device) (
+                node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0)
+              ) !=
+              quantile by (device) (
+                0.5, node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0)
+              )
+            )
+            or
+            node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0) ==
+            scalar(
+              min by (device) (node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0)) !=
+              quantile by (device) (0.5, node_network_mtu_bytes * (node_network_up{device!="lo",instance!="pikvm.servers.internal:9100"} > 0))
+            )
+        CephPGImbalance:
+          disabled: true
+        CephNodeNetworkPacketDrops:
+          disabled: true
+        CephPoolGrowthWarning:
+          # the default doesn't consider the `pod` label, which leads to a `duplicate time series on the left side of` error
+          # can probably be removed after the bad time series have been gone for 2 days
+          expr: (predict_linear(ceph_pool_percent_used[2d], 3600 * 24 * 5) * on(cluster,pool_id,instance,pod) group_right() ceph_pool_metadata) >= 95
+    toolbox:
+      enabled: true
+    route:
+      dashboard:
+        annotations:
+          gethomepage.dev/enabled: 'true'
+          gethomepage.dev/group: Infrastructure
+          gethomepage.dev/name: Rook Ceph
+          gethomepage.dev/icon: rook.svg
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=ceph-mgr
+        host:
+          name: rook.tholinka.dev
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
     cephBlockPools:
       - name: ceph-blockpool
         spec:
           failureDomain: host
           replicated:
             size: 3
-          enableRBDStats: true
         storageClass:
           enabled: true
           name: ceph-block
           isDefault: true
-          reclaimPolicy: Delete
-          allowVolumeExpansion: true
-          volumeBindingMode: Immediate
           mountOptions: [discard]
           parameters:
-            compression_mode: aggressive
             compression_algorithm: zstd
-            imageFormat: '2'
-            imageFeatures: layering,fast-diff,object-map,deep-flatten,exclusive-lock
-            csi.storage.k8s.io/provisioner-secret-name: rook-csi-rbd-provisioner
-            csi.storage.k8s.io/provisioner-secret-namespace: '{{ .Release.Namespace }}'
+            compression_mode: aggressive
             csi.storage.k8s.io/controller-expand-secret-name: rook-csi-rbd-provisioner
             csi.storage.k8s.io/controller-expand-secret-namespace: '{{ .Release.Namespace }}'
+            csi.storage.k8s.io/controller-publish-secret-name: rook-csi-rbd-provisioner
+            csi.storage.k8s.io/controller-publish-secret-namespace: '{{ .Release.Namespace }}'
             csi.storage.k8s.io/node-stage-secret-name: rook-csi-rbd-node
             csi.storage.k8s.io/node-stage-secret-namespace: '{{ .Release.Namespace }}'
-            csi.storage.k8s.io/fstype: ext4
+            csi.storage.k8s.io/provisioner-secret-name: rook-csi-rbd-provisioner
+            csi.storage.k8s.io/provisioner-secret-namespace: '{{ .Release.Namespace }}'
+            imageFeatures: deep-flatten,exclusive-lock,fast-diff,layering,object-map
     cephBlockPoolsVolumeSnapshotClass:
       enabled: true
       name: csi-ceph-blockpool
-    cephFileSystems: []
-    cephObjectStores: []
+      isDefault: true
+    cephFileSystems:
+      - name: ceph-filesystem
+        spec:
+          metadataPool:
+            replicated:
+              size: 3
+          dataPools:
+            - name: data0
+              failureDomain: host
+              replicated:
+                size: 3
+          metadataServer:
+            activeCount: 1
+            activeStandby: true
+            placement:
+              topologySpreadConstraints:
+                - maxSkew: 1
+                  topologyKey: kubernetes.io/hostname
+                  whenUnsatisfiable: DoNotSchedule
+                  labelSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: ceph-mds
+                      app.kubernetes.io/part-of: ceph-filesystem
+            priorityClassName: system-cluster-critical
+            resources:
+              requests:
+                cpu: 100m
+                memory: 1Gi
+              limits:
+                memory: 4Gi
+        storageClass:
+          enabled: true
+          name: ceph-filesystem
+          parameters:
+            csi.storage.k8s.io/controller-expand-secret-name: rook-csi-cephfs-provisioner
+            csi.storage.k8s.io/controller-expand-secret-namespace: '{{ .Release.Namespace }}'
+            csi.storage.k8s.io/controller-publish-secret-name: rook-csi-cephfs-provisioner
+            csi.storage.k8s.io/controller-publish-secret-namespace: '{{ .Release.Namespace }}'
+            csi.storage.k8s.io/node-stage-secret-name: rook-csi-cephfs-node
+            csi.storage.k8s.io/node-stage-secret-namespace: '{{ .Release.Namespace }}'
+            csi.storage.k8s.io/provisioner-secret-name: rook-csi-cephfs-provisioner
+            csi.storage.k8s.io/provisioner-secret-namespace: '{{ .Release.Namespace }}'
+    cephFileSystemVolumeSnapshotClass:
+      enabled: true
+      name: csi-ceph-filesystem
+      isDefault: false
+    cephObjectStores:
+      - name: ceph-objectstore
+        spec:
+          defaultRealm: true
+          metadataPool:
+            failureDomain: host
+            replicated:
+              size: 3
+          dataPool:
+            failureDomain: host
+            replicated:
+              size: 3
+            parameters:
+              bulk: 'true'
+            quotas:
+              maxSize: 100Gi
+          preservePoolsOnDelete: true
+          gateway:
+            port: 80
+            resources:
+              requests:
+                cpu: 100m
+                memory: 1Gi
+              limits:
+                memory: 2Gi
+            instances: 2
+            priorityClassName: system-cluster-critical
+        storageClass:
+          enabled: true
+          name: ceph-bucket
