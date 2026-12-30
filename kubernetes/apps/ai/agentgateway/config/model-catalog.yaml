@@ -8,6 +8,19 @@ data:
   catalog.json: |
     {
       "providers": {
+        "gcp.gemini": {
+          "models": {
+            "gemini-helium": {
+              "name": "Gemini Helium",
+              "endpoints": ["/chat/completions"],
+              "capabilities": {
+                "reasoning": true,
+                "structuredOutput": true,
+                "toolCall": true
+              }
+            }
+          }
+        },
         "openai": {
           "models": {
             "~luna-latest": {

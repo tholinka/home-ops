@@ -5,8 +5,10 @@ kind: Kustomization
 namespace: ai
 resources:
   - ./agentgateway/ks.yaml
+  - ./cliproxyapi/ks.yaml
   - ./memini/ks.yaml
   - ./toolhive/ks.yaml
   - ./unifi-mcp/ks.yaml
 components:
   - ../../components/common
+  - ../../components/kopiur/namespace

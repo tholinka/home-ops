@@ -3,6 +3,26 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
+  name: gemini-gemini-helium-low
+spec:
+  match:
+    model: gemini/helium:low
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: agentgateway-llm
+      sectionName: models
+  virtualModel:
+    failover:
+      targets:
+        - modelRef:
+            name: google-gemini-helium-low
+          priority: 0
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaymodel_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
   name: gpt-luna-latest
 spec:
   match:
