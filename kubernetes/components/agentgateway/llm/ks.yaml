@@ -13,8 +13,8 @@ spec:
   postBuild:
     substitute:
       APP: ${APP}
-      AGENTGATEWAY_ENDPOINTS: '${AGENTGATEWAY_ENDPOINTS:=["/v1/chat/completions", "/v1/responses", "/v1/embeddings"]}'
-      AGENTGATEWAY_EXPR: '${AGENTGATEWAY_EXPR:=true}'
+      AGENTGATEWAY_ENDPOINTS: ${q:='}${AGENTGATEWAY_ENDPOINTS:=["/v1/chat/completions", "/v1/responses", "/v1/embeddings"]}${q:='}
+      AGENTGATEWAY_EXPR: ${q:='}${AGENTGATEWAY_EXPR:=true}${q:='}
   prune: true
   retryInterval: 2m
   sourceRef:

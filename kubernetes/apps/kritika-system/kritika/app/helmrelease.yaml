@@ -18,6 +18,7 @@ spec:
     deploymentAnnotations:
       reloader.stakater.com/auto: 'true'
     podLabels:
+      agentgateway.netpol.tholinka.dev/llm: 'true'
       egress.gateway.netpol.tholinka.dev/internal: 'true'
       ingress.gateway.netpol.tholinka.dev/external: 'true'
       metrics.netpol.tholinka.dev/scrape: 'true'
@@ -40,8 +41,8 @@ spec:
           rolesClaim: groups
           roleMappingExpr: "'admin' in roles ? 'admin' : ''"
       review:
-        model: &luna openai/~luna-latest
-        fallback: &haiku openrouter/~anthropic/claude-haiku-latest
+        model: &luna agentgateway/gpt/luna-latest
+        fallback: &haiku agentgateway/anthropic/claude-haiku-latest:floor
         effort: xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
@@ -49,7 +50,7 @@ spec:
         fallback: *luna
         effort: low
       embedding:
-        model: openrouter/qwen/qwen3-embedding-8b:floor
+        model: agentgateway/qwen/qwen3-embedding-8b:floor
         dims: 3072 # nearest Matryoshka to 4096, but kritika maxes out at 4000
       apps:
         github:
@@ -61,17 +62,13 @@ spec:
           webhookSecret:
             env: KRITIKA_GITHUB_WEBHOOK_SECRET
       providers:
-        openai:
+        agentgateway:
           type: openai
-          api: responses
+          baseUrl: http://agentgateway.ai.svc.cluster.local:8080/v1
           apiKey:
-            env: KRITIKA_OPENAI_API_KEY
+            env: KRITIKA_AGENTGATEWAY_API_KEY
           pricing:
-            ~luna-latest: { input: 0.1, output: 0.5, cacheRead: 0.01 }
-        openrouter:
-          type: openrouter
-          apiKey:
-            env: KRITIKA_OPENROUTER_API_KEY
+            gpt/luna-latest: { input: 0.05, output: 0.25, cacheRead: 0.005 } # we use `floor` to save money
       egress:
         allow: ['*']
         deny:
@@ -87,6 +84,11 @@ spec:
           - name: release-please
             expr: 'pr.headRef.startsWith("release-please--")'
     env:
+      KRITIKA_AGENTGATEWAY_API_KEY:
+        valueFrom:
+          secretKeyRef:
+            name: '${APP}-agentgateway'
+            key: API_KEY
       KRITIKA_OIDC_CLIENT_ID:
         valueFrom:
           secretKeyRef:

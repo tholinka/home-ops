@@ -24,6 +24,7 @@ metadata:
 spec:
   interval: 1h
   components:
+    - ../../../../components/agentgateway/llm
     - ../../../../components/auth
     - ../../../../components/cnpg/app
     - ../../../../components/dual-stack

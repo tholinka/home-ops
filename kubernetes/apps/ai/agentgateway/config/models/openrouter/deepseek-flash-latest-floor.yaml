@@ -3,10 +3,10 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: openrouter-qwen3-embedding-8b
+  name: openrouter-deepseek-flash-latest-floor
 spec:
   match:
-    model: openrouter/qwen3-embedding-8b
+    model: openrouter/deepseek-flash-latest:floor
   visibility: Internal
   parentRefs:
     - group: gateway.networking.k8s.io
@@ -18,8 +18,6 @@ spec:
       secretRef:
         name: agentgateway-openrouter
     transformations:
-      - expression: '"qwen/" + llmRequest.model.stripPrefix("openrouter/") + ":floor"'
+      - expression: '"~deepseek/" + llmRequest.model.stripPrefix("openrouter/")'
         field: model
-      - expression: 'has(llmRequest.service_tier) ? llmRequest.service_tier : "flex"'
-        field: service_tier
   provider: Openrouter

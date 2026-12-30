@@ -31,14 +31,24 @@ spec:
                     name: '${APP}-postgres'
                     key: url
 
-              MEMINI_EMBED_BASE_URL: https://openrouter.ai/api/v1
+              MEMINI_EMBED_BASE_URL: http://agentgateway.ai.svc.cluster.local:8080/v1
               MEMINI_EMBED_MODEL: qwen/qwen3-embedding-8b:floor
+              MEMINI_EMBED_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: '${APP}-agentgateway'
+                    key: API_KEY
               MEMINI_EMBED_DIMS: '4096'
               MEMINI_EMBED_QUERY_PREFIX: "Instruct: Retrieve relevant memories for the query\nQuery: "
               MEMINI_REEMBED_ON_MODEL_CHANGE: 'true'
 
-              MEMINI_LLM_BASE_URL: https://openrouter.ai/api/v1
-              MEMINI_LLM_MODEL: '~deepseek/deepseek-flash-latest'
+              MEMINI_LLM_BASE_URL: http://agentgateway.ai.svc.cluster.local:8080/v1
+              MEMINI_LLM_MODEL: deepseek/deepseek-flash-latest:floor
+              MEMINI_LLM_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: '${APP}-agentgateway'
+                    key: API_KEY
               MEMINI_LLM_EXTRA_BODY: '{"reasoning":{"enabled":false}}'
 
               MEMINI_CLIENT_DEFAULTS: '{"namespace_scope":"owner_tree"}'
@@ -55,10 +65,10 @@ spec:
 
     defaultPodOptions:
       labels:
+        agentgateway.netpol.tholinka.dev/llm: 'true'
         ingress.gateway.netpol.tholinka.dev/internal: 'true'
         metrics.netpol.tholinka.dev/scrape: 'true'
         toolhive.netpol.tholinka.dev/ingress: 'true'
-        dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (openrouter.ai)
 
     persistence:
       data:
@@ -122,13 +132,8 @@ spec:
             app.kubernetes.io/instance: *app
         enableDefaultDeny:
           ingress: true # envoy-internal, vmagent, and toolhive ingress are granted via clusterwide netpols
-        egress: # postgres and l7 dns are granted via clusterwide netpols
-          - toFQDNs: # openrouter embeddings
-              - matchName: openrouter.ai
-            toPorts:
-              - ports:
-                  - port: '443'
-                    protocol: TCP
+          egress: true # postgres, agentgateway, and dns are granted via clusterwide netpols
+        ingress: [{}]
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore
@@ -140,8 +145,6 @@ spec:
           template:
             data:
               MEMINI_API_KEY: '{{ .MEMINI_API_KEY }}'
-              MEMINI_EMBED_API_KEY: '{{ .MEMINI_OPENROUTER_API_KEY }}'
-              MEMINI_LLM_API_KEY: '{{ .MEMINI_OPENROUTER_API_KEY }}'
         dataFrom:
           - extract:
               key: *app

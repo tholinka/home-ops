@@ -7,6 +7,7 @@ metadata:
 spec:
   interval: 1h
   components:
+    - ../../../../components/agentgateway/llm
     - ../../../../components/auth/ext
     - ../../../../components/cnpg/app
     - ../../../../components/toolhive/auth
@@ -19,6 +20,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      AGENTGATEWAY_ENDPOINTS: '["/v1/chat/completions"]'
       DATABASE_CLUSTER: nobackup
       MCP_URL: http://kguardian-llm-bridge.kguardian.svc.cluster.local:8080/mcp
       MCP_AUTH_SECRET_KEY: KGUARDIAN_MCP_API_KEY

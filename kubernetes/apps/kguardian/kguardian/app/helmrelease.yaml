@@ -18,8 +18,8 @@ spec:
       enabled: true
       provider: openai
       secret: &secret kguardian-secret
-      baseUrl: https://openrouter.ai/api/v1
-      model: ~deepseek/deepseek-flash-latest
+      baseUrl: http://agentgateway.ai.svc.cluster.local:8080/v1
+      model: deepseek/deepseek-flash-latest
       mcp:
         enabled: true
         auth:
@@ -109,6 +109,7 @@ spec:
                 template:
                   metadata:
                     labels:
+                      agentgateway.netpol.tholinka.dev/llm: 'true'
                       toolhive.netpol.tholinka.dev/ingress: 'true'
           - target: # implements components/dual-stack
               version: v1

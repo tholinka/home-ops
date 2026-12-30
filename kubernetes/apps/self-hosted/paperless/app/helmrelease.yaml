@@ -80,8 +80,13 @@ spec:
               # Configure AI
               PAPERLESS_AI_ENABLED: 'true'
               PAPERLESS_AI_LLM_BACKEND: openai-like
-              PAPERLESS_AI_LLM_ENDPOINT: https://openrouter.ai/api/v1
-              PAPERLESS_AI_LLM_MODEL: '~deepseek/deepseek-flash-latest'
+              PAPERLESS_AI_LLM_ENDPOINT: http://agentgateway.ai.svc.cluster.local:8080/v1
+              PAPERLESS_AI_LLM_MODEL: deepseek/deepseek-flash-latest
+              PAPERLESS_AI_LLM_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: '${APP}-agentgateway'
+                    key: API_KEY
               PAPERLESS_AI_LLM_EXTRA_PARAMS: '{"extra_body": {"reasoning": {"enabled": false}}}'
               PAPERLESS_AI_LLM_EMBEDDING_BACKEND: openai-like
               PAPERLESS_AI_LLM_EMBEDDING_MODEL: qwen/qwen3-embedding-8b:floor
@@ -136,11 +141,11 @@ spec:
 
     defaultPodOptions:
       labels:
+        agentgateway.netpol.tholinka.dev/llm: 'true'
         postgres.netpol.tholinka.dev/cluster: 'true'
         ingress.gateway.netpol.tholinka.dev/internal: 'true'
         egress.gateway.netpol.tholinka.dev/internal: 'true' # pocket-id oidc via auth.tholinka.dev
         homepage.netpol.tholinka.dev/ingress: 'true' # homepage widget
-        dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (openrouter.ai)
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
@@ -213,13 +218,8 @@ spec:
             app.kubernetes.io/instance: *app
         enableDefaultDeny:
           ingress: true # envoy-internal and homepage ingress are granted via clusterwide netpols
-        egress: # postgres, dragonfly, envoy-internal, and l7 dns are granted via clusterwide netpols
-          - toFQDNs: # paperless-ai llm and embeddings
-              - matchName: openrouter.ai
-            toPorts:
-              - ports:
-                  - port: '443'
-                    protocol: TCP
+          egress: true # postgres, dragonfly, envoy-internal, agentgateway, and dns are granted via clusterwide netpols
+        ingress: [{}]
 
     defaultExternalSecretStoreRef:
       kind: ClusterSecretStore
@@ -234,7 +234,6 @@ spec:
               PAPERLESS_ADMIN_USER: '{{ .PAPERLESS_ADMIN_USER }}'
               PAPERLESS_ADMIN_PASSWORD: '{{ .PAPERLESS_ADMIN_PASSWORD }}'
               PAPERLESS_SECRET_KEY: '{{ .PAPERLESS_SECRET_KEY }}'
-              PAPERLESS_AI_LLM_API_KEY: '{{ .PAPERLESS_OPENROUTER_API_KEY }}'
               PAPERLESS_SOCIALACCOUNT_PROVIDERS: >
                 {
                   "openid_connect": {

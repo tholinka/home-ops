@@ -7,6 +7,7 @@ metadata:
 spec:
   interval: 1h
   components:
+    - ../../../../components/agentgateway/llm
     - ../../../../components/kopiur
     - ../../../../components/scaler/instance
     - ../../../../components/cnpg/app

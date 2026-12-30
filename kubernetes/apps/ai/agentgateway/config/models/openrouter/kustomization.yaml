@@ -3,8 +3,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ./claude-haiku-latest.yaml
+  - ./claude-haiku-latest-floor.yaml
   - ./deepseek-flash-latest.yaml
+  - ./deepseek-flash-latest-floor.yaml
   - ./externalsecret.yaml
   - ./luna-latest.yaml
-  - ./qwen3-embedding-8b.yaml
+  - ./qwen3-embedding-8b-floor.yaml

@@ -3,10 +3,10 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: openrouter-claude-haiku-latest
+  name: openrouter-claude-haiku-latest-floor
 spec:
   match:
-    model: openrouter/claude-haiku-latest
+    model: openrouter/claude-haiku-latest:floor
   visibility: Internal
   parentRefs:
     - group: gateway.networking.k8s.io

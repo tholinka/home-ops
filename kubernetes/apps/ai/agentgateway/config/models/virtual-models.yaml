@@ -26,10 +26,10 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: anthropic-claude-haiku-latest
+  name: anthropic-claude-haiku-latest-floor
 spec:
   match:
-    model: anthropic/claude-haiku-latest
+    model: anthropic/claude-haiku-latest:floor
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
@@ -39,7 +39,7 @@ spec:
     failover:
       targets:
         - modelRef:
-            name: openrouter-claude-haiku-latest
+            name: openrouter-claude-haiku-latest-floor
           priority: 0
 ---
 # yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaymodel_v1alpha1.json
@@ -66,10 +66,10 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: qwen-qwen3-embedding-8b
+  name: deepseek-deepseek-flash-latest-floor
 spec:
   match:
-    model: qwen/qwen3-embedding-8b
+    model: deepseek/deepseek-flash-latest:floor
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
@@ -79,5 +79,25 @@ spec:
     failover:
       targets:
         - modelRef:
-            name: openrouter-qwen3-embedding-8b
+            name: openrouter-deepseek-flash-latest-floor
+          priority: 0
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaymodel_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
+  name: qwen-qwen3-embedding-8b-floor
+spec:
+  match:
+    model: qwen/qwen3-embedding-8b:floor
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: agentgateway-llm
+      sectionName: models
+  virtualModel:
+    failover:
+      targets:
+        - modelRef:
+            name: openrouter-qwen3-embedding-8b-floor
           priority: 0
