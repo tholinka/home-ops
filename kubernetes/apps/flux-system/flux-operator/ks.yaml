@@ -38,3 +38,25 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: flux-operator
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-operator-mcp
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/toolhive
+  dependsOn:
+    - name: flux-operator
+  path: ./kubernetes/apps/flux-system/flux-operator/mcp
+  postBuild:
+    substitute:
+      APP: flux
+      MCP_URL: http://flux-operator-mcp.flux-system.svc.cluster.local:9090/mcp
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: flux-operator
+  targetNamespace: flux-system

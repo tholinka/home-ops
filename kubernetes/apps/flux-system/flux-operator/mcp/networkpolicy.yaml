@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: flux-operator-mcp
+spec:
+  enableDefaultDeny:
+    ingress: true # toolhive ingress is granted via clusterwide netpol
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: flux-operator-mcp
+      app.kubernetes.io/instance: flux-operator-mcp
+  egress:
+    - toEntities:
+        - kube-apiserver

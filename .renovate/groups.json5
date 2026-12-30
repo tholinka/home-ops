@@ -26,7 +26,7 @@
 			group: {
 				commitMessageTopic: "{{{groupName}}} group",
 			},
-			minimumGroupSize: 2,
+			minimumGroupSize: 3,
 		},
 		{
 			description: "Rook-Ceph Group",
