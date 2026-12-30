@@ -32,7 +32,7 @@ spec:
                     key: url
 
               MEMINI_EMBED_BASE_URL: https://openrouter.ai/api/v1
-              MEMINI_EMBED_MODEL: qwen/qwen3-embedding-8b
+              MEMINI_EMBED_MODEL: qwen/qwen3-embedding-8b:floor
               MEMINI_EMBED_DIMS: '4096'
               MEMINI_EMBED_QUERY_PREFIX: "Instruct: Retrieve relevant memories for the query\nQuery: "
               MEMINI_REEMBED_ON_MODEL_CHANGE: 'true'

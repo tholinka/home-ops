@@ -1,0 +1,207 @@
+---
+# yaml-language-server: $schema=https://flux.tholinka.dev/helmrelease/v2/github/home-operations/kritika/main/charts/kritika
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kritika
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/home-operations/charts/kritika
+      ref:
+        tag: 0.1.0
+        digest: sha256:20afd97562071ecb717eeeb145cd91ee0355528b1cd4c16a1bb1c1235bb17218
+  interval: 1h
+  values:
+    replicas: 2
+    deploymentAnnotations:
+      reloader.stakater.com/auto: 'true'
+    podLabels:
+      egress.gateway.netpol.tholinka.dev/internal: 'true'
+      ingress.gateway.netpol.tholinka.dev/external: 'true'
+      metrics.netpol.tholinka.dev/scrape: 'true'
+      postgres.netpol.tholinka.dev/cluster: 'true'
+    config:
+      webUrl: https://kritika.tholinka.dev
+      auth:
+        oidc:
+          name: Pocket ID
+          issuer: https://auth.tholinka.dev
+          clientId:
+            env: KRITIKA_OIDC_CLIENT_ID
+          clientSecret:
+            env: KRITIKA_OIDC_CLIENT_SECRET
+          scopes:
+            - openid
+            - profile
+            - email
+            - groups
+          rolesClaim: groups
+          roleMappingExpr: "'admin' in roles ? 'admin' : ''"
+      review:
+        model: &luna openrouter/openai/gpt-6-luna:floor # 50% cheaper, but need to remember to bump the model version
+        fallback: &haiku openrouter/~anthropic/claude-haiku-latest
+        approve: false # shares the same bot account with renovate, so it can't approve its own PR
+      confidence:
+        model: *haiku
+        fallback: *luna
+      embedding:
+        model: openrouter/qwen/qwen3-embedding-8b:floor
+        dims: 3072
+        queryPrompt: "Instruct: Given a code change, retrieve code that implements similar logic\nQuery:"
+        searchPrompt: "Instruct: Given a description of code, retrieve the code it describes\nQuery:"
+        similarFloor: 0.3
+      apps:
+        github:
+          accounts: [tholinka]
+          clientId:
+            env: KRITIKA_GITHUB_CLIENT_ID
+          privateKey:
+            env: KRITIKA_GITHUB_PRIVATE_KEY
+          webhookSecret:
+            env: KRITIKA_GITHUB_WEBHOOK_SECRET
+      providers:
+        openrouter:
+          type: openrouter
+          apiKey:
+            env: KRITIKA_OPENROUTER_API_KEY
+      egress:
+        allow: ['*']
+        deny:
+          - 10.0.0.0/8
+          - 172.16.0.0/12
+          - 192.168.0.0/16
+          - fc00::/7
+          - '*.internal'
+      trigger:
+        exclude:
+          - name: forks
+            expr: pr.fork
+          - name: release-please
+            expr: 'pr.headRef.startsWith("release-please--")'
+    env:
+      KRITIKA_OIDC_CLIENT_ID:
+        valueFrom:
+          secretKeyRef:
+            name: kritika-oidc-credentials
+            key: client_id
+      KRITIKA_OIDC_CLIENT_SECRET:
+        valueFrom:
+          secretKeyRef:
+            name: kritika-oidc-credentials
+            key: client_secret
+    envFrom:
+      - secretRef:
+          name: kritika-secret
+    database:
+      app:
+        existingSecret: kritika-postgres-app
+        key: url
+        role: kritika_app
+      owner:
+        existingSecret: kritika-postgres
+        key: url
+    volumes:
+      - name: postgres-certs
+        csi:
+          driver: csi.cert-manager.io
+          readOnly: true
+          volumeAttributes:
+            csi.cert-manager.io/issuer-name: postgres-cluster-client-ca
+            csi.cert-manager.io/issuer-kind: ClusterIssuer
+            csi.cert-manager.io/key-algorithm: ECDSA
+            csi.cert-manager.io/key-size: '384'
+            csi.cert-manager.io/key-encoding: PKCS8
+            csi.cert-manager.io/key-usages: client auth
+            csi.cert-manager.io/common-name: kritika
+            csi.cert-manager.io/dns-names: $${POD_NAME}.$${POD_NAMESPACE}.svc.cluster.local
+            csi.cert-manager.io/fs-group: '65532'
+      - name: postgres-app-certs
+        csi:
+          driver: csi.cert-manager.io
+          readOnly: true
+          volumeAttributes:
+            csi.cert-manager.io/issuer-name: postgres-cluster-client-ca
+            csi.cert-manager.io/issuer-kind: ClusterIssuer
+            csi.cert-manager.io/key-algorithm: ECDSA
+            csi.cert-manager.io/key-size: '384'
+            csi.cert-manager.io/key-encoding: PKCS8
+            csi.cert-manager.io/key-usages: client auth
+            csi.cert-manager.io/common-name: kritika_app
+            csi.cert-manager.io/dns-names: $${POD_NAME}.$${POD_NAMESPACE}.svc.cluster.local
+            csi.cert-manager.io/fs-group: '65532'
+    volumeMounts:
+      - name: postgres-certs
+        mountPath: /var/run/secrets/postgresql
+        readOnly: true
+      - name: postgres-app-certs
+        mountPath: /var/run/secrets/postgresql-app
+        readOnly: true
+    gatewayCache:
+      enabled: true
+      storage:
+        type: s3
+        endpoint: http://rook-ceph-rgw-ceph-objectstore.rook-ceph.svc
+        region: us-east-1
+        bucket: kritika-cache
+        existingSecret: kritika-cache
+    runner:
+      podTemplate:
+        metadata:
+          labels:
+            dns.netpol.tholinka.dev/egress: 'false'
+        spec:
+          resources:
+            requests:
+              cpu: 10m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+    httpRoute:
+      enabled: true
+      annotations:
+        gatus.home-operations.com/endpoint: |-
+          path: /api/v1/meta
+        gethomepage.dev/enabled: 'true'
+        gethomepage.dev/group: Tools
+        gethomepage.dev/name: Kritika
+        gethomepage.dev/icon: mdi-code-tags-check
+      parentRefs:
+        - name: envoy-external
+          namespace: network
+      hostnames:
+        - kritika.tholinka.dev
+    monitoring:
+      dashboards:
+        enabled: true
+        grafanaOperator:
+          enabled: true
+          matchLabels:
+            dashboards: grafana
+      prometheusRule:
+        enabled: true
+      serviceMonitor:
+        enabled: true
+    networkPolicy:
+      type: cilium
+      extraEgress:
+        # RGW's Service sends port 80 to 8080 on its pods, and policies match the pod's port
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: rook-ceph
+              podSelector:
+                matchLabels:
+                  rook_object_store: ceph-objectstore
+          ports:
+            - port: 8080
+              protocol: TCP
+      postgres:
+        namespace: database
+        podSelector:
+          cnpg.io/cluster: postgres-cluster
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi

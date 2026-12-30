@@ -84,7 +84,7 @@ spec:
               PAPERLESS_AI_LLM_MODEL: '~deepseek/deepseek-flash-latest'
               PAPERLESS_AI_LLM_EXTRA_PARAMS: '{"extra_body": {"reasoning": {"enabled": false}}}'
               PAPERLESS_AI_LLM_EMBEDDING_BACKEND: openai-like
-              PAPERLESS_AI_LLM_EMBEDDING_MODEL: qwen/qwen3-embedding-8b
+              PAPERLESS_AI_LLM_EMBEDDING_MODEL: qwen/qwen3-embedding-8b:floor
             envFrom:
               - externalSecretRef:
                   identifier: env

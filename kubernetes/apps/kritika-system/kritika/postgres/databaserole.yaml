@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: postgres-cluster-kritika-app
+spec:
+  cluster:
+    name: postgres-cluster
+  name: kritika_app
+  comment: 'kritika application role'
+  login: true
+  superuser: false
+  bypassrls: false
+  databaseRoleReclaimPolicy: delete
+  disablePassword: true

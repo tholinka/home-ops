@@ -1,0 +1,58 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kritika-postgres
+spec:
+  interval: 1h
+  dependsOn:
+    - name: cnpg-crds
+      namespace: &namespace database
+  path: ./kubernetes/apps/kritika-system/kritika/postgres
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: kritika
+  targetNamespace: *namespace
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app kritika
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/auth
+    - ../../../../components/cnpg/app
+    - ../../../../components/dual-stack
+  dependsOn:
+    - name: crds-ready
+      namespace: flux-system
+    - name: postgres-cluster
+      namespace: database
+  path: ./kubernetes/apps/kritika-system/kritika/app
+  postBuild:
+    substitute:
+      APP: *app
+      DATABASE_EXTENSIONS: |
+        [
+          { name: vector },
+          { name: vchord }
+        ]
+      DATABASE_PERMISSIONS: |
+        {
+          connect: [
+            { name: kritika_app, type: grant }
+          ]
+        }
+      OIDC_NAME: Kritika
+      OIDC_CALLBACK_PATH: /auth/callback/oidc
+      OIDC_LOGO_URL: https://api.iconify.design/mdi/code-tags-check.svg
+      OIDC_DARK_LOGO_URL: https://api.iconify.design/mdi/code-tags-check.svg?color=%23ffffff
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: *app
+  targetNamespace: kritika-system

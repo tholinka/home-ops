@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://kritika.home-operations.com/kritika.schema.json
+context:
+  - path: AGENTS.md
+    description: Repository layout, Flux app discovery, namespaces, and Talos node inventory
+skills:
+  scope:
+    acceptance-checks:
+      load: true
+    flate:
+      load: true
+    reviewing-pull-requests:
+      load: true
+tools:
+  # renovate: datasource=github-releases depName=home-operations/flate
+  aqua:home-operations/flate: v0.8.3
