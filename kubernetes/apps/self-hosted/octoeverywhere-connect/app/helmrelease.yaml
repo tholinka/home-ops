@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: mirror.gcr.io/octoeverywhere/octoeverywhere
-              tag: 5.4.1@sha256:a16ac83d48167eb099a64c5ff7b35da7477f87e58888daa56384fe7f4a31b468
+              tag: 5.5.2@sha256:751284c9dccbf18fba5269f907b013da3daccf0a187f503e7dff0a5c489eccec
             env:
               COMPANION_MODE: klipper
               PRINTER_IP: cc.3dprinter.iot.internal
