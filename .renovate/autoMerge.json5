@@ -12,6 +12,7 @@
 				"/home-operations/",
 				"/linuxserver/",
 				"ghcr.io/cloudnative-pg/postgresql",
+				"ghcr.io/cloudnative-pg/pgvector",
 			],
 			ignoreTests: false,
 		},
