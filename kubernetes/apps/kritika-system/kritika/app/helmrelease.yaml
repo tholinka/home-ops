@@ -3,7 +3,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: kritika
+  name: &app kritika
 spec:
   chart:
     kind: OCIRepository
@@ -40,18 +40,17 @@ spec:
           rolesClaim: groups
           roleMappingExpr: "'admin' in roles ? 'admin' : ''"
       review:
-        model: &luna openrouter/openai/gpt-6-luna:floor # 50% cheaper, but need to remember to bump the model version
+        model: &luna openai/~luna-latest
         fallback: &haiku openrouter/~anthropic/claude-haiku-latest
+        effort: xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
         model: *haiku
         fallback: *luna
+        effort: low
       embedding:
         model: openrouter/qwen/qwen3-embedding-8b:floor
-        dims: 3072
-        queryPrompt: "Instruct: Given a code change, retrieve code that implements similar logic\nQuery:"
-        searchPrompt: "Instruct: Given a description of code, retrieve the code it describes\nQuery:"
-        similarFloor: 0.3
+        dims: 3072 # nearest Matryoshka to 4096, but kritika maxes out at 4000
       apps:
         github:
           accounts: [tholinka]
@@ -62,6 +61,13 @@ spec:
           webhookSecret:
             env: KRITIKA_GITHUB_WEBHOOK_SECRET
       providers:
+        openai:
+          type: openai
+          api: responses
+          apiKey:
+            env: KRITIKA_OPENAI_API_KEY
+          pricing:
+            ~luna-latest: { input: 0.1, output: 0.5, cacheRead: 0.01 }
         openrouter:
           type: openrouter
           apiKey:
@@ -93,7 +99,7 @@ spec:
             key: client_secret
     envFrom:
       - secretRef:
-          name: kritika-secret
+          name: *app
     database:
       app:
         existingSecret: kritika-postgres-app
