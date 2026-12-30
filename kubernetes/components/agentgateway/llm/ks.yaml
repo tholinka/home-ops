@@ -1,0 +1,26 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ${APP}-agentgateway-llm
+spec:
+  dependsOn:
+    - name: agentgateway-config
+      namespace: &namespace ai
+  interval: 1h
+  path: ./kubernetes/apps/ai/agentgateway-component/llm
+  postBuild:
+    substitute:
+      APP: ${APP}
+      AGENTGATEWAY_ENDPOINTS: '${AGENTGATEWAY_ENDPOINTS:=["/v1/chat/completions", "/v1/responses", "/v1/embeddings"]}'
+      AGENTGATEWAY_EXPR: '${AGENTGATEWAY_EXPR:=true}'
+  prune: true
+  retryInterval: 2m
+  sourceRef:
+    kind: ExternalArtifact
+    name: agentgateway-component
+    namespace: *namespace
+  targetNamespace: *namespace
+  timeout: 5m
+  wait: false

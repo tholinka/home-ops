@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: agentgateway-crds
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://cr.agentgateway.dev/charts/agentgateway-crds
+      ref:
+        tag: v1.9.0
+        digest: sha256:9434b25b982b808624db6c992b7e5c76d96502d0ec172f91a3d4b7a430d6bfd1

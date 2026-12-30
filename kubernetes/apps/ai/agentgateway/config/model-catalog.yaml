@@ -1,0 +1,101 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/master/configmap-v1.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentgateway-model-catalog
+data:
+  catalog.json: |
+    {
+      "providers": {
+        "openai": {
+          "models": {
+            "~luna-latest": {
+              "name": "Luna Latest",
+              "rates": {
+                "input": "0.1",
+                "output": "0.5",
+                "cacheRead": "0.01"
+              },
+              "tiers": [
+                {
+                  "serviceTier": "flex",
+                  "rates": {
+                    "input": "0.05",
+                    "output": "0.25",
+                    "cacheRead": "0.005"
+                  }
+                }
+              ],
+              "endpoints": ["/responses", "/chat/completions"],
+              "capabilities": {
+                "reasoning": true,
+                "structuredOutput": true,
+                "toolCall": true
+              }
+            }
+          }
+        },
+        "openrouter": {
+          "models": {
+            "qwen/qwen3-embedding-8b:floor": {
+              "name": "Qwen3 Embedding 8B",
+              "rates": {
+                "input": "0.01"
+              },
+              "limits": {
+                "context": 32768,
+                "input": 32768
+              },
+              "modalities": {
+                "input": ["text"],
+                "output": ["embedding"]
+              },
+              "endpoints": ["/embeddings"]
+            },
+            "~deepseek/deepseek-flash-latest": {
+              "name": "DeepSeek Flash Latest",
+              "endpoints": ["/chat/completions"],
+              "capabilities": {
+                "reasoning": true,
+                "structuredOutput": true,
+                "toolCall": true
+              }
+            },
+            "~anthropic/claude-haiku-latest": {
+              "name": "Claude Haiku Latest",
+              "endpoints": ["/chat/completions"],
+              "capabilities": {
+                "reasoning": true,
+                "structuredOutput": true,
+                "toolCall": true
+              }
+            },
+            "~openai/luna-latest": {
+              "name": "Luna Latest",
+              "rates": {
+                "input": "0.1",
+                "output": "0.5",
+                "cacheRead": "0.01"
+              },
+              "tiers": [
+                {
+                  "serviceTier": "flex",
+                  "rates": {
+                    "input": "0.05",
+                    "output": "0.25",
+                    "cacheRead": "0.005"
+                  }
+                }
+              ],
+              "endpoints": ["/responses", "/chat/completions"],
+              "capabilities": {
+                "reasoning": true,
+                "structuredOutput": true,
+                "toolCall": true
+              }
+            }
+          }
+        }
+      }
+    }

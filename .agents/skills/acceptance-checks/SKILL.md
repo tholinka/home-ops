@@ -28,6 +28,7 @@ Use the shared `CiliumClusterwideNetworkPolicy` pod labels instead of repeating 
 - `dns.netpol.tholinka.dev/egress: 'l7'` or `'false'`: all pods receive L4 port `53` egress to `kube-dns` by default through `coredns-client-egress`. Set `'l7'` on pods that use `toFQDNs` so Cilium enables its L7 DNS proxy without a narrow allowlist that breaks `ndots: 5` search queries. Set `'false'` only to disable default DNS egress.
 - `metrics.netpol.tholinka.dev/scrape: 'true'`: allows `vmagent` in `observability` to scrape metrics.
 - `homepage.netpol.tholinka.dev/ingress: 'true'`: allows `homepage` in `self-hosted` to send widget and health requests.
+- `agentgateway.netpol.tholinka.dev/llm: 'true'`: allows TCP `8080` egress to `agentgateway` in `ai` for LLM requests.
 - `toolhive.netpol.tholinka.dev/ingress: 'true'`: allows `vmcp-mcp-gateway` in `ai` to reach in-cluster MCP servers.
 
 If shared clusterwide policies cover an entire direction, set `enableDefaultDeny` (`ingress: true`, `egress: true`, or both) on the app's `CiliumNetworkPolicy`. If both directions have no local rules, also include `ingress: [{}]` so Cilium accepts the policy.

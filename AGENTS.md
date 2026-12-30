@@ -20,6 +20,7 @@ kubernetes/
 │           ├── helmrelease.yaml      # Flux HelmRelease CRD with inline OCIRepository chart
 │           └── ...                   # ExternalSecrets, HTTPRoutes, ConfigMaps, etc.
 ├── components/                       # Reusable Kustomize Components (kind: Component)
+│   ├── agentgateway/llm              # AgentGateway LLM client API key and Allow policy
 │   ├── common/                       # Namespace, alerts, substitution ExternalSecret
 │   ├── kopiur/                       # Kopiur backup/restore (PVC + ReplicationSource/Destination)
 │   ├── auth/                         # Pocket ID OIDC client (auth) and Envoy Gateway OIDC SecurityPolicy (auth/ext)
@@ -102,7 +103,7 @@ Each directory under `kubernetes/apps/` maps to a namespace, which the `common` 
 | Namespace               | Purpose                                                         |
 | ----------------------- | --------------------------------------------------------------- |
 | `actions-runner-system` | GitHub Actions self-hosted runners                              |
-| `ai`                    | Memini, ToolHive, unifi-mcp                                     |
+| `ai`                    | AgentGateway, Memini, ToolHive, unifi-mcp                       |
 | `database`              | PostgreSQL (CNPG), Dragonfly, VerneMQ                           |
 | `flux-system`           | Flux CD                                                         |
 | `home-automation`       | Home Assistant, ESPHome, Zigbee, Z-Wave, go2rtc, Piper, Whisper |
@@ -142,6 +143,7 @@ Each directory under `kubernetes/apps/` maps to a namespace, which the `common` 
   - `dns.netpol.tholinka.dev/egress: 'l7'` or `'false'`: all pods receive L4 port `53` egress to `kube-dns` by default via `coredns-client-egress`. Set `'l7'` on pods that use `toFQDNs` so Cilium enables its L7 DNS proxy without a narrow DNS allowlist that breaks `ndots: 5` search queries. Set `'false'` only to disable default DNS egress.
   - `metrics.netpol.tholinka.dev/scrape: 'true'`: allows `vmagent` (`observability`) to scrape metrics.
   - `homepage.netpol.tholinka.dev/ingress: 'true'`: allows `homepage` (`self-hosted`) widget and health requests.
+  - `agentgateway.netpol.tholinka.dev/llm: 'true'`: allows TCP `8080` egress to `agentgateway` (`ai`) for LLM requests.
   - `toolhive.netpol.tholinka.dev/ingress: 'true'`: allows `vmcp-mcp-gateway` (`ai`) to reach in-cluster MCP servers.
 - If shared CCNPs cover an entire direction, set `enableDefaultDeny` (`ingress: true`, `egress: true`, or both) on the app's `CiliumNetworkPolicy`. If both directions have no local rules, also include `ingress: [{}]` so Cilium accepts the policy.
 
@@ -173,4 +175,4 @@ Run `just --list {bootstrap,kube,talos}` for available recipes (`just talos appl
 - Simple app: `kubernetes/apps/self-hosted/homepage/`
 - Complex app (Kopiur, CNPG, Dragonfly, scale-to-zero): `kubernetes/apps/self-hosted/paperless/`
 - Multi-document `ks.yaml`: `kubernetes/apps/database/cnpg/ks.yaml`
-- Component docs: `kubernetes/components/auth/readme.md`, `kubernetes/components/dragonfly/readme.md`, `kubernetes/components/toolhive/readme.md`
+- Component docs: `kubernetes/components/agentgateway/readme.md`, `kubernetes/components/auth/readme.md`, `kubernetes/components/dragonfly/readme.md`, `kubernetes/components/toolhive/readme.md`

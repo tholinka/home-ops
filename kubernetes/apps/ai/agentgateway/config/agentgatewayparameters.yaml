@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewayparameters_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayParameters
+metadata:
+  name: agentgateway
+spec:
+  deployment:
+    spec:
+      replicas: 1
+      template:
+        metadata:
+          labels:
+            dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (openrouter.ai, api.openai.com)
+            metrics.netpol.tholinka.dev/scrape: 'true'
+  resources:
+    requests:
+      cpu: 10m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  modelCatalog:
+    sources:
+      - configMap:
+          name: agentgateway-model-catalog
+  service:
+    spec:
+      type: ClusterIP
+      ipFamilyPolicy: PreferDualStack

@@ -1,0 +1,39 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: agentgateway-controller
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://cr.agentgateway.dev/charts/agentgateway
+      ref:
+        tag: v1.9.0
+        digest: sha256:c8eeb64cbd2d63e55e6271c0a5bcc9b67844e8967a6fe11b231a42c983bb6374
+  values:
+    podLabels:
+      metrics.netpol.tholinka.dev/scrape: 'true'
+    controller:
+      replicaCount: 1
+      service:
+        ipFamilyPolicy: PreferDualStack
+    istio:
+      enabled: false
+    monitoring:
+      enabled: true
+      grafanaDashboard:
+        enabled: true
+      proxy:
+        podMonitor:
+          enabled: true
+      serviceMonitor:
+        enabled: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 128Mi
+      limits:
+        memory: 512Mi

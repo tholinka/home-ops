@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: agentgateway-crds
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/ai/agentgateway/crds
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: agentgateway
+  targetNamespace: ai
+  wait: true
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: agentgateway
+spec:
+  interval: 1h
+  dependsOn:
+    - name: agentgateway-crds
+  path: ./kubernetes/apps/ai/agentgateway/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: agentgateway
+  targetNamespace: ai
+  wait: true
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: agentgateway-config
+spec:
+  interval: 1h
+  dependsOn:
+    - name: agentgateway
+  path: ./kubernetes/apps/ai/agentgateway/config
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: agentgateway
+  targetNamespace: ai
+  wait: true

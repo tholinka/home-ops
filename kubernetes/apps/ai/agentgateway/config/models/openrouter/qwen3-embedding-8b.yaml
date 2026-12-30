@@ -1,0 +1,25 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaymodel_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
+  name: openrouter-qwen3-embedding-8b
+spec:
+  match:
+    model: openrouter/qwen3-embedding-8b
+  visibility: Internal
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: agentgateway-llm
+      sectionName: models
+  policies:
+    auth:
+      secretRef:
+        name: agentgateway-openrouter
+    transformations:
+      - expression: '"qwen/" + llmRequest.model.stripPrefix("openrouter/") + ":floor"'
+        field: model
+      - expression: 'has(llmRequest.service_tier) ? llmRequest.service_tier : "flex"'
+        field: service_tier
+  provider: Openrouter

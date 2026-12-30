@@ -1,0 +1,62 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: agentgateway
+spec:
+  endpointSelector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: agentgateway
+  ingress: # metrics scrape granted via clusterwide netpol
+    - fromEndpoints:
+        - matchLabels:
+            agentgateway.netpol.tholinka.dev/llm: 'true'
+          matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: '8080'
+              protocol: TCP
+  egress: # l7 dns granted via clusterwide netpol
+    - toEntities:
+        - kube-apiserver
+    - # xDS configuration from the agentgateway controller
+      toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ai
+            app.kubernetes.io/name: agentgateway
+            app.kubernetes.io/instance: agentgateway-controller
+      toPorts:
+        - ports:
+            - port: '9978'
+              protocol: TCP
+    - toFQDNs:
+        - matchName: openrouter.ai
+        - matchName: api.openai.com
+      toPorts:
+        - ports:
+            - port: '443'
+              protocol: TCP
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: agentgateway-llm-egress
+spec:
+  enableDefaultDeny:
+    egress: false
+  endpointSelector:
+    matchLabels:
+      agentgateway.netpol.tholinka.dev/llm: 'true'
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ai
+            gateway.networking.k8s.io/gateway-name: agentgateway
+      toPorts:
+        - ports:
+            - port: '8080'
+              protocol: TCP

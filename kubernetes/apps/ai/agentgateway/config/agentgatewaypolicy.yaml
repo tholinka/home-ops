@@ -1,0 +1,46 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaypolicy_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: agentgateway-llm
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: agentgateway-llm
+  traffic:
+    apiKeyAuthentication:
+      mode: Strict
+      secretSelector:
+        matchLabels:
+          agentgateway.dev/api-key: llm
+    rateLimit:
+      local:
+        - key: apiKey.client
+          tokens: 2000000
+          unit: Minutes
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaypolicy_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: agentgateway-telemetry
+spec:
+  frontend:
+    accessLog:
+      attributes:
+        add:
+          - expression: apiKey.client
+            name: llm.client
+          - expression: llm.originalModel
+            name: llm.originalModel
+    metrics:
+      attributes:
+        add:
+          - expression: apiKey.client
+            name: llm_client
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agentgateway
