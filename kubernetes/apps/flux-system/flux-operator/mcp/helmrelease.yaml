@@ -11,8 +11,8 @@ spec:
     spec:
       url: oci://ghcr.io/controlplaneio-fluxcd/charts/flux-operator-mcp
       ref:
-        tag: 0.65.0
-        digest: sha256:e2118d22efeb68ce98424765bc2b28d3ba48cee00b3b9f2942c8c23739b260dd
+        tag: 0.66.0
+        digest: sha256:b992828842610055dce7e09deda6845be508afcd8a8eeda2ab9b98c008ec9c05
   values:
     readonly: false
     commonLabels:
