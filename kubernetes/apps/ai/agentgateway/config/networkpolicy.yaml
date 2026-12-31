@@ -51,6 +51,7 @@ spec:
         - matchName: openrouter.ai
         - matchName: api.openai.com
         - matchName: api.githubcopilot.com
+        - matchName: mcp.context7.com
       toPorts:
         - ports:
             - port: '443'
