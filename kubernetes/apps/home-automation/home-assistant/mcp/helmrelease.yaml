@@ -34,8 +34,7 @@ spec:
               MCP_HEALTHZ: true
               MCP_HOST: 0.0.0.0
               MCP_PORT: &port 8086
-
-              READ_ONLY_MODE: true
+              READ_ONLY_MODE: false
             envFrom:
               - externalSecretRef:
                   identifier: env

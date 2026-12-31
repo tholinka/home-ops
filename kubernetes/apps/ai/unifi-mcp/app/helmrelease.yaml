@@ -29,8 +29,7 @@ spec:
               UNIFI_MCP_HOST: '' # uvicorn workaround to bind both IPv4 and IPv6
               UNIFI_MCP_HTTP_ENABLED: true
               UNIFI_NETWORK_WEBSOCKET_ENABLED: false
-
-              UNIFI_READ_ONLY: true
+              UNIFI_READ_ONLY: false
             envFrom:
               - externalSecretRef:
                   identifier: env
