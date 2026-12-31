@@ -12,6 +12,7 @@ spec:
   path: ./kubernetes/apps/ai/agentgateway-component/mcp
   postBuild:
     substitute:
+      APP: ${APP}
       MCP_NAME: ${MCP_NAME:=${APP}}
   prune: true
   retryInterval: 2m

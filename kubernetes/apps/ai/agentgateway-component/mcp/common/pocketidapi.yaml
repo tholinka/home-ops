@@ -3,8 +3,8 @@
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDAPI
 metadata:
-  name: mcp-${MCP_NAME}
+  name: mcp-${MCP_NAME:=${APP}}
 spec:
-  name: MCP ${MCP_NAME}
-  resource: https://mcp.tholinka.dev/mcp/${MCP_NAME}
+  name: MCP ${MCP_NAME:=${APP}}
+  resource: https://mcp.tholinka.dev/mcp/${MCP_NAME:=${APP}}
   cimdAccess: true

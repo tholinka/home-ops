@@ -3,18 +3,17 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
-  name: mcp-github
+  name: mcp-${MCP_NAME:=${APP}}
 spec:
   mcp:
     targets:
-      - name: github
+      - name: ${MCP_NAME:=${APP}}
         static:
-          host: api.githubcopilot.com
-          port: 443
-          path: /mcp/
-          protocol: StreamableHTTP
+          host: ${MCP_HOST}
+          port: ${MCP_PORT:=80}
+          path: ${MCP_PATH:=/mcp}
+          protocol: ${MCP_PROTOCOL:=StreamableHTTP}
           policies:
-            tls: {}
             auth:
               secretRef:
-                name: github-mcp-secret
+                name: mcp-${MCP_NAME:=${APP}}-auth

@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: ${APP}-agentgateway-mcp
+spec:
+  dependsOn:
+    - name: agentgateway-crds
+      namespace: &namespace ai
+  interval: 1h
+  path: ./kubernetes/apps/ai/agentgateway-component/mcp/route
+  postBuild:
+    substitute:
+      APP: ${APP}
+      MCP_NAME: ${MCP_NAME:=${APP}}
+      MCP_HOST: ${MCP_HOST}
+      MCP_PORT: ${q:='}${MCP_PORT:=80}${q:='}
+      MCP_PATH: ${MCP_PATH:=/mcp}
+      MCP_PROTOCOL: ${MCP_PROTOCOL:=StreamableHTTP}
+      MCP_AUTH_SECRET_KEY: ${MCP_AUTH_SECRET_KEY:=${APP}}
+      MCP_AUTH_SECRET_PROPERTY: ${MCP_AUTH_SECRET_PROPERTY}
+  prune: true
+  retryInterval: 2m
+  sourceRef:
+    kind: ExternalArtifact
+    name: agentgateway-component
+    namespace: *namespace
+  targetNamespace: *namespace
+  timeout: 5m
+  wait: false

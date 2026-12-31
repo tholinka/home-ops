@@ -3,13 +3,13 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
-  name: mcp-${MCP_NAME}
+  name: mcp-${MCP_NAME:=${APP}}
 spec:
   mcp:
     targets:
-      - name: ${MCP_NAME}
+      - name: ${MCP_NAME:=${APP}}
         selector:
           namespaces: {}
           services:
             matchLabels:
-              agentgateway.dev/mcp: ${MCP_NAME}
+              agentgateway.dev/mcp: ${MCP_NAME:=${APP}}

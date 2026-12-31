@@ -3,24 +3,24 @@
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayPolicy
 metadata:
-  name: agentgateway-mcp-github
+  name: agentgateway-mcp-${MCP_NAME:=${APP}}
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      name: agentgateway-mcp-github
+      name: agentgateway-mcp-${MCP_NAME:=${APP}}
   traffic:
     jwtAuthentication:
       mode: Strict
       providers:
         - issuer: https://auth.tholinka.dev
           audiences:
-            - https://mcp.tholinka.dev/mcp/github
+            - https://mcp.tholinka.dev/mcp/${MCP_NAME:=${APP}}
           jwks:
             remote:
               url: https://auth.tholinka.dev/.well-known/jwks.json
       mcp:
         resourceMetadata:
-          resource: https://mcp.tholinka.dev/mcp/github
+          resource: https://mcp.tholinka.dev/mcp/${MCP_NAME:=${APP}}
           authorization_servers:
             - https://auth.tholinka.dev

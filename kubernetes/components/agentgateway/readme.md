@@ -37,3 +37,24 @@ Add pod label `agentgateway.netpol.tholinka.dev/mcp: 'true'` to the MCP server w
 | `MCP_NAME`       | `${APP}`     |
 | `MCP_SERVICE`    | `${APP}`     |
 | `MCP_PORT_INDEX` | `0`          |
+
+## `components/agentgateway/mcp/route`
+
+Registers a route-based MCP endpoint (for in-cluster apps that expose MCP on a path of an existing HTTP service like Home Assistant `/api/mcp`, or external HTTPS MCP servers like GitHub) with AgentGateway at `https://mcp.tholinka.dev/mcp/${MCP_NAME}`.
+
+It creates `${APP}-agentgateway-mcp` in `ai` pointing at `kubernetes/apps/ai/agentgateway-component/mcp/route`, which provisions `AgentgatewayBackend/mcp-${MCP_NAME}` (static target + upstream Bearer auth), `ExternalSecret/mcp-${MCP_NAME}-auth`, `HTTPRoute/agentgateway-mcp-${MCP_NAME}`, `PocketIDAPI/mcp-${MCP_NAME}`, and `AgentgatewayPolicy/agentgateway-mcp-${MCP_NAME}`.
+
+For external HTTPS MCP servers without an in-cluster app (e.g. `github`), point a Flux `Kustomization` directly at `./kubernetes/apps/ai/agentgateway-component/mcp/route` with `sourceRef: ExternalArtifact/agentgateway-component` and add `../../../../../components/agentgateway/mcp/tls` to `spec.components` (do not use `spec.patches`, which the root `flux-system` Kustomization overwrites).
+
+### PostBuild Variables
+
+| Variable                   | Default          |
+| -------------------------- | ---------------- |
+| `APP`                      | _(required)_     |
+| `MCP_NAME`                 | `${APP}`         |
+| `MCP_HOST`                 | _(required)_     |
+| `MCP_PORT`                 | `'80'`           |
+| `MCP_PATH`                 | `/mcp`           |
+| `MCP_PROTOCOL`             | `StreamableHTTP` |
+| `MCP_AUTH_SECRET_KEY`      | `${APP}`         |
+| `MCP_AUTH_SECRET_PROPERTY` | _(required)_     |

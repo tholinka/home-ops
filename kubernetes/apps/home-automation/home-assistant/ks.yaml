@@ -9,6 +9,7 @@ spec:
   components:
     - ../../../../components/kopiur
     - ../../../../components/auth/ext
+    - ../../../../components/agentgateway/mcp/route
   dependsOn:
     - name: multus-networks
       namespace: network
@@ -23,32 +24,14 @@ spec:
       OIDC_NAME: Home Assistant Code Server
       OIDC_LOGO_NAME: visual-studio-code
       OIDC_HOSTNAME: ha-code
+      MCP_HOST: home-assistant.home-automation.svc.cluster.local
+      MCP_PATH: /api/mcp
+      MCP_AUTH_SECRET_KEY: home_assistant
+      MCP_AUTH_SECRET_PROPERTY: HASS_ADMIN_LONG_LIVED_TOKEN
     substituteFrom:
       - kind: Secret
         name: ipv6
         optional: false
-  prune: true
-  sourceRef:
-    kind: ExternalArtifact
-    name: *app
-  targetNamespace: home-automation
----
-# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: &app home-assistant-mcp
-spec:
-  interval: 1h
-  components:
-    - ../../../../components/agentgateway/mcp
-  dependsOn:
-    - name: &app home-assistant
-  path: ./kubernetes/apps/home-automation/home-assistant/mcp
-  postBuild:
-    substitute:
-      APP: *app
-      MCP_SERVICE: home-assistant-mcp
   prune: true
   sourceRef:
     kind: ExternalArtifact
