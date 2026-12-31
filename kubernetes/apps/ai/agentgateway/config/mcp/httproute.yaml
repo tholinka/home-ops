@@ -6,7 +6,7 @@ metadata:
   name: mcp-gateway
   annotations:
     gatus.home-operations.com/endpoint: |-
-      path: /health
+      path: /.well-known/oauth-protected-resource/mcp/github
 spec:
   parentRefs:
     - name: envoy-internal
@@ -14,5 +14,5 @@ spec:
   hostnames: ['mcp.tholinka.dev']
   rules:
     - backendRefs:
-        - name: vmcp-mcp-gateway
-          port: 4483
+        - name: agentgateway
+          port: 8081

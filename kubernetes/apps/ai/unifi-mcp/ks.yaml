@@ -7,12 +7,12 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/toolhive
+    - ../../../../components/agentgateway/mcp
   path: ./kubernetes/apps/ai/unifi-mcp/app
   postBuild:
     substitute:
       APP: *app
-      MCP_URL: http://unifi-mcp.ai.svc.cluster.local:3000/mcp
+      MCP_NAME: unifi
   prune: true
   sourceRef:
     kind: ExternalArtifact

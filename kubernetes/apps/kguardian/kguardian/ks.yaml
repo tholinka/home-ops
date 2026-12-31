@@ -8,9 +8,9 @@ spec:
   interval: 1h
   components:
     - ../../../../components/agentgateway/llm
+    - ../../../../components/agentgateway/mcp/manual
     - ../../../../components/auth/ext
     - ../../../../components/cnpg/app
-    - ../../../../components/toolhive/auth
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -22,8 +22,7 @@ spec:
       APP: *app
       AGENTGATEWAY_ENDPOINTS: '["/v1/chat/completions"]'
       DATABASE_CLUSTER: nobackup
-      MCP_URL: http://kguardian-llm-bridge.kguardian.svc.cluster.local:8080/mcp
-      MCP_AUTH_SECRET_KEY: KGUARDIAN_MCP_API_KEY
+      MCP_SERVICE: kguardian-llm-bridge
       OIDC_NAME: KGuardian
       OIDC_LOGO_URL: https://api.iconify.design/mdi/lock.svg
       OIDC_DARK_LOGO_URL: https://api.iconify.design/mdi/lock.svg?color=%23ffffff

@@ -53,9 +53,6 @@ spec:
 
               MEMINI_CLIENT_DEFAULTS: '{"namespace_scope":"owner_tree"}'
               MEMINI_RECALL_EMBED_TIMEOUT: 5s
-            envFrom:
-              - externalSecretRef:
-                  identifier: env
             resources:
               requests:
                 cpu: 10m
@@ -66,9 +63,9 @@ spec:
     defaultPodOptions:
       labels:
         agentgateway.netpol.tholinka.dev/llm: 'true'
+        agentgateway.netpol.tholinka.dev/mcp: 'true'
         ingress.gateway.netpol.tholinka.dev/internal: 'true'
         metrics.netpol.tholinka.dev/scrape: 'true'
-        toolhive.netpol.tholinka.dev/ingress: 'true'
 
     persistence:
       data:
@@ -82,24 +79,7 @@ spec:
 
     route:
       main:
-        enabled: true
-        annotations:
-          gatus.home-operations.com/endpoint: |-
-            conditions: ['[STATUS] == 401']
-        hostnames:
-          - '{{ .Release.Name }}.tholinka.dev'
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
-        rules:
-          - backendRefs:
-              - identifier: main
-                port: http
-            matches:
-              - path:
-                  value: /mcp
-              - path:
-                  value: /v1
+        enabled: false
       ui:
         enabled: true
         hostnames:
@@ -131,20 +111,6 @@ spec:
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
         enableDefaultDeny:
-          ingress: true # envoy-internal, vmagent, and toolhive ingress are granted via clusterwide netpols
+          ingress: true # envoy-internal, vmagent, and agentgateway ingress are granted via clusterwide netpols
           egress: true # postgres, agentgateway, and dns are granted via clusterwide netpols
         ingress: [{}]
-
-    defaultExternalSecretStoreRef:
-      kind: ClusterSecretStore
-      name: bitwarden
-
-    externalSecrets:
-      env:
-        target:
-          template:
-            data:
-              MEMINI_API_KEY: '{{ .MEMINI_API_KEY }}'
-        dataFrom:
-          - extract:
-              key: *app

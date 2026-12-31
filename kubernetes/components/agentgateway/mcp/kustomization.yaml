@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+components:
+  - ./base
+patches:
+  - target:
+      kind: HelmRelease
+      group: helm.toolkit.fluxcd.io
+      version: v2
+    patch: |-
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: not-used
+      spec:
+        postRenderers:
+          - kustomize:
+              patches:
+                - target:
+                    version: v1
+                    kind: Service
+                    name: ${MCP_SERVICE:=${APP}}
+                  patch: |-
+                    - op: add
+                      path: /metadata/labels/agentgateway.dev~1mcp
+                      value: ${MCP_NAME:=${APP}}
+                    - op: add
+                      path: /spec/ports/${MCP_PORT_INDEX:=0}/appProtocol
+                      value: agentgateway.dev/mcp

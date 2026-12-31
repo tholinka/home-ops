@@ -40,6 +40,8 @@ spec:
           podDisruptionBudget:
             enabled: true
           appUrl: https://auth.tholinka.dev
+          cimdUrlAllowlist: # allow MCP to auth - make sure to create a `PocketIDOIDCClient` for each one, so that it's locked down to admins
+            - https://antigravity.google/oauth/client-metadata.json
           encryptionKey:
             valueFrom:
               secretKeyRef:

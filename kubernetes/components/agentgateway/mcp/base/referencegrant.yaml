@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/gateway.networking.k8s.io/referencegrant_v1beta1.json
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: ${APP}-agentgateway-mcp
+spec:
+  from:
+    - group: agentgateway.dev
+      kind: AgentgatewayBackend
+      namespace: ai
+  to:
+    - group: ''
+      kind: Service
+      name: ${MCP_SERVICE:=${APP}}

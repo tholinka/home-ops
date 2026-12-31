@@ -29,7 +29,7 @@ Use the shared `CiliumClusterwideNetworkPolicy` pod labels instead of repeating 
 - `metrics.netpol.tholinka.dev/scrape: 'true'`: allows `vmagent` in `observability` to scrape metrics.
 - `homepage.netpol.tholinka.dev/ingress: 'true'`: allows `homepage` in `self-hosted` to send widget and health requests.
 - `agentgateway.netpol.tholinka.dev/llm: 'true'`: allows TCP `8080` egress to `agentgateway` in `ai` for LLM requests.
-- `toolhive.netpol.tholinka.dev/ingress: 'true'`: allows `vmcp-mcp-gateway` in `ai` to reach in-cluster MCP servers.
+- `agentgateway.netpol.tholinka.dev/mcp: 'true'`: allows `agentgateway` in `ai` to reach in-cluster MCP servers.
 
 If shared clusterwide policies cover an entire direction, set `enableDefaultDeny` (`ingress: true`, `egress: true`, or both) on the app's `CiliumNetworkPolicy`. If both directions have no local rules, also include `ingress: [{}]` so Cilium accepts the policy.
 

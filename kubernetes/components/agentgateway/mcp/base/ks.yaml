@@ -3,24 +3,21 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: ${APP}-mcp
+  name: ${APP}-agentgateway-mcp
 spec:
   dependsOn:
-    - name: toolhive-config
+    - name: agentgateway-crds
       namespace: &namespace ai
   interval: 1h
-  path: ./kubernetes/apps/ai/toolhive-component
+  path: ./kubernetes/apps/ai/agentgateway-component/mcp
   postBuild:
     substitute:
-      APP: ${APP}
-      MCP_URL: ${MCP_URL}
-      MCP_TRANSPORT: ${MCP_TRANSPORT:=streamable-http}
-      MCP_GROUP: ${MCP_GROUP:=mcp-tools}
+      MCP_NAME: ${MCP_NAME:=${APP}}
   prune: true
   retryInterval: 2m
   sourceRef:
     kind: ExternalArtifact
-    name: toolhive-component
+    name: agentgateway-component
     namespace: *namespace
   targetNamespace: *namespace
   timeout: 5m

@@ -23,7 +23,7 @@ spec:
       mcp:
         enabled: true
         auth:
-          existingSecret: *secret
+          allowUnauthenticated: true
 
     llmBridge:
       podAnnotations:
@@ -110,7 +110,18 @@ spec:
                   metadata:
                     labels:
                       agentgateway.netpol.tholinka.dev/llm: 'true'
-                      toolhive.netpol.tholinka.dev/ingress: 'true'
+                      agentgateway.netpol.tholinka.dev/mcp: 'true'
+          - target:
+              version: v1
+              kind: Service
+              name: kguardian-llm-bridge
+            patch: |-
+              - op: add
+                path: /metadata/labels/agentgateway.dev~1mcp
+                value: kguardian
+              - op: add
+                path: /spec/ports/0/appProtocol
+                value: agentgateway.dev/mcp
           - target: # implements components/dual-stack
               version: v1
               kind: Service

@@ -41,14 +41,14 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/toolhive
+    - ../../../../components/agentgateway/mcp
   dependsOn:
     - name: &app home-assistant
   path: ./kubernetes/apps/home-automation/home-assistant/mcp
   postBuild:
     substitute:
       APP: *app
-      MCP_URL: http://home-assistant-mcp.home-automation.svc.cluster.local:8086/mcp
+      MCP_SERVICE: home-assistant-mcp
   prune: true
   sourceRef:
     kind: ExternalArtifact

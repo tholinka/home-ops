@@ -6,7 +6,7 @@ metadata:
   name: flux-operator-mcp
 spec:
   enableDefaultDeny:
-    ingress: true # toolhive ingress is granted via clusterwide netpol
+    ingress: true # agentgateway ingress is granted via clusterwide netpol
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: flux-operator-mcp

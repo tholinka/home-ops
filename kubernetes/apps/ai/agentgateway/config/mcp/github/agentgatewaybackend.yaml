@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp-github
+spec:
+  mcp:
+    targets:
+      - name: github
+        static:
+          host: api.githubcopilot.com
+          port: 443
+          path: /mcp/
+          protocol: StreamableHTTP
+          policies:
+            tls: {}
+            auth:
+              secretRef:
+                name: github-mcp-secret

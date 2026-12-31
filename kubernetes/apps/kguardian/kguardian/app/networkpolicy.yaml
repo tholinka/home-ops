@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: kguardian-llm-bridge
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: kguardian-llm-bridge
+      app.kubernetes.io/instance: kguardian
+  ingress: # agentgateway MCP ingress is granted via clusterwide netpol
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: kguardian-frontend
+            app.kubernetes.io/instance: kguardian
+      toPorts:
+        - ports:
+            - port: '8080'
+              protocol: TCP
+  egress: # agentgateway LLM egress and dns are granted via clusterwide netpol
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: kguardian-broker
+            app.kubernetes.io/instance: kguardian
+      toPorts:
+        - ports:
+            - port: '9090'
+              protocol: TCP

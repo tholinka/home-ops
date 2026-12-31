@@ -15,6 +15,7 @@ spec:
         digest: sha256:c8eeb64cbd2d63e55e6271c0a5bcc9b67844e8967a6fe11b231a42c983bb6374
   values:
     podLabels:
+      egress.gateway.netpol.tholinka.dev/internal: 'true' # pocket-id JWKS via auth.tholinka.dev
       metrics.netpol.tholinka.dev/scrape: 'true'
     controller:
       replicaCount: 1

@@ -16,3 +16,24 @@ Add the `agentgateway.netpol.tholinka.dev/llm: 'true'` label to the client pod a
 | `APP`                    | _(required)_                                                                                                               |
 | `AGENTGATEWAY_ENDPOINTS` | `["/v1/chat/completions", "/v1/responses", "/v1/embeddings"]`                                                              |
 | `AGENTGATEWAY_EXPR`      | `true` (optional CEL expression AND'd onto `POST` requests, e.g. `llm.requestModel == "openrouter/deepseek-flash-latest"`) |
+
+## `components/agentgateway/mcp`
+
+Registers an in-cluster MCP `Service` with AgentGateway at `https://mcp.tholinka.dev/mcp/${MCP_NAME}` by:
+
+1. Creating `ReferenceGrant/${APP}-agentgateway-mcp` in the application's namespace allowing `AgentgatewayBackend` in `ai` to select `Service/${MCP_SERVICE:=${APP}}`.
+2. Creating `${APP}-agentgateway-mcp` in `ai` with `AgentgatewayBackend/mcp-${MCP_NAME}`, `HTTPRoute/agentgateway-mcp-${MCP_NAME}` (`/mcp/${MCP_NAME}` + `/.well-known/oauth-protected-resource/mcp/${MCP_NAME}`), `PocketIDAPI/mcp-${MCP_NAME}`, and `AgentgatewayPolicy/agentgateway-mcp-${MCP_NAME}`.
+3. Patching `HelmRelease.spec.postRenderers` to add `agentgateway.dev/mcp: ${MCP_NAME}` and `appProtocol: agentgateway.dev/mcp` (port index `${MCP_PORT_INDEX:=0}`) to `Service/${MCP_SERVICE:=${APP}}`.
+
+Use `components/agentgateway/mcp/manual` instead if the `HelmRelease` already defines its own `postRenderers` (e.g. `kguardian`) or is deployed by an operator without a `HelmRelease`, and add the Service label + `appProtocol` manually.
+
+Add pod label `agentgateway.netpol.tholinka.dev/mcp: 'true'` to the MCP server workload.
+
+### PostBuild Variables
+
+| Variable         | Default      |
+| ---------------- | ------------ |
+| `APP`            | _(required)_ |
+| `MCP_NAME`       | `${APP}`     |
+| `MCP_SERVICE`    | `${APP}`     |
+| `MCP_PORT_INDEX` | `0`          |

@@ -18,3 +18,9 @@ spec:
       allowedRoutes:
         namespaces:
           from: Same
+    - name: mcp
+      port: 8081
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same

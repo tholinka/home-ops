@@ -8,9 +8,9 @@ spec:
   interval: 1h
   components:
     - ../../../../components/agentgateway/llm
+    - ../../../../components/agentgateway/mcp
     - ../../../../components/auth/ext
     - ../../../../components/cnpg/app-template
-    - ../../../../components/toolhive/auth
   dependsOn:
     - name: crds-ready
       namespace: flux-system
@@ -25,9 +25,6 @@ spec:
           { name: vector },
           { name: vchord }
         ]
-      EXT_AUTH_TARGET: memini-ui
-      MCP_URL: http://memini.ai.svc.cluster.local:8080/mcp
-      MCP_AUTH_SECRET_KEY: MEMINI_API_KEY
       OIDC_NAME: Memini
       OIDC_LOGO_URL: https://api.iconify.design/mdi/brain.svg
       OIDC_DARK_LOGO_URL: https://api.iconify.design/mdi/brain.svg?color=%23ffffff

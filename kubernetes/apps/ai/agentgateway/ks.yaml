@@ -39,7 +39,7 @@ metadata:
 spec:
   interval: 1h
   dependsOn:
-    - name: agentgateway
+    - name: agentgateway-crds
   path: ./kubernetes/apps/ai/agentgateway/config
   prune: true
   sourceRef:

@@ -11,7 +11,8 @@ spec:
       template:
         metadata:
           labels:
-            dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (openrouter.ai, api.openai.com)
+            dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (LLM providers, remote MCP servers)
+            ingress.gateway.netpol.tholinka.dev/internal: 'true' # mcp.tholinka.dev via envoy-internal
             metrics.netpol.tholinka.dev/scrape: 'true'
   resources:
     requests:

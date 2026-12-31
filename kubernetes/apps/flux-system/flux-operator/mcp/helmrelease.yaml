@@ -16,7 +16,7 @@ spec:
   values:
     readonly: false
     commonLabels:
-      toolhive.netpol.tholinka.dev/ingress: 'true'
+      agentgateway.netpol.tholinka.dev/mcp: 'true'
     networkPolicy:
       create: false
     service:

@@ -6,7 +6,7 @@ metadata:
   name: ${APP}-agentgateway-llm
 spec:
   dependsOn:
-    - name: agentgateway-config
+    - name: agentgateway-crds
       namespace: &namespace ai
   interval: 1h
   path: ./kubernetes/apps/ai/agentgateway-component/llm

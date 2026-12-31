@@ -41,9 +41,16 @@ spec:
         - ports:
             - port: '8317'
               protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            agentgateway.netpol.tholinka.dev/mcp: 'true'
+          matchExpressions:
+            - key: k8s:io.kubernetes.pod.namespace
+              operator: Exists
     - toFQDNs:
         - matchName: openrouter.ai
         - matchName: api.openai.com
+        - matchName: api.githubcopilot.com
       toPorts:
         - ports:
             - port: '443'
@@ -69,3 +76,20 @@ spec:
         - ports:
             - port: '8080'
               protocol: TCP
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: agentgateway-mcp-ingress
+spec:
+  enableDefaultDeny:
+    ingress: false
+  endpointSelector:
+    matchLabels:
+      agentgateway.netpol.tholinka.dev/mcp: 'true'
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: ai
+            gateway.networking.k8s.io/gateway-name: agentgateway

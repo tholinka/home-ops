@@ -47,14 +47,14 @@ metadata:
 spec:
   interval: 1h
   components:
-    - ../../../../components/toolhive
+    - ../../../../components/agentgateway/mcp
   dependsOn:
     - name: flux-operator
   path: ./kubernetes/apps/flux-system/flux-operator/mcp
   postBuild:
     substitute:
       APP: flux
-      MCP_URL: http://flux-operator-mcp.flux-system.svc.cluster.local:9090/mcp
+      MCP_SERVICE: flux-operator-mcp
   prune: true
   sourceRef:
     kind: ExternalArtifact

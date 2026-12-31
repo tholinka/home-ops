@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp-${MCP_NAME}
+spec:
+  mcp:
+    targets:
+      - name: ${MCP_NAME}
+        selector:
+          namespaces: {}
+          services:
+            matchLabels:
+              agentgateway.dev/mcp: ${MCP_NAME}

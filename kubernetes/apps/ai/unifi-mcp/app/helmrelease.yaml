@@ -25,7 +25,7 @@ spec:
               tag: 0.64.2@sha256:cc77e88752ba3ddda9bcda7a3eed21bf31fb335c723c8f317bf7b681cac61bb7
             env:
               UNIFI_HOST: 192.168.20.1
-              UNIFI_MCP_ALLOWED_HOSTS: localhost,127.0.0.1,unifi-mcp.ai.svc.cluster.local,unifi-mcp.ai.svc.cluster.local:3000
+              UNIFI_MCP_ALLOWED_HOSTS: localhost,127.0.0.1,mcp.tholinka.dev,unifi-mcp.ai.svc.cluster.local,unifi-mcp.ai.svc.cluster.local:3000
               UNIFI_MCP_HOST: '' # uvicorn workaround to bind both IPv4 and IPv6
               UNIFI_MCP_HTTP_ENABLED: true
               UNIFI_NETWORK_WEBSOCKET_ENABLED: false
@@ -55,7 +55,7 @@ spec:
     defaultPodOptions:
       hostUsers: false
       labels:
-        toolhive.netpol.tholinka.dev/ingress: 'true'
+        agentgateway.netpol.tholinka.dev/mcp: 'true'
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -76,7 +76,7 @@ spec:
             app.kubernetes.io/name: *app
             app.kubernetes.io/instance: *app
         enableDefaultDeny:
-          ingress: true # toolhive ingress is granted via clusterwide netpol
+          ingress: true # agentgateway ingress is granted via clusterwide netpol
         egress:
           - toCIDR:
               - 192.168.20.1/32 # UniFi controller

@@ -1,0 +1,14 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/pocketid.internal/pocketidoidcclient_v1alpha1.json
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: antigravity
+spec:
+  clientID: https://antigravity.google/oauth/client-metadata.json
+  allowedUserGroups:
+    - name: admin
+  logo:
+    logoUrl: https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png
+  secret:
+    enabled: false

@@ -7,6 +7,7 @@ resources:
   - ./agentgatewaypolicy.yaml
   - ./gateway.yaml
   - ./httproute.yaml
+  - ./mcp
   - ./model-catalog.yaml
   - ./models
   - ./networkpolicy.yaml
