@@ -1,0 +1,22 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: victoria-metrics-mcp
+spec:
+  enableDefaultDeny:
+    ingress: true # agentgateway and vmagent scrape ingress are granted via clusterwide netpols
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: victoria-metrics-mcp
+      app.kubernetes.io/instance: victoria-metrics-mcp
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: vmsingle
+            app.kubernetes.io/instance: victoria-metrics
+      toPorts:
+        - ports:
+            - port: '8428'
+              protocol: TCP

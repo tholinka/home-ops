@@ -1,0 +1,53 @@
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app victoria-metrics-mcp
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-mcp
+      ref:
+        tag: 0.5.0
+        digest: sha256:1f26dbf921e9c695f11303da0ac618b5381cf2ef62ea8f8dfddd55c215108cdc
+  values:
+    fullnameOverride: *app
+    serviceAccount:
+      automount: false
+    podLabels:
+      agentgateway.netpol.tholinka.dev/mcp: 'true'
+      metrics.netpol.tholinka.dev/scrape: 'true'
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+          - ALL
+    vm:
+      type: single
+      entrypoint: http://vmsingle-victoria-metrics.observability.svc.cluster.local:8428
+    env:
+      - name: MCP_LOG_FORMAT
+        value: json
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+    scrape:
+      enabled: true
+    volumes:
+      - name: tmp
+        emptyDir: {}
+    volumeMounts:
+      - name: tmp
+        mountPath: /tmp

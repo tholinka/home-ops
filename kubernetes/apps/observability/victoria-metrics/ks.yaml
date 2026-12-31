@@ -32,3 +32,47 @@ spec:
     kind: ExternalArtifact
     name: *app
   targetNamespace: observability
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app victoria-metrics-mcp
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/agentgateway/mcp
+  dependsOn:
+    - name: victoria-metrics
+  path: ./kubernetes/apps/observability/victoria-metrics/mcp-metrics
+  postBuild:
+    substitute:
+      APP: *app
+      MCP_NAME: vmetrics
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: victoria-metrics
+  targetNamespace: observability
+---
+# yaml-language-server: $schema=https://schemas.tholinka.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app victoria-logs-mcp
+spec:
+  interval: 1h
+  components:
+    - ../../../../components/agentgateway/mcp
+  dependsOn:
+    - name: victoria-metrics
+  path: ./kubernetes/apps/observability/victoria-metrics/mcp-logs
+  postBuild:
+    substitute:
+      APP: *app
+      MCP_NAME: vlogs
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: victoria-metrics
+  targetNamespace: observability
