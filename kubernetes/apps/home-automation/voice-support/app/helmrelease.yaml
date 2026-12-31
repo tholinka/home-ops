@@ -1,0 +1,114 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app voice-support
+spec:
+  interval: 1h
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.2
+        digest: sha256:81aab42275a1cbb1f627d1eda582c76a9f156437868876db83bef20b6d857c70
+  values:
+    controllers:
+      *app :
+        containers:
+          app:
+            image:
+              repository: ghcr.io/ohf-voice/app-voice-support-standalone
+              tag: 0.4.0@sha256:580767dfa9bcc0c7d39a56f5a31416cf4ca9022362fb88cc2a0f2bb71c930381
+            args:
+              - '--host=' # Python asyncio sets IPV6_V6ONLY=1 on ::; empty host binds both 0.0.0.0 and ::
+              - --no-mdns
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: &port 10900
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 3
+              readiness: *probes
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *port
+                  failureThreshold: 30
+                  periodSeconds: 5
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ['ALL'] }
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512M
+              limits:
+                memory: 2G
+
+    defaultPodOptions:
+      hostUsers: false
+      labels:
+        dns.netpol.tholinka.dev/egress: l7 # required for toFQDNs (HuggingFace model download)
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+
+    service:
+      app:
+        ipFamilyPolicy: PreferDualStack
+        ports:
+          http:
+            port: *port
+
+    persistence:
+      data:
+        size: 1Gi
+        accessMode: ReadWriteOnce
+
+      tmpfs:
+        type: emptyDir
+        medium: Memory
+        globalMounts:
+          - path: /tmp
+            subPath: tmp
+
+    networkpolicies:
+      main:
+        type: cilium
+        endpointSelector:
+          matchLabels:
+            app.kubernetes.io/name: *app
+            app.kubernetes.io/instance: *app
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  app.kubernetes.io/name: home-assistant
+                  app.kubernetes.io/instance: home-assistant
+            toPorts:
+              - ports:
+                  - port: '10900'
+                    protocol: TCP
+        egress: # l7 dns is granted via clusterwide netpol
+          - toFQDNs: # Parakeet CTC model download from HuggingFace
+              - matchName: huggingface.co
+              - matchPattern: '**.huggingface.co'
+              - matchPattern: '**.hf.co'
+            toPorts:
+              - ports:
+                  - port: '443'
+                    protocol: TCP
