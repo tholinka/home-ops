@@ -101,7 +101,7 @@ Each directory under `kubernetes/apps/` maps to a namespace, which the `common` 
 | Namespace               | Purpose                                                         |
 | ----------------------- | --------------------------------------------------------------- |
 | `actions-runner-system` | GitHub Actions self-hosted runners                              |
-| `ai`                    | AgentGateway, CLIProxyAPI, Memini, unifi-mcp                    |
+| `ai`                    | AgentGateway, Memini, unifi-mcp                                 |
 | `database`              | PostgreSQL (CNPG), Dragonfly, VerneMQ                           |
 | `flux-system`           | Flux CD                                                         |
 | `home-automation`       | Home Assistant, ESPHome, Zigbee, Z-Wave, go2rtc, Piper, Whisper |

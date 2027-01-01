@@ -34,15 +34,6 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: ai
-            app.kubernetes.io/name: cliproxyapi
-            app.kubernetes.io/instance: cliproxyapi
-      toPorts:
-        - ports:
-            - port: '8317'
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
             agentgateway.netpol.tholinka.dev/mcp: 'true'
           matchExpressions:
             - key: k8s:io.kubernetes.pod.namespace

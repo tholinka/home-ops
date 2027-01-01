@@ -6,7 +6,6 @@ namespace: ai
 resources:
   - ./agentgateway/ks.yaml
   - ./agentgateway-component/ks.yaml
-  - ./cliproxyapi/ks.yaml
   - ./kubesearch-mcp/ks.yaml
   - ./memini/ks.yaml
   - ./unifi-mcp/ks.yaml

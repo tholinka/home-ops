@@ -41,7 +41,7 @@ spec:
           rolesClaim: groups
           roleMappingExpr: "'admin' in roles ? 'admin' : ''"
       review:
-        model: &luna agentgateway/gpt/luna-latest #agentgateway/gemini/helium:low
+        model: &luna agentgateway/gpt/luna-latest
         fallback: &haiku agentgateway/anthropic/claude-haiku-latest:floor
         effort: low #xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
