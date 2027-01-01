@@ -18,7 +18,7 @@ spec:
       secretRef:
         name: agentgateway-openai
     transformations:
-      - expression: '"~" + llmRequest.model.stripPrefix("openai/")'
+      - expression: '"gpt-6-luna"'
         field: model
       - expression: 'has(llmRequest.service_tier) ? llmRequest.service_tier : "flex"'
         field: service_tier
