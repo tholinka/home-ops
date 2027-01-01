@@ -79,6 +79,9 @@ spec:
           baseUrl: http://agentgateway.ai.svc.cluster.local:8080
           apiKey:
             env: KRITIKA_AGENTGATEWAY_API_KEY
+          pricing:
+            anthropic/claude-haiku-latest:floor:
+              { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 }
       egress:
         allow: ['*']
         deny:

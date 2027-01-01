@@ -55,6 +55,11 @@ data:
             },
             "~deepseek/deepseek-flash-latest": {
               "name": "DeepSeek Flash Latest",
+              "rates": {
+                "input": "0.15",
+                "output": "0.6",
+                "cacheRead": "0.003"
+              },
               "endpoints": ["/responses", "/chat/completions"],
               "capabilities": {
                 "reasoning": true,
@@ -64,6 +69,11 @@ data:
             },
             "~deepseek/deepseek-flash-latest:floor": {
               "name": "DeepSeek Flash Latest (Floor)",
+              "rates": {
+                "input": "0.03",
+                "output": "0.12",
+                "cacheRead": "0.0006"
+              },
               "endpoints": ["/responses", "/chat/completions"],
               "capabilities": {
                 "reasoning": true,
@@ -73,6 +83,29 @@ data:
             },
             "~anthropic/claude-haiku-latest:floor": {
               "name": "Claude Haiku Latest",
+              "rates": {
+                "input": "0.1",
+                "output": "0.5",
+                "cacheRead": "0.01",
+                "cacheWrite": "0.125",
+                "cacheWriteDetails": {
+                  "1h": "0.2"
+                }
+              },
+              "tiers": [
+                {
+                  "contextOver": 100000,
+                  "rates": {
+                    "input": "0.5",
+                    "output": "2.5",
+                    "cacheRead": "0.05",
+                    "cacheWrite": "0.625",
+                    "cacheWriteDetails": {
+                      "1h": "1"
+                    }
+                  }
+                }
+              ],
               "endpoints": ["/messages"],
               "capabilities": {
                 "reasoning": true,
