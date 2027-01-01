@@ -26,26 +26,6 @@ spec:
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: anthropic-claude-haiku-latest-floor
-spec:
-  match:
-    model: anthropic/claude-haiku-latest:floor
-  parentRefs:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      name: agentgateway-llm
-      sectionName: models
-  virtualModel:
-    failover:
-      targets:
-        - modelRef:
-            name: openrouter-claude-haiku-latest-floor
-          priority: 0
----
-# yaml-language-server: $schema=https://schemas.tholinka.dev/agentgateway.dev/agentgatewaymodel_v1alpha1.json
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
-metadata:
   name: deepseek-deepseek-flash-latest
 spec:
   match:

@@ -40,13 +40,16 @@ spec:
             - groups
           rolesClaim: groups
           roleMappingExpr: "'admin' in roles ? 'admin' : ''"
+      # Avoid Anthropic models via OpenRouter & `type: openai`. Anthropic requires explicit
+      # cache_control breakpoints (`supports_implicit_caching: false`), so every turn in
+      # Kritika's agentic loop pays full uncached input tokens. DeepSeek uses implicit prefix caching.
       review:
         model: &luna agentgateway/gpt/luna-latest
-        fallback: &haiku agentgateway/anthropic/claude-haiku-latest:floor
+        fallback: &deepseek agentgateway/deepseek/deepseek-flash-latest:floor
         effort: low #xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
-        model: *haiku
+        model: *deepseek
         fallback: *luna
         effort: low
       embedding:
