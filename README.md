@@ -50,35 +50,40 @@ My Kubernetes cluster is deployed with [Talos](https://www.talos.dev). This is a
 
 ### Core Components
 
-- [actions-runner-controller](https://github.com/actions/actions-runner-controller): Self-hosted Github runners.
+- [actions-runner-controller](https://github.com/actions/actions-runner-controller): Self-hosted GitHub runners.
+- [blocky](https://github.com/0xERR0R/blocky): DNS proxy and ad-blocker for the home network.
 - [cert-manager](https://github.com/cert-manager/cert-manager): Creates SSL certificates for services in my cluster.
 - [cilium](https://github.com/cilium/cilium): eBPF-based networking.
-- [cloudflared](https://github.com/cloudflare/cloudflared): Enables Cloudflare secure access to routes.
-- [external-dns](https://github.com/kubernetes-sigs/external-dns): Automatically syncs ingress DNS records to Cloudflare and Unifi.
+- [cloudflared](https://github.com/cloudflare/cloudflared): Enables Cloudflare Tunnel access to external routes.
+- [cloudnative-pg](https://github.com/cloudnative-pg/cloudnative-pg): Managed PostgreSQL clusters.
+- [dragonfly](https://github.com/dragonflydb/dragonfly): In-memory Redis-compatible cache.
+- [envoy-gateway](https://github.com/envoyproxy/gateway): Gateway API controller for internal and external routing.
+- [external-dns](https://github.com/kubernetes-sigs/external-dns): Automatically syncs external Gateway API route DNS records to Cloudflare.
 - [external-secrets](https://github.com/external-secrets/external-secrets): Managed Kubernetes secrets using [Bitwarden Secrets Manager](https://github.com/external-secrets/bitwarden-sdk-server/).
-- [rook](https://github.com/rook/rook): Distributed block storage for persistent storage.
-- [spegel](https://github.com/spegel-org/spegel): Stateless cluster local OCI registry mirror. No more image pull backoff.
-- [kopiur](https://github.com/home-operations/kopiur): Automatic backup and recovery of persistent volume claims to NFS and Cloudflare R2. Lose nothing when the cluster blows up!
+- [k8s-gateway](https://codeberg.org/k8s-gateway/k8s-gateway): Internal DNS resolution for Kubernetes Gateway API routes and Services.
+- [kopiur](https://github.com/home-operations/kopiur): Automatic backup and recovery of persistent volume claims to NFS and Backblaze B2. Lose nothing when the cluster blows up!
+- [pocket-id](https://github.com/pocket-id/pocket-id): Passkey-based OIDC identity provider for cluster authentication.
+- [rook](https://github.com/rook/rook): Distributed block, filesystem, and object storage.
+- [spegel](https://github.com/spegel-org/spegel): Stateless cluster-local OCI registry mirror. No more image pull backoff.
+- [tuppr](https://github.com/home-operations/tuppr): Automated Talos and Kubernetes upgrades.
 
 ### GitOps
 
-[Flux](https://github.com/fluxcd/flux2) watches the clusters in my [kubernetes](./kubernetes/) folder (see Directories below) and makes the changes to my clusters based on the state of my Git repository.
+[Flux](https://github.com/fluxcd/flux2) (managed via [Flux Operator](https://github.com/controlplaneio-fluxcd/flux-operator)) watches the [kubernetes/apps](./kubernetes/apps/) folder and reconciles the cluster to match the state of this Git repository.
 
-The way Flux works for me here is it will recursively search the `kubernetes/apps` folder until it finds the most top level `kustomization.yaml` per directory and then apply all the resources listed in it. That aforementioned `kustomization.yaml` will generally only have a namespace resource and one or many Flux kustomizations (`ks.yaml`). Under the control of those Flux kustomizations there will be a `HelmRelease` or other resources related to the application which will be applied.
+Each namespace under `kubernetes/apps` has a `kustomization.yaml` that includes shared components and lists each app's Flux `Kustomization` (`ks.yaml`). An `ArtifactGenerator` packages each app directory into an `ExternalArtifact`, and each app's `ks.yaml` applies its `HelmRelease` and supporting resources.
 
-[Renovate](https://github.com/renovatebot/renovate) watches my **entire** repository looking for dependency updates, when they are found a PR is automatically created. When some PRs are merged Flux applies the changes to my cluster.
+[Renovate](https://github.com/renovatebot/renovate) (running in-cluster via [renovate-operator](https://github.com/mogenius/renovate-operator)) watches my **entire** repository looking for dependency updates, and automatically opens PRs when new versions are found. Once merged, Flux applies the changes to the cluster.
 
 ### Directories
 
-This Git repository contains the following directories under [Kubernetes](./kubernetes/).
+This Git repository contains the following top-level directories:
 
 ```sh
-📁 bootstrap            # bootstrap procedures
+📁 bootstrap        # bootstrap procedures
 📁 kubernetes
-├── 📁 apps             # applications
-├── 📁 components       # re-useable components used by apps
-└── 📁 flux
-  └── 📁 cluster        # flux system configuration
+├── 📁 apps         # applications (including flux-system)
+└── 📁 components   # reusable Kustomize components used by apps
 📁 talos            # talos configuration
 ```
 
@@ -124,18 +129,22 @@ graph TD
 
 ### 🌎 DNS
 
-In my cluster there are three instances of [ExternalDNS](https://github.com/kubernetes-sigs/external-dns) running. One syncs the public DNS to `Cloudflare`. The second syncs to `Pi-Hole`, which is the primary internal dns. This setup is managed by creating two gateways, `internal` and `external`. `internal` is only exposed internally, whereas `external` is exposed both internally and through `Cloudflare.` There is an extra instance of PiHole running on my NAS in docker to handle cluster bootstrapping.
+Public DNS is managed by [ExternalDNS](https://github.com/kubernetes-sigs/external-dns) (`cloudflare-external-dns`), which syncs records for routes attached to the `envoy-external` Gateway to Cloudflare (fronted by `cloudflared`). Routes on `envoy-internal` (and `envoy-internal-root` for the apex domain) are only exposed internally, whereas `envoy-external` routes are reachable both internally and through Cloudflare.
+
+Internal DNS is handled by [Blocky](https://github.com/0xERR0R/blocky) running in-cluster alongside [k8s-gateway](https://codeberg.org/k8s-gateway/k8s-gateway). Blocky provides ad-blocking, custom local records, DNSSEC validation, and DNS-over-HTTPS (DoH) forwarding to upstream resolvers (Quad9 and NextDNS), while conditionally forwarding `tholinka.dev` queries to `k8s-gateway` to resolve Kubernetes Gateway API routes and Services. A fallback Blocky instance runs on the NAS in Docker (sharing the same common configuration) to keep DNS working during cluster maintenance or bootstrapping.
 
 ### 🏠 Home DNS
 
 ```mermaid
 graph TD
-  A>internal-external-dns] -->|Updates Primary Instance|D
-  N>nebula-sync] --> |Updates Secondary Instances based on Primary|D
-  C>Answers Request]
-  D[PiHole] -->|Blocked, Cluster, or custom hosts|C
-  D -->|Forwards other requests|E[DNSCrypt-Proxy]
-  E[DNSCrypt-Proxy] -->|Forwards requests to DNSCrypt or DoH resolver|C
+  C([Clients]) -->|Primary / Fallback DNS| B[Blocky<br>In-Cluster / NAS Fallback]
+  B -->|Blocked or custom hosts| A>Answers Request]
+  B -->|tholinka.dev| KG[k8s-gateway]
+  KG -->|Gateway API & Service records| A
+  B -->|Reverse PTR| R[UniFi Router]
+  R --> A
+  B -->|DoH: Quad9 / NextDNS| U[Upstream Resolvers]
+  U --> A
 ```
 
 ## ☁️ Cloud Dependencies
@@ -144,24 +153,24 @@ While most of my infrastructure and workloads are self-hosted I do rely upon the
 
 Alternative solutions to the first two of these problems would be to host a Kubernetes cluster in the cloud and deploy applications like [HCVault](https://www.vaultproject.io/), [Vaultwarden](https://github.com/dani-garcia/vaultwarden), [ntfy](https://ntfy.sh/), and [Gatus](https://gatus.io/); however, maintaining another cluster and monitoring another group of workloads would be more work and probably be more or equal out to the same costs as described below.
 
-| Service                                                         | Use                                                            | Cost            |
-| --------------------------------------------------------------- | -------------------------------------------------------------- | --------------- |
-| [Bitwarden Secret Manager](https://1password.com/)              | Secrets with [External Secrets](https://external-secrets.io/)  | Free            |
-| [Cloudflare](https://www.cloudflare.com/)                       | Domain                                                         | ~$20/yr         |
-| [Backblaze B2](https://www.backblaze.com/b2/cloud-storage.html) | Offsite backup storage using s3                                | ~30/year        |
-| [Healthchecks.io](https://healthchecks.io/)                     | Uptime monitoring and alerting for cluster                     | Free            |
-| [GitHub](https://github.com/)                                   | Hosting this repository and continuous integration/deployments | Free            |
-| [Pushover](https://pushover.net/)                               | Kubernetes Alerts and application notifications                | $5 OTP          |
-| [Fastmail](https://fastmail.com)                                | E-Mail                                                         | ~$56/yr         |
-|                                                                 |                                                                | Total: ~$110/yo |
+| Service                                                                      | Use                                                            | Cost            |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------- |
+| [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) | Secrets with [External Secrets](https://external-secrets.io/)  | Free            |
+| [Cloudflare](https://www.cloudflare.com/)                                    | Domain                                                         | ~$20/yr         |
+| [Backblaze B2](https://www.backblaze.com/b2/cloud-storage.html)              | Offsite backup storage using S3                                | ~$30/yr         |
+| [Healthchecks.io](https://healthchecks.io/)                                  | Uptime monitoring and alerting for cluster                     | Free            |
+| [GitHub](https://github.com/)                                                | Hosting this repository and continuous integration/deployments | Free            |
+| [Pushover](https://pushover.net/)                                            | Kubernetes alerts and application notifications                | $5 OTP          |
+| [Fastmail](https://fastmail.com)                                             | E-Mail                                                         | ~$56/yr         |
+|                                                                              |                                                                | Total: ~$110/yr |
 
 ## 🖥️ Hardware
 
 | Num | Device                           | CPU      | RAM           | OS Disk                       | Data Disks                                                                                          | OS                 | Function                             |
 | --- | -------------------------------- | -------- | ------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------ |
 | 2   | Lenovo ThinkCentre M700 Tiny     | i5-6400T | 16GB of DDR4  | 512 GB SSD                    | 512 GB SATA NVMe                                                                                    | Talos              | Kubernetes                           |
-| 2   | Lenovo ThinkCentre M700 Tiny     | i5-6400T | 16GB of DDR4  | 512 GB SSD                    | -                                                                                                   | Talos              | Kubernetes                           |
-| 1   | HP EliteDesk 800 G5 Desktop Mini | i5-9500T | 64 GB of DDR4 | 512 GB PCIe 3 NVMe            |                                                                                                     | Talos              | Kubernetes                           |
+| 1   | Lenovo ThinkCentre M700 Tiny     | i5-6400T | 16GB of DDR4  | 512 GB SSD                    | -                                                                                                   | Talos              | Kubernetes                           |
+| 1   | HP EliteDesk 800 G5 Desktop Mini | i5-9500T | 64 GB of DDR4 | 512 GB PCIe 3 NVMe            | -                                                                                                   | Talos              | Kubernetes                           |
 | 1   | HP ProDesk 400 G4 Desktop Mini   | i5-8500T | 16 GB of DDR4 | 256 GB SSD                    | 512 GB PCIe 3 NVMe                                                                                  | Talos              | Kubernetes                           |
 | 2   | HP ProDesk 400 G5 Desktop Mini   | i5-9500T | 32 GB of DDR4 | 256 GB PCIe3 NVMe             | -                                                                                                   | Talos              | Kubernetes                           |
 | 1   | Raspberry Pi 4b with Z-Wave Hat  | -        | 2GB           | 256GB SD card                 | -                                                                                                   | Arch Linux         | Z-Wave 800 through ZAC93 GPIO module |
@@ -172,10 +181,10 @@ Alternative solutions to the first two of these problems would be to host a Kube
 
 Thanks to all the people in the [Home Operations](https://discord.gg/home-operations) Discord.
 
-The awesome [kubesearch.dev](kubesearch.dev), large parts of this are inspired by various work found through the search.
+The awesome [kubesearch.dev](https://kubesearch.dev), large parts of this are inspired by various work found through the search.
 
 ### Extra Special Thanks
 
 - [onedr0p](https://github.com/onedr0p) for his awesome [cluster-template](https://github.com/onedr0p/cluster-template), which this was originally based on, and his [home-ops](https://github.com/onedr0p/home-ops), which large portions of this were inspired by.
-- [bjw-s](https://github.com/bjw-s-labs/) for his amazing [app-template](https://github.com/bjw-s/helm-charts).
+- [bjw-s](https://github.com/bjw-s-labs/) for his amazing [app-template](https://github.com/bjw-s-labs/helm-charts).
 - The home-operations community, [github](https://github.com/home-operations) and [discord](https://discord.gg/home-operations).
