@@ -43,7 +43,7 @@ spec:
       review:
         model: &luna agentgateway/gpt/luna-latest #agentgateway/gemini/helium:low
         fallback: &haiku agentgateway/anthropic/claude-haiku-latest:floor
-        effort: xhigh # we override this in agent gateway for helium
+        effort: low #xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
         model: *haiku
