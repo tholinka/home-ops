@@ -10,8 +10,8 @@ spec:
     spec:
       url: oci://ghcr.io/recyclarr/charts/recyclarr
       ref:
-        tag: 9.3.0
-        digest: sha256:454f38ef7c00e8d1e5e2bb2044a8f5fec70aee0a6cad850c0ba54d017855a04c
+        tag: 9.4.0
+        digest: sha256:31bc9d89d579951be7d8be67c051abe41243cb784c62ecc2d5cfcf4c06559883
   interval: 1h
   values:
     controller:
