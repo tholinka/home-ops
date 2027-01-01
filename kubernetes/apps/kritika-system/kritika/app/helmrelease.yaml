@@ -41,12 +41,12 @@ spec:
           rolesClaim: groups
           roleMappingExpr: "'admin' in roles ? 'admin' : ''"
       review:
-        model: agentgateway/gemini/helium:low
-        fallback: &luna agentgateway/gpt/luna-latest
+        model: &luna agentgateway/gpt/luna-latest #agentgateway/gemini/helium:low
+        fallback: &haiku agentgateway/anthropic/claude-haiku-latest:floor
         effort: xhigh # we override this in agent gateway for helium
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
-        model: agentgateway/anthropic/claude-haiku-latest:floor
+        model: *haiku
         fallback: *luna
         effort: low
       embedding:
