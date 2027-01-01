@@ -12,9 +12,18 @@ spec:
   traffic:
     apiKeyAuthentication:
       mode: Strict
+      location:
+        # support anthropic style api keys
+        expression: '"x-api-key" in request.headers ? request.headers["x-api-key"] : request.headers["authorization"].stripPrefix("Bearer ")'
       secretSelector:
         matchLabels:
           agentgateway.dev/api-key: llm
+    authorization:
+      action: Require
+      policy:
+        matchExpressions:
+          # Require Anthropic models to use /v1/messages so clients send explicit cache_control breakpoints
+          - '!(has(llm.requestModel) && (llm.requestModel.startsWith("anthropic/") || llm.requestModel.contains("claude"))) || request.path == "/v1/messages"'
     rateLimit:
       local:
         - key: apiKey.client

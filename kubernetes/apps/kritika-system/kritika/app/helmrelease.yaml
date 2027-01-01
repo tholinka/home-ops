@@ -43,14 +43,14 @@ spec:
       # Avoid Anthropic models via OpenRouter & `type: openai`. Anthropic requires explicit
       # cache_control breakpoints (`supports_implicit_caching: false`), so every turn in
       # Kritika's agentic loop pays full uncached input tokens.
-      # If we use Anthropic models, make sure to use an Anthropic type so kritika sends explicit `cache_control`
+      # Use the `type: anthropic` provider so Kritika sends explicit `cache_control` breakpoints.
       review:
         model: &luna agentgateway/gpt/luna-latest
-        fallback: &deepseek agentgateway/deepseek/deepseek-flash-latest:floor
+        fallback: &haiku agentgateway-anthropic/anthropic/claude-haiku-latest:floor
         effort: xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
-        model: *deepseek
+        model: *haiku
         fallback: *luna
         effort: low
       embedding:
@@ -74,6 +74,11 @@ spec:
             env: KRITIKA_AGENTGATEWAY_API_KEY
           pricing:
             gpt/luna-latest: { input: 0.05, output: 0.25, cacheRead: 0.005 } # we use `floor` to save money
+        agentgateway-anthropic:
+          type: anthropic
+          baseUrl: http://agentgateway.ai.svc.cluster.local:8080
+          apiKey:
+            env: KRITIKA_AGENTGATEWAY_API_KEY
       egress:
         allow: ['*']
         deny:

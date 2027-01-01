@@ -14,7 +14,7 @@ Add the `agentgateway.netpol.tholinka.dev/llm: 'true'` label to the client pod a
 | Variable                 | Default                                                                                                                    |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | `APP`                    | _(required)_                                                                                                               |
-| `AGENTGATEWAY_ENDPOINTS` | `["/v1/chat/completions", "/v1/responses", "/v1/embeddings"]`                                                              |
+| `AGENTGATEWAY_ENDPOINTS` | `["/v1/chat/completions", "/v1/responses", "/v1/messages", "/v1/embeddings"]`                                              |
 | `AGENTGATEWAY_EXPR`      | `true` (optional CEL expression AND'd onto `POST` requests, e.g. `llm.requestModel == "openrouter/deepseek-flash-latest"`) |
 
 ## `components/agentgateway/mcp`

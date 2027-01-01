@@ -71,6 +71,15 @@ data:
                 "toolCall": true
               }
             },
+            "~anthropic/claude-haiku-latest:floor": {
+              "name": "Claude Haiku Latest",
+              "endpoints": ["/messages"],
+              "capabilities": {
+                "reasoning": true,
+                "structuredOutput": true,
+                "toolCall": true
+              }
+            },
             "~openai/luna-latest": {
               "name": "Luna Latest",
               "rates": {
