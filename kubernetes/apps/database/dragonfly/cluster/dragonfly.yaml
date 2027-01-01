@@ -35,7 +35,7 @@ spec:
             fi
           done
       volumeMounts:
-        - name: &aclVolume dragonfly-acl
+        - name: dragonfly-acl
           mountPath: /var/lib/dragonfly
           readOnly: true
       resources:
@@ -99,7 +99,7 @@ spec:
 
   aclFromSecret:
     key: acl.conf
-    name: *aclVolume
+    name: dragonfly-acls
 
   authentication:
     clientCaCertSecret:
