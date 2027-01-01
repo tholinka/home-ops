@@ -5,14 +5,53 @@ kind: Dragonfly
 metadata:
   name: dragonfly-cluster
 spec:
-  ownedObjectsMetadata:
-    annotations:
-      reloader.stakater.com/auto: 'true'
   podMetadata:
     labels:
       metrics.netpol.tholinka.dev/scrape: 'true'
 
-  image: ghcr.io/dragonflydb/dragonfly:v2.2.1@sha256:5fb33b152ccf54d304e1914cb6b94e0a18f06a70140762f50ed51a63de49c858
+  image: &image ghcr.io/dragonflydb/dragonfly:v2.2.1@sha256:5fb33b152ccf54d304e1914cb6b94e0a18f06a70140762f50ed51a63de49c858
+
+  additionalContainers:
+    # reloader annotation doesn't work because dragonfly operator sets OnDelete for the pod template,
+    # so we have to do this manually
+    # technically this causes a race condition between the cluster and dfguard
+    # but it should be at max of a couple seconds of downtime
+    - name: acl-reloader
+      image: *image
+      command:
+        - /bin/sh
+        - -eu
+        - -c
+        - |
+          acl=/var/lib/dragonfly/dragonfly.acl
+          last="$(sha256sum "$acl")"
+          while sleep 1; do
+            curr="$(sha256sum "$acl")"
+            if [ "$curr" != "$last" ]; then
+              if redis-cli -p 9999 ACL LOAD; then
+                echo "reloaded ACLs"
+                last="$curr"
+              fi
+            fi
+          done
+      volumeMounts:
+        - name: &aclVolume dragonfly-acl
+          mountPath: /var/lib/dragonfly
+          readOnly: true
+      resources:
+        requests:
+          cpu: 5m
+          memory: 16Mi
+        limits:
+          memory: 32Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+        seccompProfile:
+          type: RuntimeDefault
 
   replicas: 2
 
@@ -60,7 +99,7 @@ spec:
 
   aclFromSecret:
     key: acl.conf
-    name: dragonfly-acls
+    name: *aclVolume
 
   authentication:
     clientCaCertSecret:
