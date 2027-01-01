@@ -55,7 +55,7 @@ data:
             },
             "~deepseek/deepseek-flash-latest": {
               "name": "DeepSeek Flash Latest",
-              "endpoints": ["/chat/completions"],
+              "endpoints": ["/responses", "/chat/completions"],
               "capabilities": {
                 "reasoning": true,
                 "structuredOutput": true,
@@ -64,7 +64,7 @@ data:
             },
             "~deepseek/deepseek-flash-latest:floor": {
               "name": "DeepSeek Flash Latest (Floor)",
-              "endpoints": ["/chat/completions"],
+              "endpoints": ["/responses", "/chat/completions"],
               "capabilities": {
                 "reasoning": true,
                 "structuredOutput": true,

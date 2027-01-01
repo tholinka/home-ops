@@ -42,11 +42,12 @@ spec:
           roleMappingExpr: "'admin' in roles ? 'admin' : ''"
       # Avoid Anthropic models via OpenRouter & `type: openai`. Anthropic requires explicit
       # cache_control breakpoints (`supports_implicit_caching: false`), so every turn in
-      # Kritika's agentic loop pays full uncached input tokens. DeepSeek uses implicit prefix caching.
+      # Kritika's agentic loop pays full uncached input tokens.
+      # If we use Anthropic models, make sure to use an Anthropic type so kritika sends explicit `cache_control`
       review:
         model: &luna agentgateway/gpt/luna-latest
         fallback: &deepseek agentgateway/deepseek/deepseek-flash-latest:floor
-        effort: low #xhigh
+        effort: xhigh
         approve: false # shares the same bot account with renovate, so it can't approve its own PR
       confidence:
         model: *deepseek
@@ -67,6 +68,7 @@ spec:
       providers:
         agentgateway:
           type: openai
+          api: responses
           baseUrl: http://agentgateway.ai.svc.cluster.local:8080/v1
           apiKey:
             env: KRITIKA_AGENTGATEWAY_API_KEY
